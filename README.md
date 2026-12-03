@@ -15,10 +15,16 @@ Publikt, 100 % statiskt och datadrivet spelbibliotek byggt för **GitHub Pages**
 │   ├── ships.json           # Star Citizen: skepp, vapenbuilds & komponenter
 │   ├── salvage.json         # Star Citizen: sökbar komponent-fusklapp
 │   ├── blueprints.json      # Star Citizen: fraktioner & blueprint-tracker
-│   └── guides.json          # Star Citizen: FPS-loot, 2 SCU-låda, crafting & 5.0 PTU
-└── star-citizen/
-    ├── index.html           # Star Citizen Fältwiki (/star-citizen/)
-    └── sc.js                # Logik för Star Citizen-wikin
+│   ├── guides.json          # Star Citizen: FPS-loot, 2 SCU-låda, crafting & 5.0 PTU
+│   ├── wot-maps.json        # World of Tanks: 22 kartor (10×10-zoner & 30-sek tips)
+│   └── wot-guides.json      # World of Tanks: Holiday Ops 2027, vagnar & Equipment 2.0
+├── star-citizen/
+│   ├── index.html           # Star Citizen Fältwiki (/star-citizen/)
+│   └── sc.js                # Logik för Star Citizen-wikin
+└── wot/
+    ├── index.html           # World of Tanks (WoT) Tvåläges Fältwiki (/wot/)
+    ├── wot.css              # Tilläggsstilar för 30-sek kartväljare & minimap
+    └── wot.js               # Logik för 30-sek kartguide & Holiday Ops-checklista
 ```
 
 ## Lägga till ett nytt spel

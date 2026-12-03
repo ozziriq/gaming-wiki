@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World of Tanks (WoT) Fältwiki — gaming.karnehall.com</title>
+  <meta name="description" content="Blixtsnabb World of Tanks-fältwiki för 30-sekunders nedräkningen: interaktiv 10x10-minimap per klass & spawn, stridsgrunder, Holiday Ops 2027-checklista, gratis Tier VI–X-gren och Equipment 2.0." />
+  <meta name="theme-color" content="#38bdf8" />
+
+  <!-- Open Graph för Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gaming.karnehall.com" />
+  <meta property="og:url" content="https://gaming.karnehall.com/wot/" />
+  <meta property="og:title" content="World of Tanks (WoT) Fältwiki — 30-sek Kartguide & Holiday Ops 2027" />
+  <meta property="og:description" content="Tvåläges fältguide för WoT: Under strid (10x10-karta & första 30 sek) och Utanför strid (Holiday Ops 2027, gratis gren, svenska vagnar & Equipment 2.0)." />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="wot.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../" class="back-link">← Alla spel (Bibliotek)</a>
+        <span class="brand-tag">gaming.karnehall.com</span>
+        <h1>WoT Fältwiki</h1>
+        <p id="wotMeta">Holiday Ops 2027 &amp; 30-sek Kartguide</p>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Under strid</div>
+        <nav class="nav-links">
+          <a href="#map-guide" data-nav-mode="battle">⚡ 30-sek Kartguide</a>
+          <a href="#combat-basics" data-nav-mode="battle">🛡️ Stridsgrunder</a>
+        </nav>
+
+        <div class="nav-group-title" style="margin-top:14px;">Utanför strid</div>
+        <nav class="nav-links">
+          <a href="#holiday-ops" data-nav-mode="garage">🎄 Holiday Ops 2027</a>
+          <a href="#tech-trees" data-nav-mode="garage">🚜 Nationer &amp; Vagnar</a>
+          <a href="#equipment" data-nav-mode="garage">🔧 Utrustning &amp; Perks</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Snabbtangent i strid:</strong> Tryck <code>/</code> för att söka karta direkt och <code>Enter</code> för att välja.</div>
+        <div style="margin-top:6px;">Checklistan sparas lokalt i din webbläsare.</div>
+        <button class="btn-ghost" id="resetHolidayBtn" type="button">Återställ Holiday Ops-checklista</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="loadError" class="callout red hidden"></div>
+
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="badge cyan">WORLD OF TANKS · TVÅLÄGES FÄLTGUIDE</span>
+            <h2>Blixtsnabb Kartguide &amp; Garage-handbok</h2>
+          </div>
+          <button class="copy-btn" id="copyWikiBtn" data-hash="" type="button">📋 Kopiera wiki-länk</button>
+        </div>
+
+        <div class="wot-mode-bar" role="tablist" aria-label="Välj läge">
+          <button
+            id="modeBtnBattle"
+            class="wot-mode-btn active"
+            data-mode="battle"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="wot-mode-title">⚡ Under strid (30-sek Kartguide)</span>
+            <span class="wot-mode-sub">Sök karta på 2 sek, välj klass &amp; spawn → se exakt vart du åker</span>
+          </button>
+          <button
+            id="modeBtnGarage"
+            class="wot-mode-btn"
+            data-mode="garage"
+            type="button"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="wot-mode-title">🏰 Utanför strid (Holiday Ops, Vagnar &amp; Garage)</span>
+            <span class="wot-mode-sub">Holiday Ops 2027-checklista, gratis Tier VI–X gren &amp; Equipment 2.0</span>
+          </button>
+        </div>
+
+        <div class="wot-event-alert">
+          <div>
+            <strong>🎄 Holiday Ops 2027 startar 4 dec</strong> — glöm inte hämta din gratis Tier VI–X gren!
+          </div>
+          <button id="jumpHolidayBtn" class="wot-alert-btn" type="button">Öppna Holiday Ops →</button>
+        </div>
+      </div>
+
+      <!-- MODE 1: UNDER STRID (BATTLE) -->
+      <div id="mode-battle">
+        <section id="map-guide">
+          <div class="section-header">
+            <h2>⚡ 30-sek Kartguide (Nedräkning)</h2>
+            <button class="copy-btn" id="copyMapLinkBtn" type="button">📋 Kopiera kartlänk</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="wot-search-wrap">
+              <input
+                type="text"
+                id="mapSearch"
+                class="search-input"
+                placeholder="Skriv kartnamn direkt (t.ex. Prokhorovka, Himmelsdorf)..."
+                autocomplete="off"
+                aria-label="Sök karta"
+              />
+              <span class="wot-kbd-hint">/ + Enter</span>
+            </div>
+          </div>
+
+          <div id="mapPills" class="wot-map-pills" aria-label="Välj karta"></div>
+
+          <div id="mapBanner" class="wot-map-banner"></div>
+
+          <div class="wot-controls-bar">
+            <div class="wot-control-row" aria-label="Välj spawn">
+              <span class="wot-control-label">Spawn</span>
+              <button class="wot-toggle-btn active" data-spawn="both" type="button">Båda spawns</button>
+              <button class="wot-toggle-btn" data-spawn="north" type="button">⬆️ Norr</button>
+              <button class="wot-toggle-btn" data-spawn="south" type="button">⬇️ Söder</button>
+            </div>
+            <div class="wot-control-row" aria-label="Välj vagnsklass">
+              <span class="wot-control-label">Klass</span>
+              <button class="wot-toggle-btn wot-class-btn active" data-class="all" type="button">Alla klasser</button>
+              <button class="wot-toggle-btn wot-class-btn" data-class="heavy" type="button"><span class="role-dot heavy"></span> Heavy</button>
+              <button class="wot-toggle-btn wot-class-btn" data-class="medium" type="button"><span class="role-dot medium"></span> Medium</button>
+              <button class="wot-toggle-btn wot-class-btn" data-class="td" type="button"><span class="role-dot td"></span> TD</button>
+              <button class="wot-toggle-btn wot-class-btn" data-class="light" type="button"><span class="role-dot light"></span> Light</button>
+            </div>
+          </div>
+
+          <div class="wot-tactical-grid">
+            <div class="wot-map-panel">
+              <div class="wot-minimap-frame">
+                <div class="wot-grid-corner" aria-hidden="true">#</div>
+                <div class="wot-cols-axis" aria-hidden="true">
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                  <span>6</span><span>7</span><span>8</span><span>9</span><span>0</span>
+                </div>
+                <div class="wot-rows-axis" aria-hidden="true">
+                  <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span>
+                  <span>F</span><span>G</span><span>H</span><span>J</span><span>K</span>
+                </div>
+                <div class="wot-svg-wrap">
+                  <svg id="minimapSvg" class="wot-minimap-svg" viewBox="0 0 100 100" role="img" aria-label="Taktisk 10x10-minimap"></svg>
+                </div>
+              </div>
+
+              <div id="zoneReadout" class="wot-zone-readout"></div>
+
+              <div class="wot-legend" aria-label="Färgförklaring">
+                <span class="wot-legend-item"><span class="role-dot heavy"></span> Heavy</span>
+                <span class="wot-legend-item"><span class="role-dot medium"></span> Medium</span>
+                <span class="wot-legend-item"><span class="role-dot td"></span> TD</span>
+                <span class="wot-legend-item"><span class="role-dot light"></span> Light</span>
+                <span class="wot-legend-item"><span class="role-dot danger"></span> Varning / Undvik</span>
+              </div>
+            </div>
+
+            <div id="mapClassCards" class="wot-brief-panel"></div>
+          </div>
+        </section>
+
+        <section id="combat-basics">
+          <div class="section-header">
+            <h2>🛡️ Stridsgrunder (6 Gyllene Regler)</h2>
+            <button class="copy-btn" data-hash="#combat-basics" type="button">📋 Kopiera länk</button>
+          </div>
+          <p class="section-intro">
+            Snabb repetition mellan laddskärmar — principerna som avgör 80 % av närstrider och spotting.
+          </p>
+          <div id="combatRulesGrid" class="wot-rules-grid"></div>
+        </section>
+      </div>
+
+      <!-- MODE 2: UTANFÖR STRID (GARAGE) -->
+      <div id="mode-garage" class="hidden">
+        <section id="holiday-ops">
+          <div class="section-header">
+            <h2>🎄 Holiday Ops 2027 — Checklista &amp; Strategi</h2>
+            <button class="copy-btn" data-hash="#holiday-ops" type="button">📋 Kopiera länk</button>
+          </div>
+
+          <div id="holidayBanner" class="wot-holiday-banner"></div>
+          <div id="holidayDayOne" class="callout amber"></div>
+
+          <div class="card">
+            <div class="tracker-header">
+              <div>
+                <h3 style="margin:0;">✅ Holiday Ops-checklista</h3>
+                <span id="holidayProgressText" class="sub">Avbockade: 0 / 0</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="holidayProgressFill" class="progress-bar-fill"></div>
+              </div>
+            </div>
+            <div id="holidayChecklist" style="margin-top:12px;"></div>
+          </div>
+
+          <div id="holidayStrategy" class="card"></div>
+        </section>
+
+        <section id="tech-trees">
+          <div class="section-header">
+            <h2>🚜 Nationer &amp; Vagnar (Gratis-gren &amp; Rekommendationer)</h2>
+            <button class="copy-btn" data-hash="#tech-trees" type="button">📋 Kopiera länk</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="techSearch" class="search-input" placeholder="Sök vagn, nation, klass eller spelstil..." />
+          </div>
+          <div class="toolbar" id="techFilters">
+            <button class="filter-btn active" data-tech-filter="all" type="button">Alla</button>
+            <button class="filter-btn" data-tech-filter="free" type="button">⭐ Bäst för Gratis-grenen</button>
+            <button class="filter-btn" data-tech-filter="heavy" type="button">Heavy</button>
+            <button class="filter-btn" data-tech-filter="medium" type="button">Medium</button>
+            <button class="filter-btn" data-tech-filter="td" type="button">TD</button>
+            <button class="filter-btn" data-tech-filter="swedish" type="button">🇸🇪 Sverige</button>
+          </div>
+
+          <div id="techTreesGrid" class="wot-tech-grid"></div>
+        </section>
+
+        <section id="equipment">
+          <div class="section-header">
+            <h2>🔧 Utrustning (Equipment 2.0), Besättning &amp; Verktyg</h2>
+            <button class="copy-btn" data-hash="#equipment" type="button">📋 Kopiera länk</button>
+          </div>
+          <p class="section-intro">
+            70–80 % standarduppsättningar som fungerar direkt på nästan varje vagn i klassen — utan att behöva optimera ihjäl sig.
+          </p>
+
+          <div id="equipmentGrid" class="wot-equip-grid"></div>
+
+          <div class="card" style="margin-top:16px;">
+            <h3>🔗 Externa WoT-verktyg</h3>
+            <p class="sub" style="margin-bottom:8px;">För pansarmodeller (3D-weakspots), exakt utrustningsjämförelse och statistik:</p>
+            <div id="externalTools" class="ext-links" style="margin-top:0;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="wot.js"></script>
+</body>
+</html>

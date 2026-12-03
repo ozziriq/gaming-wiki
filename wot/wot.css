@@ -1,0 +1,864 @@
+/* World of Tanks (WoT) Fältwiki — Tilläggsstilar ovanpå ../styles.css */
+
+/* Top Mode Switcher */
+.wot-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.wot-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  background: rgba(7, 11, 18, 0.72);
+  color: var(--text);
+  border: 1px solid var(--border-bright);
+  border-radius: 11px;
+  padding: 12px 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.wot-mode-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--cyan);
+}
+
+.wot-mode-btn.active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(18, 34, 60, 0.92));
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.wot-mode-btn[data-mode="garage"].active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(26, 22, 16, 0.92));
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.wot-mode-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.wot-mode-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Holiday Ops Alert Strip */
+.wot-event-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(52, 211, 153, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  font-size: 13.5px;
+}
+
+.wot-event-alert strong {
+  color: #fff;
+}
+
+.wot-alert-btn {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.wot-alert-btn:hover {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fff;
+}
+
+/* Search Bar + Keyboard Shortcut Hint */
+.wot-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+}
+
+.wot-search-wrap .search-input {
+  width: 100%;
+  padding-right: 76px;
+}
+
+.wot-kbd-hint {
+  position: absolute;
+  right: 10px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 5px;
+  padding: 2px 6px;
+  pointer-events: none;
+}
+
+/* Ultra-Fast Map Picker Pill Grid */
+.wot-map-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.wot-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.wot-map-pill:hover {
+  border-color: var(--cyan);
+  background: var(--bg-hover);
+  color: #fff;
+}
+
+.wot-map-pill.active {
+  background: var(--cyan-soft);
+  color: #fff;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.wot-map-pill.is-match-top {
+  border-color: var(--green);
+}
+
+.wot-map-empty {
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 8px 4px;
+}
+
+/* Map Header Summary */
+.wot-map-banner {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.wot-map-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.wot-map-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.wot-map-title-group h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.wot-map-summary {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--text);
+}
+
+.wot-spawn-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wot-spawn-note {
+  background: rgba(7, 11, 18, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.wot-spawn-note strong {
+  color: var(--cyan);
+}
+
+/* Controls Row (Spawn + Class) */
+.wot-controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wot-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.wot-control-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim);
+  min-width: 52px;
+}
+
+.wot-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.wot-toggle-btn:hover {
+  border-color: var(--border-bright);
+  color: #fff;
+}
+
+.wot-toggle-btn.active {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+/* Role Color Coding for Class Buttons */
+.wot-class-btn[data-class="heavy"].active,
+.wot-class-btn[data-class="heavy"]:hover {
+  border-color: var(--red);
+}
+.wot-class-btn[data-class="heavy"].active {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.wot-class-btn[data-class="medium"].active,
+.wot-class-btn[data-class="medium"]:hover {
+  border-color: var(--cyan);
+}
+.wot-class-btn[data-class="medium"].active {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.wot-class-btn[data-class="td"].active,
+.wot-class-btn[data-class="td"]:hover {
+  border-color: var(--purple);
+}
+.wot-class-btn[data-class="td"].active {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.wot-class-btn[data-class="light"].active,
+.wot-class-btn[data-class="light"]:hover {
+  border-color: var(--green);
+}
+.wot-class-btn[data-class="light"].active {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.role-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.role-dot.heavy { background: var(--red); }
+.role-dot.medium { background: var(--cyan); }
+.role-dot.td { background: var(--purple); }
+.role-dot.light { background: var(--green); }
+.role-dot.danger { background: var(--amber); }
+
+/* 2-Column Tactical View */
+.wot-tactical-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 410px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wot-map-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+/* 10x10 Tactical Minimap Frame */
+.wot-minimap-frame {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  grid-template-rows: 20px 1fr;
+  gap: 4px;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.wot-grid-corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.wot-cols-axis {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  text-align: center;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  align-items: center;
+}
+
+.wot-rows-axis {
+  display: grid;
+  grid-template-rows: repeat(10, 1fr);
+  text-align: center;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  align-items: center;
+}
+
+.wot-svg-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at center, #0e1a2b 0%, #070d16 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+}
+
+.wot-minimap-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wot-zone-group {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.wot-zone-circle {
+  transition: stroke-width 0.12s ease, fill-opacity 0.12s ease;
+}
+
+.wot-zone-group:hover .wot-zone-circle,
+.wot-zone-group.is-selected .wot-zone-circle {
+  stroke-width: 1.5;
+  fill-opacity: 0.48;
+}
+
+.wot-zone-group.is-dimmed {
+  opacity: 0.2;
+}
+
+.wot-zone-group.is-dimmed:hover {
+  opacity: 0.65;
+}
+
+.wot-zone-label {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  font-weight: 800;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(7, 11, 18, 0.9);
+  stroke-width: 1.2px;
+}
+
+/* Zone Detail Readout below SVG */
+.wot-zone-readout {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(7, 11, 18, 0.72);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.wot-zone-readout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.wot-zone-readout-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 13.5px;
+}
+
+.wot-zone-readout p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.wot-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Right Column: 30-Second Class Briefing Cards */
+.wot-brief-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wot-class-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.wot-class-card.role-heavy { border-left-color: var(--red); }
+.wot-class-card.role-medium { border-left-color: var(--cyan); }
+.wot-class-card.role-td { border-left-color: var(--purple); }
+.wot-class-card.role-light { border-left-color: var(--green); }
+
+.wot-class-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wot-class-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.wot-grid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.wot-grid-chip {
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(7, 11, 18, 0.75);
+  border: 1px solid var(--border-bright);
+  color: #fff;
+  cursor: pointer;
+}
+
+.wot-grid-chip:hover {
+  border-color: var(--cyan);
+}
+
+.wot-class-spawns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wot-spawn-box {
+  background: rgba(7, 11, 18, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.wot-spawn-box.is-highlighted {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.wot-spawn-box-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--cyan);
+  margin-bottom: 2px;
+}
+
+.wot-tip-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.wot-tip-box {
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.wot-tip-box.do {
+  background: var(--green-soft);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.wot-tip-box.avoid {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.wot-tip-box strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 2px;
+}
+
+.wot-tip-box.do strong { color: var(--green); }
+.wot-tip-box.avoid strong { color: var(--amber); }
+
+/* Combat Cheat Sheet Grid */
+.wot-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.wot-rule-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.wot-rule-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.wot-rule-card h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+.wot-rule-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+/* Garage Mode: Holiday Ops Banner & Checklist */
+.wot-holiday-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 33, 53, 0.92));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.wot-holiday-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wot-holiday-banner h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: #fff;
+}
+
+.wot-holiday-banner p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.wot-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(34, 52, 82, 0.55);
+  transition: background 0.12s ease;
+}
+
+.wot-checklist-item:last-child {
+  border-bottom: none;
+}
+
+.wot-checklist-item:hover {
+  background: rgba(25, 39, 64, 0.4);
+}
+
+.wot-checklist-item.is-done {
+  opacity: 0.55;
+}
+
+.wot-checklist-item.is-done .wot-check-title {
+  text-decoration: line-through;
+}
+
+.wot-check-body {
+  flex: 1 1 auto;
+}
+
+.wot-check-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.wot-check-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+}
+
+.wot-check-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* Tech Tree Cards */
+.wot-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.wot-tech-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wot-tech-card.is-free-pick {
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2);
+}
+
+.wot-tech-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wot-tech-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.wot-tech-nation {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.wot-tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.wot-tech-box {
+  background: rgba(7, 11, 18, 0.55);
+  border: 1px solid rgba(34, 52, 82, 0.7);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.wot-tech-box div {
+  margin-bottom: 4px;
+}
+
+.wot-tech-box div:last-child {
+  margin-bottom: 0;
+}
+
+.wot-tech-box strong {
+  color: var(--cyan);
+}
+
+.wot-watchout {
+  font-size: 12.8px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+
+/* Equipment 2.0 Cards */
+.wot-equip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.wot-equip-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wot-equip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wot-equip-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.wot-slot-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.wot-slot-list li {
+  margin-bottom: 4px;
+}
+
+.wot-perks-box {
+  background: rgba(7, 11, 18, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12.8px;
+}
+
+.wot-perks-box strong {
+  color: var(--cyan);
+}
+
+/* Responsive adjustments for side monitors (900-1100px) and mobile */
+@media (max-width: 1120px) {
+  .wot-tactical-grid {
+    grid-template-columns: 1fr;
+  }
+  .wot-minimap-frame {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 680px) {
+  .wot-mode-bar {
+    grid-template-columns: 1fr;
+  }
+  .wot-tip-row {
+    grid-template-columns: 1fr;
+  }
+  .wot-kbd-hint {
+    display: none;
+  }
+  .wot-search-wrap .search-input {
+    padding-right: 12px;
+  }
+}

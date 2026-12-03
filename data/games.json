@@ -21,6 +21,24 @@
         { "label": "⚙️ Crafting (70–80 %)", "href": "star-citizen/#crafting" },
         { "label": "🔮 Alpha 5.0 (PTU)", "href": "star-citizen/#patch50" }
       ]
+    },
+    {
+      "id": "wot",
+      "title": "World of Tanks (WoT)",
+      "subtitle": "30-sek Kartguide & Holiday Ops 2027",
+      "icon": "🚜",
+      "status": "Holiday Ops · 4 dec – 11 jan",
+      "statusColor": "amber",
+      "href": "wot/",
+      "description": "Tvåläges fältguide byggd för sidskärmen: blixtsnabb 30-sekunders kartväljare (22 kartor med 10×10 taktikkarta per klass & spawn) + garage-läge med Holiday Ops 2027-checklista, gratis Tier VI–X gren, svenska vagnar och Equipment 2.0.",
+      "tags": ["Stridsvagnar", "30-sek Kartguide", "Holiday Ops 2027", "70–80 %"],
+      "quickLinks": [
+        { "label": "⚡ 30-sek Kartguide", "href": "wot/#map-guide" },
+        { "label": "🛡️ Stridsgrunder", "href": "wot/#combat-basics" },
+        { "label": "🎄 Holiday Ops 2027", "href": "wot/#holiday-ops" },
+        { "label": "🚜 Nationer & Gratis-gren", "href": "wot/#tech-trees" },
+        { "label": "🔧 Utrustning & Perks", "href": "wot/#equipment" }
+      ]
     }
   ]
 }

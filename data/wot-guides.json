@@ -1,0 +1,350 @@
+{
+  "updated": "2026-12-03",
+  "holidayOps": {
+    "title": "Holiday Ops 2027 (Vintereventet)",
+    "dates": "4 december 2026 – 11 januari 2027",
+    "ambassador": "Steve Buscemi (\"Coldstone\")",
+    "summary": "Årets viktigaste period i World of Tanks! Enorma kredit- och XP-bonusar, dagliga belöningar, röstskådespelad befälhavare och en helt gratis Tier VI–X Tech Tree-gren via Well-Deserved Reward.",
+    "dayOneTip": "Logga in direkt den 4 december! Hämta först din gratis Tier VI–X Tech Tree-gren (Well-Deserved Reward), sätt igång resursinsamlingen i byn och lägg första resurserna på Steve Buscemis Assignments för att direkt boosta Credit Bonus.",
+    "checklist": [
+      {
+        "id": "ho27-wdr-branch",
+        "priority": "Dag 1 · GRATIS!",
+        "prioColor": "green",
+        "title": "Hämta gratis Tier VI–X Tech Tree-gren (Well-Deserved Reward)",
+        "desc": "Alla spelare kan hämta en hel gren Tier VI–X helt gratis (gäller fram till mitten av januari 2027, exkl. Tier XI). Välj en ny gren där du saknar vagnarna för max värde!"
+      },
+      {
+        "id": "ho27-wdr-veteran",
+        "priority": "Dag 1 · Veteran",
+        "prioColor": "cyan",
+        "title": "Hämta veteran-tokens & Jagdpanzer 7 Pfanne",
+        "desc": "Konton med 4+ år får Tier VII tyska TD:n Jagdpanzer 7 Pfanne (hydropneumatisk fjädring) + Tokens att handla Improved Equipment/Bonds för i butiken."
+      },
+      {
+        "id": "ho27-village-resources",
+        "priority": "Dagligen",
+        "prioColor": "amber",
+        "title": "Samla by-resurser & lås upp Ferdinand the Cat (Atmosfär Lv II)",
+        "desc": "Töm byns resursstationer dagligen. Nå Festive Atmosphere Level II tidigt så får du Ferdinand the Cat som ger dagliga Gift Sacks."
+      },
+      {
+        "id": "ho27-steve-assignments",
+        "priority": "Högst prio",
+        "prioColor": "green",
+        "title": "Gör Steve Buscemis 20 Assignments (Credit & XP-bonus)",
+        "desc": "Använd Warm Amber & Meteoric Iron på Steves 20 uppdrag — varje steg ökar din permanenta Credit Bonus och valbara XP-bonus under hela eventet!"
+      },
+      {
+        "id": "ho27-atmosphere-10",
+        "priority": "Mål Lv X",
+        "prioColor": "cyan",
+        "title": "Uppgradera Festive Atmosphere till Level X",
+        "desc": "Använd Rock Crystal & Pure Emerald för att pynta byn upp till Level X. Låser upp gratis Tier III Premium TD (Panzerjäger I mit 7,5 cm), kvinnliga besättningsmedlemmar och gör att bonusarna gäller upp till Tier X & XI."
+      },
+      {
+        "id": "ho27-steve-commander",
+        "priority": "1 uppdrag!",
+        "prioColor": "purple",
+        "title": "Lås upp Commander Steve Buscemi",
+        "desc": "Klara minst 1 uppdrag bland de 28 korten i Holiday Ops Challenge för att få Steve Buscemi med egen röst som befälhavare."
+      },
+      {
+        "id": "ho27-freya-husky",
+        "priority": "Långsiktigt",
+        "prioColor": "amber",
+        "title": "Freya the Husky (56 Challenge-uppdrag)",
+        "desc": "Klarar du alla 56 Challenge-uppdrag får du behålla Freya permanent (+10 % Combat XP på dagens 10 första matcher — obs: bara 1 bonus åt gången kan vara aktiv)."
+      }
+    ],
+    "casualStrategy": [
+      "70–80 %-regeln för Holiday Ops: Du behöver INTE köpa jul-lådor eller grinda 6 timmar om dagen. Bara logga in, samla resurser i byn, boosta Steves Credit Bonus och spela de vagnar du faktiskt tycker är kul!",
+      "Spela Premium-vagnar (Tier VIII) med Steves Credit Bonus igång för att enkelt dra in miljoner i credits som räcker långt in på våren.",
+      "Lägg INTE din gratis Tech Tree-gren på en linje där du redan har Tier VIII–IX (du får ingen kompensation för redan ägda vagnar). Ta hellre en helt ny rolig linje som 60TP, IS-7, E 100, UDES 15/16 eller T110E3!"
+    ]
+  },
+  "techTrees": [
+    {
+      "id": "is-7",
+      "name": "IS-7",
+      "nation": "Sovjetunionen",
+      "flag": "🇷🇺",
+      "tankClass": "heavy",
+      "classLabel": "Tung stridsvagn (Heavy)",
+      "difficulty": "Lätt (Nybörjarvänlig)",
+      "diffColor": "green",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "KV-1S → IS → IS-3 → Obj. 257 → IS-7",
+      "playstyle": "Snabb tung anfallsvagn med nästan ogenomträngligt torn och magiskt sidopansar.",
+      "whyGood": "Förlåter misstag bättre än någon annan Tier X-heavy. Med Turbo når du nyckelpositioner före motståndaren!",
+      "watchOut": "Vinkla inte fronten (pike nose) i sidled — peka alltid nosen rakt mot den farligaste fienden."
+    },
+    {
+      "id": "60tp",
+      "name": "60TP Lewandowskiego",
+      "nation": "Polen",
+      "flag": "🇵🇱",
+      "tankClass": "heavy",
+      "classLabel": "Tung stridsvagn (Heavy)",
+      "difficulty": "Lätt–Medel",
+      "diffColor": "green",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "53TP → 50TP → 60TP",
+      "playstyle": "Tung hull-down-jätte med enorm 750 alfa-skada och skön gun depression (-8°).",
+      "whyGood": "Hela linjen från Tier VII upp till X är riktigt bra. Att smälla in 750 skada per skott gör varje träff till en fest!",
+      "watchOut": "Lång omladdningstid och svagt undre pansar (lower plate) — ha alltid täckning efter att du skjutit."
+    },
+    {
+      "id": "e-100",
+      "name": "E 100 (via E 75)",
+      "nation": "Tyskland",
+      "flag": "🇩🇪",
+      "tankClass": "heavy",
+      "classLabel": "Tung stridsvagn (Heavy)",
+      "difficulty": "Medel",
+      "diffColor": "cyan",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "Tiger I → Tiger II → E 75 → E 100",
+      "playstyle": "Tysk stadsstridskung! Enorm HP-pool, tungt pansar och valfri 12,8 cm eller 15 cm kanon.",
+      "whyGood": "Tiger II och E 75 tillhör spelets roligaste och mest pålitliga heavies, och E 100 har fått fina buffar.",
+      "watchOut": "Vinkla alltid tornet cirka 25–30° bort från fienden medan du laddar om så att ingen skjuter rakt igenom frontplåten."
+    },
+    {
+      "id": "obj-430u",
+      "name": "Object 430U",
+      "nation": "Sovjetunionen",
+      "flag": "🇷🇺",
+      "tankClass": "medium",
+      "classLabel": "Medeltung stridsvagn (Medium)",
+      "difficulty": "Lätt (Förlåtande)",
+      "diffColor": "green",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "T-44 → Obj. 430 → Obj. 430U",
+      "playstyle": "En medium med pansar som en tung stridsvagn och hög 440 alfa-skada.",
+      "whyGood": "Du behöver inte välja mellan fart och pansar — 430U klarar närstrid mot heavies och studsar skott från alla håll.",
+      "watchOut": "Dålig gun depression (-5°), så undvik de brantaste kullarna och strid hellre på plattare mark."
+    },
+    {
+      "id": "udes-15-16",
+      "name": "UDES 15/16",
+      "nation": "Sverige",
+      "flag": "🇸🇪",
+      "tankClass": "medium",
+      "classLabel": "Medeltung stridsvagn (Medium)",
+      "difficulty": "Medel",
+      "diffColor": "cyan",
+      "freeBranchPick": true,
+      "swedish": true,
+      "highlights": "Leo → UDES 14 Alt 5 → UDES 16 → UDES 15/16",
+      "playstyle": "Svensk kull-specialist med automatiskt hydropneumatiskt chassi, grymt kamouflage och 440 skada.",
+      "whyGood": "Otroligt kul spelstil på kullar tack vare -13° gun depression i belägringsläget och ett platt, svårträffat torn.",
+      "watchOut": "Tunna sidor och långsamma APCR/HEAT-skott — håll dig på medeldistans och visa aldrig sidan mot stora kalibrar."
+    },
+    {
+      "id": "kranvagn",
+      "name": "Kranvagn",
+      "nation": "Sverige",
+      "flag": "🇸🇪",
+      "tankClass": "heavy",
+      "classLabel": "Tung stridsvagn (Heavy)",
+      "difficulty": "Medel",
+      "diffColor": "cyan",
+      "freeBranchPick": false,
+      "swedish": true,
+      "highlights": "Emil I → Emil II → Kranvagn",
+      "playstyle": "Svensk autoloader-heavy med -12° gun depression och ett torn som nästan inget kan penetrera.",
+      "whyGood": "Emil II och Kranvagn dominerar kullar med 3-skottsmagasin på ~1 320 skada och trygg reträtt.",
+      "watchOut": "Låg penetrationskraft på guld-HEAT och papperstunnt chassi — visa aldrig något annat än tornet!"
+    },
+    {
+      "id": "strv-103b",
+      "name": "Strv 103B",
+      "nation": "Sverige",
+      "flag": "🇸🇪",
+      "tankClass": "td",
+      "classLabel": "Pansarvärnskanonvagn (TD)",
+      "difficulty": "Medel (Belägringsläge)",
+      "diffColor": "purple",
+      "freeBranchPick": false,
+      "swedish": true,
+      "highlights": "UDES 03 → Strv 103-0 → Strv 103B",
+      "playstyle": "Svenska kilen! Osynlig laserkannon i Siege Mode med galen DPM och auto-bounce-vinkel mot mindre kanoner.",
+      "whyGood": "Spelets mest träffsäkra kanon och bäst kamouflage — ett måste i varje svensk garage!",
+      "watchOut": "Se upp för kanoner över 120 mm (Overmatch-regeln!) och planera alltid din flyktväg innan du byter till Siege Mode."
+    },
+    {
+      "id": "m48-patton",
+      "name": "M48A5 Patton",
+      "nation": "USA",
+      "flag": "🇺🇸",
+      "tankClass": "medium",
+      "classLabel": "Medeltung stridsvagn (Medium)",
+      "difficulty": "Lätt–Medel",
+      "diffColor": "green",
+      "freeBranchPick": false,
+      "swedish": false,
+      "highlights": "T20 → Pershing → M46 Patton → M48A5 Patton",
+      "playstyle": "Klassisk amerikansk allround-medium med toppklass på sikt, gun handling och stabilt torn.",
+      "whyGood": "Kanonen träffar allt även i rörelse och -9° gun depression gör att den fungerar på varenda karta i spelet.",
+      "watchOut": "Lite stor och inte lika snabb som lätta mediums — kör med stöd och försök inte vinna kapplöpningar."
+    },
+    {
+      "id": "t110e3",
+      "name": "T110E3",
+      "nation": "USA",
+      "flag": "🇺🇸",
+      "tankClass": "td",
+      "classLabel": "Pansarvärnskanonvagn (TD)",
+      "difficulty": "Lätt (Bunkerpansar)",
+      "diffColor": "green",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "T28 → T95 → T110E3",
+      "playstyle": "Rullande bunker! Kör rakt emot fienden i korridorer, göm underredet och slå för 750 skada.",
+      "whyGood": "T95 (\"Doom Turtle\") på Tier IX och T110E3 på Tier X är bland de roligaste och mest förlåtande pansarvagnarna i spelet.",
+      "watchOut": "Saknar torn och är långsam — bli aldrig ensam på en flank där snabba mediums kan köra runt dig."
+    },
+    {
+      "id": "badger",
+      "name": "FV217 Badger",
+      "nation": "Storbritannien",
+      "flag": "🇬🇧",
+      "tankClass": "td",
+      "classLabel": "Pansarvärnskanonvagn (TD)",
+      "difficulty": "Medel",
+      "diffColor": "cyan",
+      "freeBranchPick": false,
+      "swedish": false,
+      "highlights": "AT 15 → Tortoise → FV217 Badger",
+      "playstyle": "DPM-monster med skottsäker front när du använder dina -10° gun depression över ett litet krön.",
+      "whyGood": "Tortoise (Tier IX) och Badger smälter bort motståndare på sekunder med blixtsnabb omladdning.",
+      "watchOut": "Nedre frontplåten (lower plate) är stor och mjuk — hitta alltid en liten backe eller rasmassa att dölja den bakom."
+    },
+    {
+      "id": "fv4005",
+      "name": "FV4005 Stage II",
+      "nation": "Storbritannien",
+      "flag": "🇬🇧",
+      "tankClass": "td",
+      "classLabel": "Pansarvärnskanonvagn (TD · Meme)",
+      "difficulty": "Kaos / Meme",
+      "diffColor": "amber",
+      "freeBranchPick": false,
+      "swedish": false,
+      "highlights": "Charioteer → Conway → FV4005",
+      "playstyle": "Spelets mest ökända \"Shitbarn\" — noll pansar men en 183 mm kanon som kan radera en vagn på 1 750 skada i ett skott.",
+      "whyGood": "Ren och skär underhållning! Dessutom är Tier VIII Charioteer och Tier IX Conway faktiskt riktigt vassa längs vägen.",
+      "watchOut": "Tornet penetreras av allt (även HE!) och kanonen siktar långsamt — skjut och backa in i skydd direkt!"
+    }
+  ],
+  "equipmentSets": [
+    {
+      "role": "Heavy Brawler",
+      "badge": "Närstrid & Pansar",
+      "badgeColor": "amber",
+      "slots": [
+        "Improved Hardening (extra HP & starkare band)",
+        "Gun Rammer (snabbare omladdning)",
+        "Vertical Stabilizer (eller Turbocharger på långsamma heavies)"
+      ],
+      "crewPerks": "Repairs först på alla! Därefter Brothers in Arms, Snap Shot, Smooth Ride och Safe Stowage.",
+      "note": "Extra HP från Hardening låter dig vinna närstrider oftare och hindrar att du blir spårad på ett enda skott."
+    },
+    {
+      "role": "Allround Medium",
+      "badge": "Flexibel & Rolig",
+      "badgeColor": "cyan",
+      "slots": [
+        "Vertical Stabilizer (skjut träffsäkert i rörelse)",
+        "Gun Rammer (högre skada per minut)",
+        "Coated Optics (eller Turbocharger för mer fart)"
+      ],
+      "crewPerks": "Brothers in Arms + Repairs / Concealment beroende på pansar, plus Recon & Situational Awareness för sikt.",
+      "note": "Det klassiska guldpaketet som fungerar på nästan varje medium från Tier VI till X."
+    },
+    {
+      "role": "Assault TD",
+      "badge": "Bunker & Front",
+      "badgeColor": "purple",
+      "slots": [
+        "Improved Hardening (HP & bandskydd)",
+        "Gun Rammer (maxad eldkraft)",
+        "Turbocharger (livsviktig extra fart!)"
+      ],
+      "crewPerks": "Repairs på hela besättningen (så att du inte blir cirklad), Brothers in Arms, Clutch Braking och Off-Road Driving.",
+      "note": "Turbocharger på en T95, T110E3 eller Tortoise gör enorm skillnad — du hinner fram till striden i tid!"
+    },
+    {
+      "role": "Sniper TD",
+      "badge": "Precision & Camo",
+      "badgeColor": "green",
+      "slots": [
+        "Gun Rammer (snabbare skott)",
+        "Improved Aiming (tajtare siktecirkel på långt håll)",
+        "Low Noise Exhaust System (eller Binoculars / Turbo på Strv)"
+      ],
+      "crewPerks": "Concealment (kamouflage) först på alla, följt av Brothers in Arms, Deadeye och Situational Awareness.",
+      "note": "Bättre precision + lågt ljud/kamouflage gör att du kan träffa svaga punkter på 450 meter utan att bli sedd."
+    },
+    {
+      "role": "Light Scout",
+      "badge": "Vision & Spotting",
+      "badgeColor": "green",
+      "slots": [
+        "Commander's Vision System (CVS – avslöjar fiender i buskar!)",
+        "Coated Optics (+10 % synräckvidd)",
+        "Low Noise Exhaust System (svårare att spotta dig)"
+      ],
+      "crewPerks": "Concealment + Brothers in Arms först, sedan Recon och Situational Awareness så fort du kan.",
+      "note": "CVS i första special-slotten på Tier VIII–X lätta vagnar är spelets starkaste kombination för att dominera öppna kartor."
+    }
+  ],
+  "combatCheatSheet": [
+    {
+      "title": "15-meters buskregeln",
+      "tag": "Kamouflage",
+      "tagColor": "green",
+      "rule": "Stå i busken för att spotta fienden (busken blir genomskinlig). Backa sedan minst 15 meter tills busken blir helt ogenomskinlig innan du skjuter — då tappar du inte din kamouflagebonus och förblir osynlig!"
+    },
+    {
+      "title": "Sidescraping (~20 grader)",
+      "tag": "Pansar",
+      "tagColor": "amber",
+      "rule": "Kör intill en husvägg, göm fronten mot väggen och backa ut snett i cirka 20° vinkel så bara sidan och baken sticker ut. Skjuter fienden på sidan i den skarpa vinkeln studsar skottet rakt av!"
+    },
+    {
+      "title": "Hull-down & gun depression",
+      "tag": "Position",
+      "tagColor": "cyan",
+      "rule": "Göm alltid ditt mjuka chassi bakom en kulle, krater eller rasmassa så att bara ditt starka torn tittar upp. Har du bra gun depression (-8° till -13°) kan du skjuta utan att visa en enda svag punkt."
+    },
+    {
+      "title": "Overmatch 3x-regeln",
+      "tag": "Mekanik",
+      "tagColor": "purple",
+      "rule": "Är din kanons kaliber MER än 3 gånger tjockare än fiendens pansarplåt (t.ex. 122 mm kanon mot 40 mm tak/sida) går AP/APCR-skottet rakt igenom oavsett vinkel! Se upp för detta i Strv 103B och UDES."
+    },
+    {
+      "title": "Minimap-regeln (var 5:e sekund)",
+      "tag": "Spelförståelse",
+      "tagColor": "cyan",
+      "rule": "Gör minimapen så stor som möjligt med '+'-tangenten och släng ett öga på den var 5:e sekund. Ser du att din andra flank har kollapsat? Vänd hem i tid och försvara basen i stället för att bli omringad!"
+    },
+    {
+      "title": "När du ska byta ammo (AP / Premium / HE)",
+      "tag": "Eldkraft",
+      "tagColor": "amber",
+      "rule": "Använd standard-AP/APCR för vanlig strid. Byt till Premium-ammo (guld) när du möter supertjockt frontpansar du annars studsar på, och ladda HE bara mot helt oskyddade vagnar (FV4005, arty, lätta vagnar) eller för att nolla en bas-capture!"
+    }
+  ],
+  "externalTools": [
+    { "name": "Tanks.gg (3D-pansar & svaga punkter)", "url": "https://tanks.gg/" },
+    { "name": "Skill4ltu Index (Utrustning, Perks & Betyg)", "url": "https://skill4ltu.eu/" },
+    { "name": "Tomato.gg (Statistik & Vagn-meta)", "url": "https://tomato.gg/" },
+    { "name": "WoT Inspector (Detaljerade 3D-kartor)", "url": "https://wotinspector.com/" }
+  ]
+}

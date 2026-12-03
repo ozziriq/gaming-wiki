@@ -522,6 +522,19 @@ function initCopyButtons() {
     });
   });
 
+  document.querySelectorAll('.copy-code-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-text') || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Kopierade referral-koden ${text}!`);
+      } catch {
+        prompt('Kopiera Star Citizen referral-koden:', text);
+      }
+    });
+  });
+
   document.getElementById('resetProgressBtn').addEventListener('click', () => {
     if (!confirm('Vill du återställa alla dina avbockningar?')) return;
     localStorage.removeItem(STORAGE_KEY);
