@@ -139,6 +139,10 @@
 
           <div class="wot-tactical-grid">
             <div class="wot-map-panel">
+              <div class="wot-map-toolbar">
+                <span class="sub">Klicka på ikon för info · klicka på bakgrund eller knapp för fullskärm</span>
+                <button id="expandMapBtn" class="wot-expand-btn" type="button">🔍 Maximera (F)</button>
+              </div>
               <div class="wot-minimap-frame">
                 <div class="wot-grid-corner" aria-hidden="true">#</div>
                 <div class="wot-cols-axis" aria-hidden="true">
@@ -157,11 +161,59 @@
               <div id="zoneReadout" class="wot-zone-readout"></div>
 
               <div class="wot-legend" aria-label="Färgförklaring">
-                <span class="wot-legend-item"><span class="role-dot heavy"></span> Heavy</span>
-                <span class="wot-legend-item"><span class="role-dot medium"></span> Medium</span>
-                <span class="wot-legend-item"><span class="role-dot td"></span> TD</span>
-                <span class="wot-legend-item"><span class="role-dot light"></span> Light</span>
-                <span class="wot-legend-item"><span class="role-dot danger"></span> Varning / Undvik</span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="-5 -5 10 10" aria-hidden="true">
+                    <circle cx="0" cy="0" r="4.3" fill="#070b12" stroke="#f87171" stroke-width="0.7" />
+                    <polygon points="0,-3.1 2.9,-0.7 2.2,2.5 0,3.2 -2.2,2.5 -2.9,-0.7" fill="#f87171" stroke="#ffffff" stroke-width="0.45" stroke-linejoin="round" />
+                    <line x1="-1.4" y1="-0.55" x2="1.4" y2="-0.55" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="-1.4" y1="0.75" x2="1.4" y2="0.75" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" />
+                  </svg>
+                  Heavy
+                </span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="-5 -5 10 10" aria-hidden="true">
+                    <circle cx="0" cy="0" r="4.3" fill="#070b12" stroke="#38bdf8" stroke-width="0.7" />
+                    <polygon points="0,-3.1 3.1,0 0,3.1 -3.1,0" fill="#38bdf8" stroke="#ffffff" stroke-width="0.45" stroke-linejoin="round" />
+                    <line x1="-1.35" y1="1.35" x2="1.35" y2="-1.35" stroke="#ffffff" stroke-width="0.75" stroke-linecap="round" />
+                  </svg>
+                  Medium
+                </span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="-5 -5 10 10" aria-hidden="true">
+                    <circle cx="0" cy="0" r="4.3" fill="#070b12" stroke="#c084fc" stroke-width="0.7" />
+                    <polygon points="-2.8,-2.0 2.8,-2.0 0,3.0" fill="#c084fc" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />
+                  </svg>
+                  ▼ TD
+                </span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="-5 -5 10 10" aria-hidden="true">
+                    <circle cx="0" cy="0" r="4.3" fill="#070b12" stroke="#34d399" stroke-width="0.7" />
+                    <polygon points="0,-3.0 3.0,0 0,3.0 -3.0,0" fill="#34d399" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round" />
+                  </svg>
+                  ◆ Light
+                </span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="-5 -5 10 10" aria-hidden="true">
+                    <polygon points="-1.8,-4.2 1.8,-4.2 4.2,-1.8 4.2,1.8 1.8,4.2 -1.8,4.2 -4.2,1.8 -4.2,-1.8" fill="#14090d" stroke="#f59e0b" stroke-width="0.8" stroke-linejoin="round" />
+                    <path d="M -1.9,-1.9 L 1.9,1.9 M 1.9,-1.9 L -1.9,1.9" stroke="#f87171" stroke-width="1.25" stroke-linecap="round" />
+                  </svg>
+                  ✕ Fälla / Undvik
+                </span>
+                <span class="wot-legend-item">
+                  <svg class="wot-legend-svg" viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M 1,12 L 5,1 A 11,11 0 0 1 13,9 Z" fill="rgba(192, 132, 252, 0.25)" stroke="rgba(192, 132, 252, 0.7)" stroke-width="0.8" stroke-dasharray="1.5 1.1" />
+                    <line x1="1.5" y1="11.5" x2="10.5" y2="3.5" stroke="#c084fc" stroke-width="1.3" stroke-linecap="round" />
+                    <polygon points="12.2,2.0 7.6,3.1 10.6,6.4" fill="#c084fc" />
+                  </svg>
+                  ➔ Siktriktning / Skottkon
+                </span>
+                <div class="wot-legend-terrain">
+                  <span class="wot-legend-item"><span class="terrain-swatch water"></span> Vatten</span>
+                  <span class="wot-legend-item"><span class="terrain-swatch hills"></span> Kulle</span>
+                  <span class="wot-legend-item"><span class="terrain-swatch forest"></span> Skog</span>
+                  <span class="wot-legend-item"><span class="terrain-swatch city"></span> Stad</span>
+                  <span class="wot-legend-item"><span class="terrain-swatch base"></span> Bas I/II</span>
+                </div>
               </div>
             </div>
 
@@ -223,7 +275,14 @@
             <button class="filter-btn" data-tech-filter="heavy" type="button">Heavy</button>
             <button class="filter-btn" data-tech-filter="medium" type="button">Medium</button>
             <button class="filter-btn" data-tech-filter="td" type="button">TD</button>
-            <button class="filter-btn" data-tech-filter="swedish" type="button">🇸🇪 Sverige</button>
+            <button class="filter-btn" data-tech-filter="swedish" type="button">
+              <svg class="wot-flag" viewBox="0 0 28 18" aria-hidden="true">
+                <rect width="28" height="18" fill="#006aa7" />
+                <rect x="8" width="3.6" height="18" fill="#fecc00" />
+                <rect y="7.2" width="28" height="3.6" fill="#fecc00" />
+              </svg>
+              <span>Sverige</span>
+            </button>
           </div>
 
           <div id="techTreesGrid" class="wot-tech-grid"></div>
@@ -247,7 +306,63 @@
           </div>
         </section>
       </div>
+
+      <footer class="hub-footer" style="margin-top:28px;">
+        <div><strong>Inofficiell fansajt:</strong> Ej kopplad till, sponsrad eller godkänd av Wargaming.net.</div>
+        <div>World of Tanks och dess kartgrafik är varumärken tillhörande Wargaming.net.</div>
+      </footer>
     </main>
+  </div>
+
+  <div id="mapModal" class="wot-map-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalMapTitle">
+    <div class="wot-map-modal-dialog">
+      <div class="wot-map-modal-header">
+        <div class="wot-map-title-group">
+          <h3 id="modalMapTitle">Karta</h3>
+          <span id="modalMapBadge" class="badge cyan"></span>
+        </div>
+        <button id="closeMapModalBtn" class="wot-modal-close" type="button">✕ Stäng (Esc)</button>
+      </div>
+
+      <div class="wot-controls-bar" style="margin-bottom:10px;">
+        <div class="wot-control-row" aria-label="Välj spawn i fullskärm">
+          <span class="wot-control-label">Spawn</span>
+          <button class="wot-toggle-btn active" data-spawn="both" type="button">Båda spawns</button>
+          <button class="wot-toggle-btn" data-spawn="north" type="button">⬆️ Norr</button>
+          <button class="wot-toggle-btn" data-spawn="south" type="button">⬇️ Söder</button>
+        </div>
+        <div class="wot-control-row" aria-label="Välj vagnsklass i fullskärm">
+          <span class="wot-control-label">Klass</span>
+          <button class="wot-toggle-btn wot-class-btn active" data-class="all" type="button">Alla klasser</button>
+          <button class="wot-toggle-btn wot-class-btn" data-class="heavy" type="button"><span class="role-dot heavy"></span> Heavy</button>
+          <button class="wot-toggle-btn wot-class-btn" data-class="medium" type="button"><span class="role-dot medium"></span> Medium</button>
+          <button class="wot-toggle-btn wot-class-btn" data-class="td" type="button"><span class="role-dot td"></span> TD</button>
+          <button class="wot-toggle-btn wot-class-btn" data-class="light" type="button"><span class="role-dot light"></span> Light</button>
+        </div>
+      </div>
+
+      <div class="wot-map-modal-body">
+        <div class="wot-minimap-frame wot-minimap-frame-lg">
+          <div class="wot-grid-corner" aria-hidden="true">#</div>
+          <div class="wot-cols-axis" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>0</span>
+          </div>
+          <div class="wot-rows-axis" aria-hidden="true">
+            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span>
+            <span>F</span><span>G</span><span>H</span><span>J</span><span>K</span>
+          </div>
+          <div class="wot-svg-wrap">
+            <svg id="modalMinimapSvg" class="wot-minimap-svg" viewBox="0 0 100 100" role="img" aria-label="Maximerad taktisk 10x10-karta"></svg>
+          </div>
+        </div>
+
+        <div class="wot-modal-side">
+          <div id="modalZoneReadout" class="wot-zone-readout"></div>
+          <div id="modalPinList" class="wot-modal-pin-list"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" aria-live="polite"></div>

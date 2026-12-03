@@ -67,8 +67,8 @@
     {
       "id": "is-7",
       "name": "IS-7",
-      "nation": "Sovjetunionen",
-      "flag": "🇷🇺",
+      "nation": "Sovjetunionen (USSR)",
+      "nationCode": "ussr",
       "tankClass": "heavy",
       "classLabel": "Tung stridsvagn (Heavy)",
       "difficulty": "Lätt (Nybörjarvänlig)",
@@ -78,13 +78,14 @@
       "highlights": "KV-1S → IS → IS-3 → Obj. 257 → IS-7",
       "playstyle": "Snabb tung anfallsvagn med nästan ogenomträngligt torn och magiskt sidopansar.",
       "whyGood": "Förlåter misstag bättre än någon annan Tier X-heavy. Med Turbo når du nyckelpositioner före motståndaren!",
-      "watchOut": "Vinkla inte fronten (pike nose) i sidled — peka alltid nosen rakt mot den farligaste fienden."
+      "watchOut": "Vinkla inte fronten (pike nose) i sidled — peka alltid nosen rakt mot den farligaste fienden.",
+      "equipHint": "Hardening + Rammer + Turbo"
     },
     {
       "id": "60tp",
       "name": "60TP Lewandowskiego",
       "nation": "Polen",
-      "flag": "🇵🇱",
+      "nationCode": "poland",
       "tankClass": "heavy",
       "classLabel": "Tung stridsvagn (Heavy)",
       "difficulty": "Lätt–Medel",
@@ -94,13 +95,14 @@
       "highlights": "53TP → 50TP → 60TP",
       "playstyle": "Tung hull-down-jätte med enorm 750 alfa-skada och skön gun depression (-8°).",
       "whyGood": "Hela linjen från Tier VII upp till X är riktigt bra. Att smälla in 750 skada per skott gör varje träff till en fest!",
-      "watchOut": "Lång omladdningstid och svagt undre pansar (lower plate) — ha alltid täckning efter att du skjutit."
+      "watchOut": "Lång omladdningstid och svagt undre pansar (lower plate) — ha alltid täckning efter att du skjutit.",
+      "equipHint": "Hardening + Rammer + Vertical Stabilizer"
     },
     {
       "id": "e-100",
       "name": "E 100 (via E 75)",
       "nation": "Tyskland",
-      "flag": "🇩🇪",
+      "nationCode": "germany",
       "tankClass": "heavy",
       "classLabel": "Tung stridsvagn (Heavy)",
       "difficulty": "Medel",
@@ -110,13 +112,31 @@
       "highlights": "Tiger I → Tiger II → E 75 → E 100",
       "playstyle": "Tysk stadsstridskung! Enorm HP-pool, tungt pansar och valfri 12,8 cm eller 15 cm kanon.",
       "whyGood": "Tiger II och E 75 tillhör spelets roligaste och mest pålitliga heavies, och E 100 har fått fina buffar.",
-      "watchOut": "Vinkla alltid tornet cirka 25–30° bort från fienden medan du laddar om så att ingen skjuter rakt igenom frontplåten."
+      "watchOut": "Vinkla alltid tornet cirka 25–30° bort från fienden medan du laddar om så att ingen skjuter rakt igenom frontplåten.",
+      "equipHint": "Hardening + Rammer + Vertical Stabilizer"
+    },
+    {
+      "id": "fv230-canopener",
+      "name": "FV230 Canopener",
+      "nation": "Storbritannien",
+      "nationCode": "uk",
+      "tankClass": "heavy",
+      "classLabel": "Tung stridsvagn (Heavy · Dubbelpipig)",
+      "difficulty": "Lätt–Medel",
+      "diffColor": "green",
+      "freeBranchPick": true,
+      "swedish": false,
+      "highlights": "Churchill VII → FV224 Chopper → FV227 Conceiver → FV229 Contender → FV230 Canopener",
+      "playstyle": "Brittisk dubbelpipig 120 mm-heavy! Välj mellan rappa enkelskott eller en brutal dubbelsalva på 840 skada från ett superstarkt hull-down-torn.",
+      "whyGood": "Du är aldrig låst i långa magasinladdningar — ta snabba enkelskott i vanliga byten och tryck av båda piporna när fienden gör ett misstag. -10° gun depression gör den busenkel på kullar!",
+      "watchOut": "Omladdningen efter en dubbelsalva tar längre tid och chassit är mjukare än tornet — göm alltid underredet bakom en ås eller husknut.",
+      "equipHint": "Hardening + Vertical Stabilizer + Turbo"
     },
     {
       "id": "obj-430u",
       "name": "Object 430U",
-      "nation": "Sovjetunionen",
-      "flag": "🇷🇺",
+      "nation": "Sovjetunionen (USSR)",
+      "nationCode": "ussr",
       "tankClass": "medium",
       "classLabel": "Medeltung stridsvagn (Medium)",
       "difficulty": "Lätt (Förlåtande)",
@@ -126,13 +146,14 @@
       "highlights": "T-44 → Obj. 430 → Obj. 430U",
       "playstyle": "En medium med pansar som en tung stridsvagn och hög 440 alfa-skada.",
       "whyGood": "Du behöver inte välja mellan fart och pansar — 430U klarar närstrid mot heavies och studsar skott från alla håll.",
-      "watchOut": "Dålig gun depression (-5°), så undvik de brantaste kullarna och strid hellre på plattare mark."
+      "watchOut": "Dålig gun depression (-5°), så undvik de brantaste kullarna och strid hellre på plattare mark.",
+      "equipHint": "Rammer + Vertical Stabilizer + Turbo"
     },
     {
       "id": "udes-15-16",
       "name": "UDES 15/16",
       "nation": "Sverige",
-      "flag": "🇸🇪",
+      "nationCode": "sweden",
       "tankClass": "medium",
       "classLabel": "Medeltung stridsvagn (Medium)",
       "difficulty": "Medel",
@@ -142,13 +163,31 @@
       "highlights": "Leo → UDES 14 Alt 5 → UDES 16 → UDES 15/16",
       "playstyle": "Svensk kull-specialist med automatiskt hydropneumatiskt chassi, grymt kamouflage och 440 skada.",
       "whyGood": "Otroligt kul spelstil på kullar tack vare -13° gun depression i belägringsläget och ett platt, svårträffat torn.",
-      "watchOut": "Tunna sidor och långsamma APCR/HEAT-skott — håll dig på medeldistans och visa aldrig sidan mot stora kalibrar."
+      "watchOut": "Tunna sidor och långsamma APCR/HEAT-skott — håll dig på medeldistans och visa aldrig sidan mot stora kalibrar.",
+      "equipHint": "Rammer + Vertical Stabilizer + Turbo (eller Optics)"
+    },
+    {
+      "id": "e-50-m",
+      "name": "E 50 Ausf. M",
+      "nation": "Tyskland",
+      "nationCode": "germany",
+      "tankClass": "medium",
+      "classLabel": "Medeltung stridsvagn (Medium)",
+      "difficulty": "Lätt–Medel",
+      "diffColor": "green",
+      "freeBranchPick": false,
+      "swedish": false,
+      "highlights": "Panther → Panther II → E 50 → E 50 Ausf. M",
+      "playstyle": "Klassisk tysk allround-medium med stenhård vinklad frontplåt, laserrak prickskyttekanon och tyngd för klockrena ramningar.",
+      "whyGood": "E 50 och E 50 Ausf. M är ren avslappnad spelglädje: du snipar lika bra på 400 meter som du brakar rakt in i lättare vagnar i nedförsbacke!",
+      "watchOut": "Stor silhuett och platt tornfront rakt framifrån — vinkla lätt mellan skotten och visa inte underredet i onödan.",
+      "equipHint": "Rammer + Vertical Stabilizer + Turbo (eller Optics)"
     },
     {
       "id": "kranvagn",
       "name": "Kranvagn",
       "nation": "Sverige",
-      "flag": "🇸🇪",
+      "nationCode": "sweden",
       "tankClass": "heavy",
       "classLabel": "Tung stridsvagn (Heavy)",
       "difficulty": "Medel",
@@ -158,13 +197,14 @@
       "highlights": "Emil I → Emil II → Kranvagn",
       "playstyle": "Svensk autoloader-heavy med -12° gun depression och ett torn som nästan inget kan penetrera.",
       "whyGood": "Emil II och Kranvagn dominerar kullar med 3-skottsmagasin på ~1 320 skada och trygg reträtt.",
-      "watchOut": "Låg penetrationskraft på guld-HEAT och papperstunnt chassi — visa aldrig något annat än tornet!"
+      "watchOut": "Låg penetrationskraft på guld-HEAT och papperstunnt chassi — visa aldrig något annat än tornet!",
+      "equipHint": "Vertical Stabilizer + Turbo + Vents"
     },
     {
       "id": "strv-103b",
       "name": "Strv 103B",
       "nation": "Sverige",
-      "flag": "🇸🇪",
+      "nationCode": "sweden",
       "tankClass": "td",
       "classLabel": "Pansarvärnskanonvagn (TD)",
       "difficulty": "Medel (Belägringsläge)",
@@ -174,13 +214,14 @@
       "highlights": "UDES 03 → Strv 103-0 → Strv 103B",
       "playstyle": "Svenska kilen! Osynlig laserkannon i Siege Mode med galen DPM och auto-bounce-vinkel mot mindre kanoner.",
       "whyGood": "Spelets mest träffsäkra kanon och bäst kamouflage — ett måste i varje svensk garage!",
-      "watchOut": "Se upp för kanoner över 120 mm (Overmatch-regeln!) och planera alltid din flyktväg innan du byter till Siege Mode."
+      "watchOut": "Se upp för kanoner över 120 mm (Overmatch-regeln!) och planera alltid din flyktväg innan du byter till Siege Mode.",
+      "equipHint": "Rammer + Turbo + Binoculars (eller Low Noise)"
     },
     {
       "id": "m48-patton",
       "name": "M48A5 Patton",
       "nation": "USA",
-      "flag": "🇺🇸",
+      "nationCode": "usa",
       "tankClass": "medium",
       "classLabel": "Medeltung stridsvagn (Medium)",
       "difficulty": "Lätt–Medel",
@@ -190,13 +231,14 @@
       "highlights": "T20 → Pershing → M46 Patton → M48A5 Patton",
       "playstyle": "Klassisk amerikansk allround-medium med toppklass på sikt, gun handling och stabilt torn.",
       "whyGood": "Kanonen träffar allt även i rörelse och -9° gun depression gör att den fungerar på varenda karta i spelet.",
-      "watchOut": "Lite stor och inte lika snabb som lätta mediums — kör med stöd och försök inte vinna kapplöpningar."
+      "watchOut": "Lite stor och inte lika snabb som lätta mediums — kör med stöd och försök inte vinna kapplöpningar.",
+      "equipHint": "Rammer + Vertical Stabilizer + Coated Optics"
     },
     {
       "id": "t110e3",
       "name": "T110E3",
       "nation": "USA",
-      "flag": "🇺🇸",
+      "nationCode": "usa",
       "tankClass": "td",
       "classLabel": "Pansarvärnskanonvagn (TD)",
       "difficulty": "Lätt (Bunkerpansar)",
@@ -206,13 +248,14 @@
       "highlights": "T28 → T95 → T110E3",
       "playstyle": "Rullande bunker! Kör rakt emot fienden i korridorer, göm underredet och slå för 750 skada.",
       "whyGood": "T95 (\"Doom Turtle\") på Tier IX och T110E3 på Tier X är bland de roligaste och mest förlåtande pansarvagnarna i spelet.",
-      "watchOut": "Saknar torn och är långsam — bli aldrig ensam på en flank där snabba mediums kan köra runt dig."
+      "watchOut": "Saknar torn och är långsam — bli aldrig ensam på en flank där snabba mediums kan köra runt dig.",
+      "equipHint": "Hardening + Rammer + Turbo"
     },
     {
       "id": "badger",
       "name": "FV217 Badger",
       "nation": "Storbritannien",
-      "flag": "🇬🇧",
+      "nationCode": "uk",
       "tankClass": "td",
       "classLabel": "Pansarvärnskanonvagn (TD)",
       "difficulty": "Medel",
@@ -222,13 +265,14 @@
       "highlights": "AT 15 → Tortoise → FV217 Badger",
       "playstyle": "DPM-monster med skottsäker front när du använder dina -10° gun depression över ett litet krön.",
       "whyGood": "Tortoise (Tier IX) och Badger smälter bort motståndare på sekunder med blixtsnabb omladdning.",
-      "watchOut": "Nedre frontplåten (lower plate) är stor och mjuk — hitta alltid en liten backe eller rasmassa att dölja den bakom."
+      "watchOut": "Nedre frontplåten (lower plate) är stor och mjuk — hitta alltid en liten backe eller rasmassa att dölja den bakom.",
+      "equipHint": "Hardening + Rammer + Turbo"
     },
     {
       "id": "fv4005",
       "name": "FV4005 Stage II",
       "nation": "Storbritannien",
-      "flag": "🇬🇧",
+      "nationCode": "uk",
       "tankClass": "td",
       "classLabel": "Pansarvärnskanonvagn (TD · Meme)",
       "difficulty": "Kaos / Meme",
@@ -238,7 +282,8 @@
       "highlights": "Charioteer → Conway → FV4005",
       "playstyle": "Spelets mest ökända \"Shitbarn\" — noll pansar men en 183 mm kanon som kan radera en vagn på 1 750 skada i ett skott.",
       "whyGood": "Ren och skär underhållning! Dessutom är Tier VIII Charioteer och Tier IX Conway faktiskt riktigt vassa längs vägen.",
-      "watchOut": "Tornet penetreras av allt (även HE!) och kanonen siktar långsamt — skjut och backa in i skydd direkt!"
+      "watchOut": "Tornet penetreras av allt (även HE!) och kanonen siktar långsamt — skjut och backa in i skydd direkt!",
+      "equipHint": "Improved Aiming + Improved Rotation + Turbo"
     }
   ],
   "equipmentSets": [

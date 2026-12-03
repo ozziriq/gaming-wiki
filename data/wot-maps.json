@@ -8,13 +8,47 @@
       "typeColor": "cyan",
       "summary": "Klostergården i mitten och den östra vägen avgör oftast matchen. Håll koll på sidlinjerna så att ingen smyger upp bakom era tunga vagnar.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 52, "y": 8, "label": "I" },
+        "south": { "x": 52, "y": 92, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "90,0 100,0 100,100 90,100 88,75 91,50 88,25", "label": "Flod" }
+        ],
+        "hills": [
+          { "points": "42,36 58,36 62,50 58,64 42,64 38,50", "label": "Klosterhöjd" },
+          { "points": "4,18 22,18 25,45 25,65 20,84 4,84 2,50", "label": "Västhöjd" },
+          { "points": "72,22 86,25 87,50 86,75 72,78 68,50", "label": "Östkulle" }
+        ],
+        "forests": [
+          { "points": "10,8 28,8 26,20 12,20" },
+          { "points": "10,80 26,80 28,92 10,92" },
+          { "points": "74,10 86,12 85,24 73,22" },
+          { "points": "74,78 86,76 87,88 73,90" }
+        ],
+        "city": [
+          { "x": 45, "y": 42, "w": 11, "h": 16, "label": "Kloster" },
+          { "x": 44, "y": 14, "w": 8, "h": 5 },
+          { "x": 46, "y": 81, "w": 8, "h": 5 }
+        ],
+        "roads": [
+          { "d": "M 45 8 Q 20 22 14 50 Q 20 78 45 92", "kind": "road" },
+          { "d": "M 52 8 L 50 42 M 50 58 L 52 92", "kind": "road" },
+          { "d": "M 58 10 Q 82 24 83 50 Q 82 76 58 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 15, "y": 50, "r": 10, "role": "heavy", "grid": "E1–F2", "label": "Västra korridoren", "spawn": "both", "note": "Klassisk närstrid för tunga vagnar längs vägen och flodkanten. Vinnaren kan pressa mot fiendens bas." },
-        { "x": 50, "y": 50, "r": 10, "role": "medium", "grid": "E5–F6", "label": "Klostergården (Mitten)", "spawn": "both", "note": "Snabba vagnar tar gården tidigt för att skjuta in i både väst- och östflanken." },
-        { "x": 85, "y": 50, "r": 10, "role": "medium", "grid": "E8–F9", "label": "Östra vägen", "spawn": "both", "note": "Viktig medelflank med kullar och stenar. Ger grym korseld mot klostergården." },
-        { "x": 40, "y": 50, "r": 8, "role": "danger", "grid": "E4–F4", "label": "Öppna floddalen", "spawn": "both", "note": "Kör inte rakt ut i det öppna fältet väster om klostret – krypskyttar väntar i båda ändar." },
-        { "x": 20, "y": 15, "r": 8, "role": "td", "grid": "B2–B3", "label": "Norra TD-kullen", "spawn": "north", "note": "Täcker 1–2-linjen och straffar fiender som kliver fram för långt." },
-        { "x": 20, "y": 85, "r": 8, "role": "td", "grid": "J2–J3", "label": "Södra TD-kullen", "spawn": "south", "note": "Skjuter rakt ner längs västra korridoren och skyddar basen mot genombrott." }
+        { "x": 15, "y": 35, "aimX": 15, "aimY": 55, "role": "heavy", "grid": "D2", "label": "Västra vägen – norra stenen", "spawn": "north", "note": "Ställ dig bakom bergsväggen och stenen i D2 och håll vinkeln söderut mot F2 i västra korridoren." },
+        { "x": 75, "y": 36, "aimX": 78, "aimY": 56, "role": "medium", "grid": "D8", "label": "Östra vägen – norra krönet", "spawn": "north", "note": "Kör upp på lilla kullen vid D8, använd stenarna för hull-down och sikta söderut mot F8–F9." },
+        { "x": 24, "y": 15, "aimX": 16, "aimY": 46, "role": "td", "grid": "B3", "label": "Norra TD-busken (1–2-linjen)", "spawn": "north", "note": "Göm dig bakom buskraden vid B3 i skogsbrynet och bevaka västra korridoren ner mot E2." },
+        { "x": 44, "y": 37, "aimX": 52, "aimY": 54, "role": "light", "grid": "D5", "label": "Norra klosterrampen", "spawn": "north", "note": "Smyg upp i busken nedanför muren i D5 och spotta fiender som kör in på klostergården i E5–F6." },
+        { "x": 15, "y": 55, "aimX": 15, "aimY": 36, "role": "heavy", "grid": "F2", "label": "Västra vägen – södra hörnet", "spawn": "south", "note": "Krama bergsväggen och klipputsprånget i F2, vinkla fronten och sikta norrut mot D2." },
+        { "x": 75, "y": 55, "aimX": 78, "aimY": 36, "role": "medium", "grid": "F8", "label": "Östra vägen – södra åsen", "spawn": "south", "note": "Spela hull-down bakom åsen i F8, göm chassit och skjut norrut mot fiendens mediums i D8." },
+        { "x": 24, "y": 85, "aimX": 16, "aimY": 54, "role": "td", "grid": "J3", "label": "Södra TD-busken (1–2-linjen)", "spawn": "south", "note": "Stå 15 meter bakom buskarna i skogen vid J3 och straffa allt som trycker fram i F2." },
+        { "x": 56, "y": 56, "aimX": 48, "aimY": 42, "role": "light", "grid": "F6", "label": "Södra klosterinfarten", "spawn": "south", "note": "Ta position vid klosterväggen i F6 och spotta både innergården och eventuella pushar från D5." },
+        { "x": 35, "y": 47, "role": "danger", "grid": "E4", "label": "Öppna floddalen (Väst)", "spawn": "both", "note": "Dödszon mellan västhöjden och klostret – helt utan täckning mot TD:s i både B3 och J3." },
+        { "x": 64, "y": 48, "role": "danger", "grid": "E7", "label": "Öppna slätten (Öst)", "spawn": "both", "note": "Stanna inte i den låga sänkan nedanför klostermuren i E7; både klostret och östkullen ser dig fritt." }
       ],
       "classes": {
         "heavy": {
@@ -50,13 +84,46 @@
       "typeColor": "cyan",
       "summary": "Tunga vagnar avgör i ruinerna i norr medan snabba vagnar kämpar om parken i söder. Den öppna mittplatsen vid Brandenburger Tor är en ren dödsfälla tidigt.",
       "spawns": { "north": "Väst (1-raden)", "south": "Öst (0-raden)" },
+      "bases": {
+        "north": { "x": 8, "y": 50, "label": "V" },
+        "south": { "x": 92, "y": 50, "label": "Ö" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "0,46 100,46 100,53 0,53", "label": "Kanal" }
+        ],
+        "hills": [
+          { "points": "24,68 44,64 62,65 78,70 74,88 26,88", "label": "Park" }
+        ],
+        "forests": [
+          { "points": "16,66 36,64 38,88 14,88" },
+          { "points": "62,64 84,66 86,88 60,88" },
+          { "points": "40,70 60,70 58,86 42,86" }
+        ],
+        "city": [
+          { "x": 44, "y": 18, "w": 12, "h": 12, "label": "Bunker" },
+          { "x": 16, "y": 14, "w": 14, "h": 12 },
+          { "x": 18, "y": 30, "w": 16, "h": 10, "label": "Ruiner" },
+          { "x": 70, "y": 14, "w": 14, "h": 12 },
+          { "x": 66, "y": 30, "w": 16, "h": 10, "label": "Ruiner" },
+          { "x": 46, "y": 36, "w": 8, "h": 7, "label": "Torg" }
+        ],
+        "roads": [
+          { "d": "M 8 50 L 92 50", "kind": "road" },
+          { "d": "M 10 42 L 24 26 L 76 26 L 90 42", "kind": "road" },
+          { "d": "M 12 58 L 28 82 L 72 82 L 88 58", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 50, "y": 25, "r": 12, "role": "heavy", "grid": "C5–D6", "label": "Bunkern & Ruinerna", "spawn": "both", "note": "Huvudstriden för tunga vagnar bland rasmassor och bunkrar med gott skydd mot artilleri." },
-        { "x": 50, "y": 50, "r": 9, "role": "danger", "grid": "E5–F6", "label": "Öppna torget / Kanalen", "spawn": "both", "note": "Vidöppet område mitt i staden. Att korsa här tidigt ger korseld från båda flankerna." },
-        { "x": 50, "y": 80, "r": 12, "role": "medium", "grid": "H5–J6", "label": "Södra parken (Fältet)", "spawn": "both", "note": "Kullar, kratrar och buskar för mediums och lights. Vinnaren kontrollerar södra halvan." },
-        { "x": 20, "y": 30, "r": 8, "role": "td", "grid": "C2–D2", "label": "Västra TD-gatan", "spawn": "north", "note": "Ger skottlinjer in mot stadsgatorna och stoppar snabba rusher från norra bunkern." },
-        { "x": 85, "y": 30, "r": 8, "role": "td", "grid": "C9–D9", "label": "Östra TD-gatan", "spawn": "south", "note": "Täcker gatorna runt bunkern och skyddar östra basen." },
-        { "x": 50, "y": 70, "r": 8, "role": "light", "grid": "G5–G6", "label": "Kanten mot kanalen", "spawn": "both", "note": "Bra position för lätta vagnar att spotta södra parken och se om någon försöker flanka." }
+        { "x": 38, "y": 26, "aimX": 54, "aimY": 26, "role": "heavy", "grid": "C4", "label": "Bunkern – västra hörnet", "spawn": "north", "note": "Kör till rasmassan vid västra bunkerkanten i C4, göm underredet och skjut österut mot C6." },
+        { "x": 36, "y": 76, "aimX": 58, "aimY": 76, "role": "medium", "grid": "H4", "label": "Södra parken – västra kullen", "spawn": "north", "note": "Använd kratrarna och slänten i H4 för hull-down och täck övergången mot H6–H7." },
+        { "x": 18, "y": 35, "aimX": 46, "aimY": 35, "role": "td", "grid": "D2", "label": "Västra TD-gränden", "spawn": "north", "note": "Ställ dig vid hushörnet i D2 med fri skottlinje österut längs gatan mot D5–D6." },
+        { "x": 35, "y": 66, "aimX": 62, "aimY": 72, "role": "light", "grid": "G4", "label": "Västra kanalkanten (Park)", "spawn": "north", "note": "Glid in i buskraden vid G4 i parkens norra kant och spotta fiender som åker in mot G7–H7." },
+        { "x": 58, "y": 26, "aimX": 42, "aimY": 26, "role": "heavy", "grid": "C6", "label": "Bunkern – östra hörnet", "spawn": "south", "note": "Stå vid tegelhögarna öster om bunkern i C6, sidescrapa mot väggen och sikta västerut mot C4." },
+        { "x": 64, "y": 76, "aimX": 42, "aimY": 76, "role": "medium", "grid": "H7", "label": "Södra parken – östra åsen", "spawn": "south", "note": "Ta skydd bakom jordvallen i H7, kika upp med tornet och håll koll på fiendens mediums i H4." },
+        { "x": 84, "y": 35, "aimX": 54, "aimY": 35, "role": "td", "grid": "D9", "label": "Östra TD-gränden", "spawn": "south", "note": "Täck den långa ruinsträckan från husknuten i D9 och straffa vagnar som sticker ut i D5." },
+        { "x": 65, "y": 66, "aimX": 38, "aimY": 72, "role": "light", "grid": "G7", "label": "Östra kanalkanten (Park)", "spawn": "south", "note": "Ta buskarna vid strandbrinken i G7 för tidiga passiva spots över parken mot G4–H4." },
+        { "x": 48, "y": 45, "role": "danger", "grid": "E5", "label": "Brandenburger Tor / Kanalbron", "spawn": "both", "note": "Vidöppet torg mellan staden och kanalen. Att korsa här tidigt ger korseld från båda lagens TD:s." }
       ],
       "classes": {
         "heavy": {
@@ -92,13 +159,46 @@
       "typeColor": "purple",
       "summary": "Fyren i mitten och bergshyllan bredvid avgör nästan alltid Cliff. Får du kontroll över mitten kan du skjuta ner på allt som rör sig.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 38, "y": 9, "label": "I" },
+        "south": { "x": 38, "y": 91, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "84,0 100,0 100,100 84,100 79,75 82,50 79,25", "label": "Hav" }
+        ],
+        "hills": [
+          { "points": "42,32 62,36 66,50 62,64 42,68 36,50", "label": "Fyrberg" },
+          { "points": "4,22 20,24 22,50 20,76 4,78", "label": "Klippor" },
+          { "points": "18,18 32,18 30,30 18,28" },
+          { "points": "18,72 30,70 32,82 18,82" }
+        ],
+        "forests": [
+          { "points": "24,8 46,8 44,18 24,18" },
+          { "points": "54,14 70,18 68,28 54,24" },
+          { "points": "24,82 44,82 46,92 24,92" },
+          { "points": "54,76 68,72 70,82 54,86" }
+        ],
+        "city": [
+          { "x": 48, "y": 46, "w": 6, "h": 8, "label": "Fyr" }
+        ],
+        "roads": [
+          { "d": "M 38 9 C 16 18 12 34 14 50 C 12 66 16 82 38 91", "kind": "road" },
+          { "d": "M 38 9 L 40 45 L 40 55 L 38 91", "kind": "road" },
+          { "d": "M 45 12 Q 76 28 76 50 Q 76 72 45 88", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Fyren (Mitten)", "spawn": "both", "note": "Högsta punkten! En snabb vagn här uppe ger total kartkontroll och sidskott överallt." },
-        { "x": 15, "y": 50, "r": 10, "role": "heavy", "grid": "E1–F2", "label": "Västra ringvägen", "spawn": "both", "note": "Tunga vagnar kämpar om kröken runt berget, men se upp för skott uppifrån mitten." },
-        { "x": 40, "y": 45, "r": 9, "role": "medium", "grid": "E4", "label": "Mitt-hyllan (Donuten)", "spawn": "both", "note": "Perfekt hull-down-hylla för mediums att täcka fyren och straffa fiender på 1–2-linjen." },
-        { "x": 75, "y": 50, "r": 8, "role": "danger", "grid": "E7–F8", "label": "Östra kustvägen", "spawn": "both", "note": "Mycket utsatt väg nedanför fyren. Kör bara här om ni äger mitten eller vill överraska sent." },
-        { "x": 25, "y": 25, "r": 8, "role": "td", "grid": "C3", "label": "Norra TD-hyllan", "spawn": "north", "note": "Täcker mitt-hyllan, 1-linjen och fiender som klättrar för aggressivt." },
-        { "x": 25, "y": 80, "r": 8, "role": "td", "grid": "H3–J3", "label": "Södra TD-hyllan", "spawn": "south", "note": "Håller koll på 1–2-linjen och ger stöd till lagkamrater på mitt-hyllan." }
+        { "x": 14, "y": 35, "aimX": 14, "aimY": 56, "role": "heavy", "grid": "D2", "label": "Västra kröken – norra klippan", "spawn": "north", "note": "Ta skydd bakom klippblocket på vägen i D2, sidescrapa försiktigt och sikta söderut mot F2." },
+        { "x": 37, "y": 37, "aimX": 48, "aimY": 48, "role": "medium", "grid": "D4", "label": "Norra mitt-hyllan (Donuten)", "spawn": "north", "note": "Ställ dig hull-down vid stenkrönet i D4 för att låsa uppfarten till fyren och skjuta mot E4–E5." },
+        { "x": 24, "y": 25, "aimX": 37, "aimY": 46, "role": "td", "grid": "C3", "label": "Norra TD-hyllan", "spawn": "north", "note": "Använd buskarna på klipphyllan i C3 för att straffa vagnar som kikar upp i mitten runt E4." },
+        { "x": 46, "y": 45, "aimX": 52, "aimY": 62, "role": "light", "grid": "E5", "label": "Fyrens norra ramp", "spawn": "north", "note": "Kör upp längs krönet vid E5 nedanför fyrtornet och spotta södra lagets infart mot F5–F6." },
+        { "x": 14, "y": 56, "aimX": 14, "aimY": 36, "role": "heavy", "grid": "F2", "label": "Västra kröken – södra stenen", "spawn": "south", "note": "Använd stenblocket vid F2 som skydd mot skott uppifrån fyren och duellera norrut mot D2." },
+        { "x": 37, "y": 56, "aimX": 46, "aimY": 42, "role": "medium", "grid": "F4", "label": "Södra mitt-hyllan (Donuten)", "spawn": "south", "note": "Kör upp på inre hyllan i F4, håll dig låg mot väggen och skjut norrut mot fiender i D4–E4." },
+        { "x": 24, "y": 75, "aimX": 37, "aimY": 52, "role": "td", "grid": "H3", "label": "Södra TD-hyllan", "spawn": "south", "note": "Sätt dig i buskaget på klippan vid H3 för att täcka både mitthyllan (E4) och 1-linjens utgång." },
+        { "x": 54, "y": 54, "aimX": 46, "aimY": 38, "role": "light", "grid": "F6", "label": "Fyrens södra kant", "spawn": "south", "note": "Klättra upp på östra sidan av fyren i F6 och spotta norra lagets klättring och TD-hyllan." },
+        { "x": 75, "y": 48, "role": "danger", "grid": "E8", "label": "Östra kustvägen", "spawn": "both", "note": "Helt oskyddad väg nedanför stupet – alla som äger fyren i mitten skjuter rakt ner i ditt tak." },
+        { "x": 7, "y": 48, "role": "danger", "grid": "E1", "label": "Yttre stupkanten (1-linjen)", "spawn": "both", "note": "Kör inte längst ut mot västkanten i E1 utan skydd; du får både artilleri och sidskott från D4/F4." }
       ],
       "classes": {
         "heavy": {
@@ -134,13 +234,45 @@
       "typeColor": "purple",
       "summary": "Det tunga hörnet i nordväst (A1–B2) är kartans hjärta. Resten handlar om att spotta över den djupa dalen och straffa den som vågar korsa.",
       "spawns": { "north": "Nordöst (B9–C0)", "south": "Sydväst (H1–J2)" },
+      "bases": {
+        "north": { "x": 85, "y": 16, "label": "I" },
+        "south": { "x": 15, "y": 84, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "48,48 56,46 58,54 50,56", "label": "Oas" }
+        ],
+        "hills": [
+          { "points": "0,0 32,0 26,24 14,32 0,34", "label": "Klippor" },
+          { "points": "52,0 100,0 100,40 72,32 58,18", "label": "Platå" },
+          { "points": "0,60 28,68 42,82 48,100 0,100", "label": "Platå" },
+          { "points": "66,68 96,60 100,100 60,100", "label": "Kullar" }
+        ],
+        "forests": [
+          { "points": "36,36 48,34 46,44 34,44" },
+          { "points": "54,56 66,56 64,66 52,64" },
+          { "points": "66,22 80,22 78,30 66,29" },
+          { "points": "20,70 34,71 32,79 20,78" }
+        ],
+        "city": [
+          { "x": 45, "y": 54, "w": 6, "h": 5, "label": "By" },
+          { "x": 76, "y": 80, "w": 7, "h": 6 }
+        ],
+        "roads": [
+          { "d": "M 85 16 Q 50 6 12 12 Q 8 46 15 84", "kind": "road" },
+          { "d": "M 15 84 Q 50 94 84 84 Q 90 50 85 16", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 10, "y": 10, "r": 11, "role": "heavy", "grid": "A1–B2", "label": "Nordvästra hörnet", "spawn": "both", "note": "Hård hull-down-strid i backen. Vinnaren rullar vidare längs norra kanten mot fiendens TD:s." },
-        { "x": 50, "y": 50, "r": 12, "role": "danger", "grid": "E5–F5", "label": "Öppna dalen", "spawn": "both", "note": "Dödens dal – att köra ner här mitt i matchen betyder omedelbar eld från båda sidor." },
-        { "x": 80, "y": 85, "r": 10, "role": "medium", "grid": "H8–J8", "label": "Sydöstra kullarna", "spawn": "both", "note": "Flankväg för snabba mediums och lights som vill kringgå dödläget i A1–B2." },
-        { "x": 40, "y": 40, "r": 8, "role": "light", "grid": "D4–E4", "label": "Dalens buskrad", "spawn": "both", "note": "Tidiga spottar ner mot dalen och över till motsatt TD-balkong." },
-        { "x": 75, "y": 25, "r": 9, "role": "td", "grid": "C8", "label": "Nordöstra TD-balkongen", "spawn": "north", "note": "Överblickar hela dalen och täcker infarten mot A1–B2." },
-        { "x": 25, "y": 75, "r": 9, "role": "td", "grid": "G3–H3", "label": "Sydvästra TD-balkongen", "spawn": "south", "note": "Klassisk krypskyttsposition med utsikt över dalen och vägen upp mot hörnet." }
+        { "x": 18, "y": 8, "aimX": 12, "aimY": 16, "role": "heavy", "grid": "A2", "label": "Nordvästra hörnet – östra kanten", "spawn": "north", "note": "Ställ dig bakom stenarna vid A2 i sluttningen, spela hull-down och håll siktet mot A1–B1." },
+        { "x": 25, "y": 15, "aimX": 15, "aimY": 22, "role": "medium", "grid": "B3", "label": "Norra sidohyllan mot hörnet", "spawn": "north", "note": "Ta kullen vid B3 för att stötta A2 och skjuta sidoskott ner mot fiender som klättrar i B1–C2." },
+        { "x": 74, "y": 25, "aimX": 46, "aimY": 54, "role": "td", "grid": "C8", "label": "Nordöstra TD-balkongen", "spawn": "north", "note": "Stå bakom buskarna uppe på platåkanten i C8 och straffa allt som syns nere i dalen och vid G3." },
+        { "x": 55, "y": 35, "aimX": 35, "aimY": 66, "role": "light", "grid": "D6", "label": "Norra dalbrinken", "spawn": "north", "note": "Glid ner i buskarna vid stenarna i D6 för att spotta dalen och fiendens TD-balkong i G3–H3." },
+        { "x": 8, "y": 15, "aimX": 18, "aimY": 9, "role": "heavy", "grid": "B1", "label": "Nordvästra hörnet – västra klippan", "spawn": "south", "note": "Klättra upp bakom bergskanten i B1, visa bara tornet och sikta nordöst mot fiendens heavies i A2." },
+        { "x": 76, "y": 76, "aimX": 82, "aimY": 48, "role": "medium", "grid": "H8", "label": "Sydöstra kullarna", "spawn": "south", "note": "Kör ut till dynerna vid H8 och ta höjden för att sedan pusha norrut längs 8–9-linjen." },
+        { "x": 26, "y": 68, "aimX": 54, "aimY": 42, "role": "td", "grid": "G3", "label": "Sydvästra TD-balkongen", "spawn": "south", "note": "Utnyttja buskraden 15 meter framför dig på platån i G3 och täck hela dalen samt C8." },
+        { "x": 38, "y": 45, "aimX": 66, "aimY": 30, "role": "light", "grid": "E4", "label": "Södra dalbuskarna", "spawn": "south", "note": "Smyg fram till buskarna vid lilla åsen i E4 och lys upp dalen samt norra lagets krypskyttar." },
+        { "x": 48, "y": 48, "role": "danger", "grid": "E5", "label": "Dödens dal (Oasen)", "spawn": "both", "note": "Helt öppen dalbotten utan flyktväg – kör aldrig ner i mitten medan fiendens TD:s lever." }
       ],
       "classes": {
         "heavy": {
@@ -176,13 +308,45 @@
       "typeColor": "amber",
       "summary": "Spelets minsta och snabbaste karta – striden börjar efter 10 sekunder! Staden i väst och fältet i öst måste hållas samtidigt annars blir du omringad direkt.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 8, "label": "I" },
+        "south": { "x": 50, "y": 92, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [],
+        "forests": [
+          { "points": "66,18 96,18 96,82 66,82" }
+        ],
+        "city": [
+          { "x": 6, "y": 18, "w": 12, "h": 14 },
+          { "x": 22, "y": 18, "w": 14, "h": 14 },
+          { "x": 6, "y": 38, "w": 12, "h": 24, "label": "Stad" },
+          { "x": 22, "y": 38, "w": 14, "h": 24 },
+          { "x": 6, "y": 68, "w": 12, "h": 14 },
+          { "x": 22, "y": 68, "w": 14, "h": 14 },
+          { "x": 76, "y": 32, "w": 8, "h": 7 },
+          { "x": 78, "y": 60, "w": 8, "h": 7, "label": "Fält" }
+        ],
+        "roads": [
+          { "d": "M 47 0 L 47 100", "kind": "rail" },
+          { "d": "M 53 0 L 53 100", "kind": "rail" },
+          { "d": "M 19 0 L 19 100", "kind": "road" },
+          { "d": "M 39 0 L 39 100", "kind": "road" },
+          { "d": "M 0 35 L 95 35", "kind": "road" },
+          { "d": "M 0 65 L 95 65", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 20, "y": 50, "r": 11, "role": "heavy", "grid": "E2–F3", "label": "Staden (1–3-linjen)", "spawn": "both", "note": "Tät stadsstrid mellan tegelhusen. Perfekt för sidescraping och hög alfa-skada." },
-        { "x": 50, "y": 50, "r": 9, "role": "danger", "grid": "E5–F6", "label": "Tågspåren (Mitten)", "spawn": "both", "note": "Öppna spår mellan tågvagnarna. Mycket farligt att korsa utan att veta var fienden står." },
-        { "x": 85, "y": 50, "r": 11, "role": "medium", "grid": "E8–F9", "label": "Östra fältet", "spawn": "both", "note": "Snabba vagnar slåss om parken och husen. Vinnaren kan flanka in bakom staden." },
-        { "x": 20, "y": 15, "r": 7, "role": "td", "grid": "B2–B3", "label": "Norra gatan", "spawn": "north", "note": "Lång siktlinje rakt ner genom stadsgatan för att straffa övermodiga heavies." },
-        { "x": 20, "y": 85, "r": 7, "role": "td", "grid": "J2–J3", "label": "Södra gatan", "spawn": "south", "note": "Täcker syd–nord-gatorna och håller fienden borta från basen." },
-        { "x": 85, "y": 25, "r": 7, "role": "light", "grid": "C9", "label": "Norra parkhörnet", "spawn": "north", "note": "Ger blixtsnabba spots på allt som rör sig i östra fältet." }
+        { "x": 16, "y": 36, "aimX": 16, "aimY": 58, "role": "heavy", "grid": "D2", "label": "Staden – norra tegelknuten", "spawn": "north", "note": "Ställ dig vid tegelhuset i D2, sidescrapa runt hörnet och sikta söderut längs gatan mot F2." },
+        { "x": 84, "y": 35, "aimX": 84, "aimY": 58, "role": "medium", "grid": "D9", "label": "Östra fältet – norra huset", "spawn": "north", "note": "Använd stugan och jordvallen i D9 som skydd medan du trycker ner fiendens mediums i F9." },
+        { "x": 26, "y": 15, "aimX": 26, "aimY": 55, "role": "td", "grid": "B3", "label": "Norra stadsgatan (3-linjen)", "spawn": "north", "note": "Täck den raka gatan söderut från hörnet vid B3 och straffa alla som korsar gatan i E3–F3." },
+        { "x": 75, "y": 26, "aimX": 78, "aimY": 55, "role": "light", "grid": "C8", "label": "Norra parkhörnet", "spawn": "north", "note": "Använd buskarna vid C8 för en blixtsnabb tidig spot över fältet mot F8–G8." },
+        { "x": 16, "y": 56, "aimX": 16, "aimY": 36, "role": "heavy", "grid": "F2", "label": "Staden – södra tegelknuten", "spawn": "south", "note": "Ta skydd bakom ruinväggen i F2, vinkla sidopansaret och håll gatan norrut mot D2." },
+        { "x": 84, "y": 56, "aimX": 84, "aimY": 35, "role": "medium", "grid": "F9", "label": "Östra fältet – södra skjulet", "spawn": "south", "note": "Spela runt byggnaden och buskarna i F9 för att kontrollera södra delen av parken mot D9." },
+        { "x": 26, "y": 85, "aimX": 26, "aimY": 45, "role": "td", "grid": "J3", "label": "Södra stadsgatan (3-linjen)", "spawn": "south", "note": "Stå vid gårdsinfarten i J3 och håll siktet norrut längs öppningen mot E3–D3." },
+        { "x": 75, "y": 66, "aimX": 78, "aimY": 42, "role": "light", "grid": "G8", "label": "Södra parkbusken", "spawn": "south", "note": "Smyg fram till buskraden i G8 i parken för att lysa upp fältets norra hus vid D8–D9." },
+        { "x": 48, "y": 48, "role": "danger", "grid": "E5", "label": "Öppna tågspåren", "spawn": "both", "note": "Raka spår rakt igenom hela kartan – blir du stående mellan vagnarna i E5 skjuts du från båda baserna." }
       ],
       "classes": {
         "heavy": {
@@ -218,13 +382,47 @@
       "typeColor": "cyan",
       "summary": "En klassisk trekantskarta: tunga vagnar i staden (öst), mediums i mitten och snabba krypskyttar i väst. Kontroll över mitten avgör ofta allt.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 86, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "0,90 100,90 100,100 0,100", "label": "Hamn" }
+        ],
+        "hills": [
+          { "points": "4,22 26,22 28,50 26,78 4,78", "label": "Kullar" },
+          { "points": "42,38 58,38 60,54 42,54", "label": "Ås" }
+        ],
+        "forests": [
+          { "points": "8,10 30,10 28,24 8,24" },
+          { "points": "8,74 28,74 30,86 8,86" },
+          { "points": "38,30 58,30 58,40 38,40" },
+          { "points": "38,58 58,58 58,68 38,68" }
+        ],
+        "city": [
+          { "x": 74, "y": 24, "w": 18, "h": 16 },
+          { "x": 74, "y": 44, "w": 18, "h": 18, "label": "Stad" },
+          { "x": 74, "y": 66, "w": 18, "h": 16 },
+          { "x": 46, "y": 44, "w": 9, "h": 9, "label": "Kvarn" }
+        ],
+        "roads": [
+          { "d": "M 44 10 Q 16 25 15 50 Q 16 75 44 86", "kind": "road" },
+          { "d": "M 50 10 L 50 86", "kind": "road" },
+          { "d": "M 58 10 L 82 24 L 82 78 L 58 86", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 85, "y": 50, "r": 11, "role": "heavy", "grid": "E8–F9", "label": "Staden (8–0-linjen)", "spawn": "both", "note": "Tunga vagnar sidescrapar genom gränderna. Vinnaren kan köra rakt in i fiendens bas." },
-        { "x": 50, "y": 50, "r": 10, "role": "medium", "grid": "E5–F5", "label": "Mitten / Väderkvarnen", "spawn": "both", "note": "Kullarna och husen i mitten ger spots över hela kartan och korseld in i staden." },
-        { "x": 15, "y": 50, "r": 10, "role": "light", "grid": "E1–F2", "label": "Västra kullarna", "spawn": "both", "note": "Lätta vagnar och snabba mediums slåss i svackorna längs 1–2-linjen." },
-        { "x": 40, "y": 50, "r": 8, "role": "danger", "grid": "E4–F4", "label": "Öppna slätten", "spawn": "both", "note": "Helt öppet mellan 1-linjen och mitten. Att åka här utan skydd lockar fram alla TD:s." },
-        { "x": 20, "y": 20, "r": 8, "role": "td", "grid": "B2–C2", "label": "Norra TD-buskarna", "spawn": "north", "note": "Täcker hela 1–2-linjen och straffar fiender som pushar västerut." },
-        { "x": 20, "y": 80, "r": 8, "role": "td", "grid": "H2–J2", "label": "Södra TD-buskarna", "spawn": "south", "note": "Håller koll på 1–2-linjen och kan även skjuta in mot mitten." }
+        { "x": 84, "y": 36, "aimX": 84, "aimY": 58, "role": "heavy", "grid": "D9", "label": "Staden – norra gränden", "spawn": "north", "note": "Rulla in bakom hörnhuset i D9, använd rasmassan för sidescraping och sikta söderut mot F9." },
+        { "x": 46, "y": 36, "aimX": 48, "aimY": 54, "role": "medium", "grid": "D5", "label": "Mitten – norra väderkvarnen", "spawn": "north", "note": "Spela hull-down bakom stenmuren i D5 och kontrollera både krönet och fönstergatan mot F5." },
+        { "x": 15, "y": 15, "aimX": 15, "aimY": 48, "role": "td", "grid": "B2", "label": "Norra TD-buskarna (1–2-linjen)", "spawn": "north", "note": "Ställ dig i skogsdungen vid B2 bakom buskarna och täck hela västra dalen ner mot E2–F2." },
+        { "x": 8, "y": 37, "aimX": 16, "aimY": 62, "role": "light", "grid": "D1", "label": "Västra kullen – norra busken", "spawn": "north", "note": "Smyg ner i buskraden på kullen i D1 för att spotta fiender i västra svackan runt F1–G2." },
+        { "x": 84, "y": 56, "aimX": 84, "aimY": 36, "role": "heavy", "grid": "F9", "label": "Staden – södra gränden", "spawn": "south", "note": "Ta position vid huset i F9, dölj underredet bakom stenmuren och håll gatan norrut mot D9." },
+        { "x": 46, "y": 56, "aimX": 48, "aimY": 36, "role": "medium", "grid": "F5", "label": "Mitten – södra kvarnkullen", "spawn": "south", "note": "Använd jordvallen och husväggen i F5 för att kika upp över mittkrönet och straffa D5." },
+        { "x": 15, "y": 82, "aimX": 15, "aimY": 50, "role": "td", "grid": "J2", "label": "Södra TD-buskarna (1–2-linjen)", "spawn": "south", "note": "Göm dig bakom träden i J2 och håll siktet riktat norrut längs 1–2-linjen mot D2–E2." },
+        { "x": 14, "y": 55, "aimX": 16, "aimY": 32, "role": "light", "grid": "F2", "label": "Västra kullen – södra busken", "spawn": "south", "note": "Ta busken i sluttningen vid F2 för att lysa upp västra flanken och fiendens TD-linje i B2." },
+        { "x": 35, "y": 46, "role": "danger", "grid": "E4", "label": "Öppna fältet väster om kvarnen", "spawn": "both", "note": "Helt öppet slättland mellan 1-linjen och mitten – du blir spottad från både mitten och buskarna." },
+        { "x": 66, "y": 48, "role": "danger", "grid": "E7", "label": "Öppna gatan mot staden", "spawn": "both", "note": "Korsa aldrig öppningen mellan mitten och staden i E7 utan täckning – TD:s i C6 och H6 väntar." }
       ],
       "classes": {
         "heavy": {
@@ -260,13 +458,41 @@
       "typeColor": "purple",
       "summary": "Hangarfartyget i nordöst är de tunga vagnarnas slagfält, medan sydvästra isflaken tillhör snabba mediums. Håll dig borta från den öppna isen i mitten!",
       "spawns": { "north": "Nordväst (A2–B3)", "south": "Sydöst (J7–K8)" },
+      "bases": {
+        "north": { "x": 20, "y": 14, "label": "I" },
+        "south": { "x": 80, "y": 86, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "0,0 56,0 44,24 28,44 26,64 10,82 0,88", "label": "Ishav" },
+          { "points": "64,40 100,26 100,66 72,60" }
+        ],
+        "hills": [
+          { "points": "44,42 56,42 58,54 44,56", "label": "Mittberg" },
+          { "points": "28,28 40,28 38,40 28,38" },
+          { "points": "60,60 72,62 72,72 60,70" },
+          { "points": "14,68 36,68 42,88 12,92", "label": "Isflak" }
+        ],
+        "forests": [],
+        "city": [
+          { "x": 70, "y": 16, "w": 22, "h": 12, "label": "Hangarfartyg" }
+        ],
+        "roads": [
+          { "d": "M 20 14 Q 52 10 78 22", "kind": "road" },
+          { "d": "M 80 86 Q 90 54 82 28", "kind": "road" },
+          { "d": "M 20 14 Q 14 55 24 78 Q 52 88 80 86", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 80, "y": 25, "r": 12, "role": "heavy", "grid": "C8–C9", "label": "Hangarfartyget", "spawn": "both", "note": "Tunga vagnar kör upp längs vraket och kämpar hull-down på snödrivorna runt fartyget." },
-        { "x": 20, "y": 75, "r": 11, "role": "medium", "grid": "H2–H3", "label": "Sydvästra isflaken", "spawn": "both", "note": "Kuperad terräng längs havskanten där mediums och lätta vagnar krigar om flanken." },
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Mittberget", "spawn": "both", "note": "Hög topp i mitten! Riskabel att ta, men ger sjuka spottar över både fartyget och sydväst." },
-        { "x": 45, "y": 60, "r": 10, "role": "danger", "grid": "F4–F5", "label": "Öppna isslätten", "spawn": "both", "note": "Slät is utan skydd. Blir du spottad här ute skjuter halva fiendelaget på dig." },
-        { "x": 35, "y": 35, "r": 8, "role": "td", "grid": "D4", "label": "Nordvästra TD-kullen", "spawn": "north", "note": "Täcker mittberget och straffar fiender som pushar över isen." },
-        { "x": 65, "y": 65, "r": 8, "role": "td", "grid": "G7", "label": "Sydöstra TD-kullen", "spawn": "south", "note": "Håller koll på hela mittisen och skyddar mot genombrott från sydväst." }
+        { "x": 75, "y": 18, "aimX": 84, "aimY": 28, "role": "heavy", "grid": "B8", "label": "Hangarfartyget – norra sidan", "spawn": "north", "note": "Kör i skyddsdiket upp till bogen av vraket i B8, visa bara tornet över snövallen mot C9." },
+        { "x": 18, "y": 68, "aimX": 32, "aimY": 78, "role": "medium", "grid": "G2", "label": "Sydvästra isflaken – norra åsen", "spawn": "north", "note": "Runda kanten ner mot snökullen i G2 och ta hull-down-striden österut mot fiendens mediums i H3." },
+        { "x": 34, "y": 35, "aimX": 50, "aimY": 50, "role": "td", "grid": "D4", "label": "Nordvästra TD-kullen", "spawn": "north", "note": "Stå bakom snövallen och stenen uppe på kullen i D4 med fritt sikte över mittberget E5." },
+        { "x": 54, "y": 26, "aimX": 74, "aimY": 24, "role": "light", "grid": "C6", "label": "Norra isviken mot fartyget", "spawn": "north", "note": "Ta skydd bakom snökullen vid C6 för att spotta fiendens heavies på väg upp mot C8–C9." },
+        { "x": 84, "y": 26, "aimX": 75, "aimY": 18, "role": "heavy", "grid": "C9", "label": "Hangarfartyget – södra rampen", "spawn": "south", "note": "Klättra längs yttersidan av vraket till C9, göm skrovet bakom skrovplåten och sikta mot B8." },
+        { "x": 28, "y": 76, "aimX": 18, "aimY": 68, "role": "medium", "grid": "H3", "label": "Sydvästra isflaken – södra kullen", "spawn": "south", "note": "Använd isblocken och kullen i H3 för att skydda chassit och skjuta nordväst mot G2." },
+        { "x": 65, "y": 65, "aimX": 50, "aimY": 48, "role": "td", "grid": "G7", "label": "Sydöstra TD-kullen", "spawn": "south", "note": "Ställ dig vid stenen på kullen i G7 och täck både mittberget i E5 och infarten från väst." },
+        { "x": 48, "y": 53, "aimX": 46, "aimY": 34, "role": "light", "grid": "F5", "label": "Mittbergets södra kant", "spawn": "south", "note": "Smyg upp bakom stenen på mittbergets topp i F5 och spotta över hela isviken mot B4–D4." },
+        { "x": 36, "y": 55, "role": "danger", "grid": "F4", "label": "Öppna isslätten", "spawn": "both", "note": "Spegelblank is utan skydd – kör du här ute ser både D4, G7 och mittberget dig direkt." }
       ],
       "classes": {
         "heavy": {
@@ -302,14 +528,47 @@
       "typeColor": "amber",
       "summary": "Världens mest ikoniska stadskarta! Kullen i öst och Banangatan precis nedanför är där matchen vanligtvis avgörs – undvik det öppna torget i mitten.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 8, "label": "I" },
+        "south": { "x": 50, "y": 92, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "82,18 98,18 98,82 82,82 78,50", "label": "Kullen" }
+        ],
+        "forests": [],
+        "city": [
+          { "x": 26, "y": 18, "w": 14, "h": 18 },
+          { "x": 26, "y": 40, "w": 14, "h": 20 },
+          { "x": 26, "y": 64, "w": 14, "h": 18 },
+          { "x": 44, "y": 18, "w": 14, "h": 16 },
+          { "x": 44, "y": 66, "w": 14, "h": 16 },
+          { "x": 62, "y": 18, "w": 14, "h": 20, "label": "Stad" },
+          { "x": 62, "y": 42, "w": 14, "h": 16 },
+          { "x": 62, "y": 62, "w": 14, "h": 20 },
+          { "x": 86, "y": 44, "w": 8, "h": 12, "label": "Slott" }
+        ],
+        "roads": [
+          { "d": "M 10 0 L 10 100", "kind": "rail" },
+          { "d": "M 16 0 L 16 100", "kind": "rail" },
+          { "d": "M 21 0 L 21 100", "kind": "rail" },
+          { "d": "M 60 12 L 60 88", "kind": "road" },
+          { "d": "M 78 14 Q 73 50 78 86", "kind": "road" },
+          { "d": "M 60 12 L 90 22 L 90 78 L 60 88", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 95, "y": 50, "r": 11, "role": "heavy", "grid": "E0–F0", "label": "Kullen / Slottet", "spawn": "both", "note": "Högsta punkten på 9–0-linjen. Vinnaren kontrollerar skottlinjer ner i staden och mot båda baserna." },
-        { "x": 75, "y": 50, "r": 10, "role": "heavy", "grid": "E8–F8", "label": "Banangatan (8-linjen)", "spawn": "both", "note": "Svängd gata för klassisk sidescraping mellan husväggar och rasmassor." },
-        { "x": 65, "y": 50, "r": 9, "role": "heavy", "grid": "E7–F7", "label": "Tank Alley (7-linjen)", "spawn": "both", "note": "Raka tunga korridoren med rasmassor. Hög risk om du tappar kullen eller 8-linjen." },
-        { "x": 50, "y": 50, "r": 9, "role": "danger", "grid": "E5–F6", "label": "Öppna torget", "spawn": "both", "note": "Dödsfälla rakt i mitten! Alla gator och TD:s ser dig om du kör rakt över här." },
-        { "x": 15, "y": 50, "r": 10, "role": "medium", "grid": "E1–F2", "label": "Tågspåren (1–2-linjen)", "spawn": "both", "note": "Snabba vagnar och TD:s slåss längs rälsen och kan flanka bakom staden." },
-        { "x": 20, "y": 20, "r": 7, "role": "td", "grid": "B2", "label": "Norra räls-TD", "spawn": "north", "note": "Täcker 1–2-linjens raka sträcka och stoppar flankerande mediums." },
-        { "x": 20, "y": 80, "r": 7, "role": "td", "grid": "J2", "label": "Södra räls-TD", "spawn": "south", "note": "Håller koll på tågspåren och försvarar södra basen." }
+        { "x": 76, "y": 36, "aimX": 76, "aimY": 58, "role": "heavy", "grid": "D8", "label": "Banangatan – norra hörnet", "spawn": "north", "note": "Stå vid husknuten i D8, sidescrapa söderut mot F8 och göm underredet bakom rasmassan." },
+        { "x": 92, "y": 38, "aimX": 90, "aimY": 56, "role": "medium", "grid": "D0", "label": "Kullen – norra borgmuren", "spawn": "north", "note": "Klättra upp längs östra sidan till slottsruinen i D0 och använd krönet mot fiender i F0." },
+        { "x": 15, "y": 15, "aimX": 15, "aimY": 55, "role": "td", "grid": "B2", "label": "Norra tågspåren", "spawn": "north", "note": "Använd tågvagnarna vid B2 som skydd och håll den raka spårlängden söderut mot F2." },
+        { "x": 62, "y": 36, "aimX": 62, "aimY": 58, "role": "light", "grid": "D7", "label": "Tank Alley – norra infarten", "spawn": "north", "note": "Kika snabbt runt rasmassan vid D7 för att se hur många tunga vagnar som rullar in i F7." },
+        { "x": 76, "y": 56, "aimX": 76, "aimY": 36, "role": "heavy", "grid": "F8", "label": "Banangatan – södra hörnet", "spawn": "south", "note": "Vinkla pansaret mot husväggen i F8, utnyttja stenhögen och duellera norrut mot D8." },
+        { "x": 92, "y": 56, "aimX": 90, "aimY": 38, "role": "medium", "grid": "F0", "label": "Kullen – södra slottskrönet", "spawn": "south", "note": "Ta kontroll över slottskanten i F0, spela hull-down över kullkrönet och skjut norrut mot D0." },
+        { "x": 15, "y": 85, "aimX": 15, "aimY": 45, "role": "td", "grid": "J2", "label": "Södra tågspåren", "spawn": "south", "note": "Ställ dig bakom godsvagnarna i J2 och vakta hela västra rälssträckan norrut mot D2." },
+        { "x": 62, "y": 56, "aimX": 62, "aimY": 36, "role": "light", "grid": "F7", "label": "Tank Alley – södra korsningen", "spawn": "south", "note": "Använd bråten i F7 för snabb sikt norrut längs 7-linjen och ge flankeld in mot torget." },
+        { "x": 48, "y": 48, "role": "danger", "grid": "E5", "label": "Öppna torget (Mitten)", "spawn": "both", "note": "Helt öppet kullerstenstorg utan skydd – kör du över E5 tidigt träffas du från alla gator." },
+        { "x": 15, "y": 48, "role": "danger", "grid": "E2", "label": "Öppna rälsövergången", "spawn": "both", "note": "Stanna inte tvärs över spåren i E2 – TD:s i både B2 och J2 har fritt skottfält rakt längs rälsen." }
       ],
       "classes": {
         "heavy": {
@@ -345,13 +604,41 @@
       "typeColor": "green",
       "summary": "Sydöstra kullen (H8–H9) är huvudstriden för tunga och medeltunga vagnar, medan mittkullen ger kontroll över träsket i mitten.",
       "spawns": { "north": "Nordöst (B8–C9)", "south": "Sydväst (H2–J3)" },
+      "bases": {
+        "north": { "x": 82, "y": 18, "label": "I" },
+        "south": { "x": 18, "y": 82, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "44,46 68,42 74,56 64,68 42,64", "label": "Träsk" }
+        ],
+        "hills": [
+          { "points": "6,10 34,10 30,34 10,36", "label": "Kanjon" },
+          { "points": "44,42 56,42 56,56 44,56", "label": "Platå" },
+          { "points": "72,62 94,58 96,92 66,94", "label": "Kulle" },
+          { "points": "46,14 66,14 64,26 48,26" },
+          { "points": "28,68 46,68 44,82 26,80" }
+        ],
+        "forests": [
+          { "points": "48,14 64,14 64,24 48,24" },
+          { "points": "28,70 44,70 44,80 28,80" }
+        ],
+        "city": [],
+        "roads": [
+          { "d": "M 82 18 Q 48 12 20 24 Q 10 50 18 82", "kind": "road" },
+          { "d": "M 82 18 Q 90 52 84 78 Q 52 90 18 82", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 85, "y": 75, "r": 11, "role": "heavy", "grid": "H8–H9", "label": "Sydöstra kullen", "spawn": "both", "note": "Huvudstriden! Branta stigningar och stenblock där heavies och mediums kämpar om övertaget." },
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Mittkullen (Platån)", "spawn": "both", "note": "Hög ö i mitten. Perfekt för snabba vagnar att spotta fiendens rörelser och ge sidskott." },
-        { "x": 20, "y": 25, "r": 10, "role": "heavy", "grid": "C2–D2", "label": "Nordvästra kanjonen", "spawn": "both", "note": "Sekundär flank i nordväst med stenar och hull-down-möjligheter." },
-        { "x": 65, "y": 55, "r": 10, "role": "danger", "grid": "F7", "label": "Öppna träsket", "spawn": "both", "note": "Sumpig mark som gör dig långsam medan både mittkullen och TD:s skjuter fritt." },
-        { "x": 55, "y": 20, "r": 8, "role": "td", "grid": "B6–C6", "label": "Norra TD-åsen", "spawn": "north", "note": "Ger skydd bakom buskar och täcker både träsket, mitten och nordväst." },
-        { "x": 35, "y": 75, "r": 8, "role": "td", "grid": "G4–H4", "label": "Södra TD-åsen", "spawn": "south", "note": "Täcker mittkullen och straffar fiender som trycker genom träsket." }
+        { "x": 84, "y": 68, "aimX": 82, "aimY": 82, "role": "heavy", "grid": "G9", "label": "Sydöstra kullen – norra stenen", "spawn": "north", "note": "Kör upp i slänten vid G9 bakom stora klippblocket, spela hull-down och sikta söderut mot H8." },
+        { "x": 18, "y": 24, "aimX": 28, "aimY": 36, "role": "medium", "grid": "C2", "label": "Nordvästra kanjonen – norra kurvan", "spawn": "north", "note": "Använd bergshyllan vid C2 för att låsa västra flanken och skjuta snett mot fiender i D2." },
+        { "x": 55, "y": 18, "aimX": 50, "aimY": 48, "role": "td", "grid": "B6", "label": "Norra TD-åsen", "spawn": "north", "note": "Stå 15 meter bakom buskarna i skogsdungen vid B6 och straffa alla som klättrar upp på mittplatån E5." },
+        { "x": 48, "y": 46, "aimX": 38, "aimY": 66, "role": "light", "grid": "E5", "label": "Mittplatån – norra kanten", "spawn": "north", "note": "Rusa upp bakom stenen på platåns nordkant i E5 för att spotta träsket och fiendens TD:s i G4." },
+        { "x": 78, "y": 78, "aimX": 84, "aimY": 68, "role": "heavy", "grid": "H8", "label": "Sydöstra kullen – södra krönet", "spawn": "south", "note": "Klättra upp till stenhögarna i H8, göm chassit i branten och duellera norrut mot G9." },
+        { "x": 16, "y": 34, "aimX": 20, "aimY": 22, "role": "medium", "grid": "D2", "label": "Nordvästra kanjonen – södra klippan", "spawn": "south", "note": "Ta skydd bakom klippväggen i D2 och håll fienden stången i västra korridoren mot C2." },
+        { "x": 35, "y": 74, "aimX": 52, "aimY": 50, "role": "td", "grid": "H4", "label": "Södra TD-åsen", "spawn": "south", "note": "Göm dig bakom buskraden vid skogsdungen i H4 med fri skottlinje över hela träsket mot E5–F7." },
+        { "x": 52, "y": 53, "aimX": 58, "aimY": 24, "role": "light", "grid": "F5", "label": "Mittplatån – södra stenen", "spawn": "south", "note": "Krama klippan på sydöstra sidan av mittkullen i F5 för att lysa upp hela norra åsen vid B6." },
+        { "x": 65, "y": 56, "role": "danger", "grid": "F7", "label": "Öppna träsket", "spawn": "both", "note": "Sumpig lera som sänker din hastighet rejält medan både mittplatån och båda lagens TD:s skjuter fritt." }
       ],
       "classes": {
         "heavy": {
@@ -387,13 +674,43 @@
       "typeColor": "cyan",
       "summary": "Staden i öst (8–0-linjen) är nyckeln till seger! Den berömda dalen i väst (1–2-linjen) är en klassisk fälla – försvara den med 1–2 vagnar, skicka aldrig halva laget dit.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 45, "y": 10, "label": "I" },
+        "south": { "x": 45, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "36,24 62,24 70,38 70,62 62,76 36,76 30,62 30,38", "label": "Sjö" }
+        ],
+        "hills": [
+          { "points": "2,16 24,16 26,50 24,84 2,84", "label": "Dalen" }
+        ],
+        "forests": [
+          { "points": "8,10 28,10 28,26 8,26" },
+          { "points": "8,74 28,74 28,90 8,90" }
+        ],
+        "city": [
+          { "x": 74, "y": 24, "w": 18, "h": 16 },
+          { "x": 74, "y": 43, "w": 18, "h": 15, "label": "Stad" },
+          { "x": 74, "y": 61, "w": 18, "h": 16 }
+        ],
+        "roads": [
+          { "d": "M 45 10 Q 15 22 15 50 Q 15 78 45 90", "kind": "road" },
+          { "d": "M 45 10 L 33 34 L 33 66 L 45 90", "kind": "road" },
+          { "d": "M 45 10 L 84 20 L 84 80 L 45 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 85, "y": 50, "r": 12, "role": "heavy", "grid": "E8–F9", "label": "Staden (8–0-linjen)", "spawn": "both", "note": "Kartans viktigaste område! Tunga och medeltunga vagnar avgör matchen mellan husen." },
-        { "x": 15, "y": 50, "r": 10, "role": "danger", "grid": "E1–F2", "label": "Dalen (1–2-fällan)", "spawn": "both", "note": "Mjuk mark bromsar alla vagnar och TD:s kan stoppa en hel armé härifrån. Fastna inte här!" },
-        { "x": 35, "y": 50, "r": 9, "role": "light", "grid": "E4–F4", "label": "Mellanvägen (Sjökanten)", "spawn": "both", "note": "Smal väg längs sjön. Snabba vagnar spottar fiender på väg till staden direkt från start." },
-        { "x": 20, "y": 20, "r": 8, "role": "td", "grid": "B2–C2", "label": "Norra TD-skogen", "spawn": "north", "note": "Perfekt för 1–2 TD:s som håller hela dalen stängd från säkert avstånd." },
-        { "x": 20, "y": 80, "r": 8, "role": "td", "grid": "H2–J2", "label": "Södra TD-skogen", "spawn": "south", "note": "Stoppar allt som försöker krångla sig igenom 1–2-linjens dal." },
-        { "x": 75, "y": 25, "r": 8, "role": "medium", "grid": "C8", "label": "Norra kyrk-infarten", "spawn": "north", "note": "Säkrar norra sidan av staden och ger skott in över vattnet mot mellanvägen." }
+        { "x": 84, "y": 36, "aimX": 84, "aimY": 58, "role": "heavy", "grid": "D9", "label": "Staden – norra kyrkhörnet", "spawn": "north", "note": "Ta hörnet vid kyrkan i D9, använd byggnaden för sidescraping och håll gatorna söderut mot F9." },
+        { "x": 76, "y": 36, "aimX": 76, "aimY": 56, "role": "medium", "grid": "D8", "label": "Staden – norra sjökanten", "spawn": "north", "note": "Spela runt de inre husen i D8 för att flanka fiendens heavies och skjuta västerut över vattnet." },
+        { "x": 15, "y": 16, "aimX": 15, "aimY": 48, "role": "td", "grid": "B2", "label": "Norra dal-TD (Skogsbrynet)", "spawn": "north", "note": "Parkera bakom dubbla buskar på höjden i B2 och lås hela dalens krön i E1–E2 helt själv." },
+        { "x": 33, "y": 35, "aimX": 76, "aimY": 36, "role": "light", "grid": "D4", "label": "Mellanvägen – norra busken", "spawn": "north", "note": "Rusa till busken vid vägkröken i D4 i sekund 15 för att spotta alla heavies som korsar in i staden!" },
+        { "x": 84, "y": 56, "aimX": 84, "aimY": 36, "role": "heavy", "grid": "F9", "label": "Staden – södra torget", "spawn": "south", "note": "Ställ dig vid tegelmurarna i F9, dölj underredet bakom bråten och duellera norrut mot D9." },
+        { "x": 76, "y": 56, "aimX": 76, "aimY": 36, "role": "medium", "grid": "F8", "label": "Staden – södra sjögatan", "spawn": "south", "note": "Utnyttja husluckorna vid F8 för att lägga sidoskott in i D8 och straffa fiender på mellanvägen." },
+        { "x": 15, "y": 82, "aimX": 15, "aimY": 50, "role": "td", "grid": "J2", "label": "Södra dal-TD (Skogskanten)", "spawn": "south", "note": "Göm dig bakom träden i J2 och håll siktet riktat rakt upp mot dalens krön i E1–E2." },
+        { "x": 33, "y": 56, "aimX": 76, "aimY": 64, "role": "light", "grid": "F4", "label": "Mellanvägen – södra svackan", "spawn": "south", "note": "Stanna i svackan vid vattnet i F4 för att spotta motståndarens infart till södra staden." },
+        { "x": 8, "y": 48, "role": "danger", "grid": "E1", "label": "Dalen (1–2-fällan)", "spawn": "both", "note": "Klassisk nybörjarfälla! Mjuk mark bromsar dig till snigelfart medan TD:s i B2 och J2 skjuter sönder er." },
+        { "x": 33, "y": 48, "role": "danger", "grid": "E4", "label": "Mitten av mellanvägen", "spawn": "both", "note": "Stanna inte mitt ute på smala vägen i E4 – har du inget skydd blir du träffad från både staden och TD-kullarna." }
       ],
       "classes": {
         "heavy": {
@@ -429,13 +746,41 @@
       "typeColor": "cyan",
       "summary": "En klassisk tvådelad karta: tunga vagnar slåss i den nordvästra staden medan snabba vagnar tävlar om järnvägen i sydöst. Undvik träsket i mitten!",
       "spawns": { "north": "Nordöst (A8–B0)", "south": "Sydväst (H1–K2)" },
+      "bases": {
+        "north": { "x": 85, "y": 12, "label": "I" },
+        "south": { "x": 15, "y": 88, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "34,38 66,34 74,50 66,68 42,72 28,60", "label": "Träsk" }
+        ],
+        "hills": [
+          { "points": "66,70 92,66 94,92 64,92" }
+        ],
+        "forests": [
+          { "points": "46,12 66,12 66,26 46,26" },
+          { "points": "18,68 36,68 36,84 18,84" },
+          { "points": "36,30 56,30 56,38 36,38" }
+        ],
+        "city": [
+          { "x": 12, "y": 14, "w": 18, "h": 16, "label": "Stad" },
+          { "x": 14, "y": 32, "w": 12, "h": 10 }
+        ],
+        "roads": [
+          { "d": "M 96 42 L 78 78 L 44 98", "kind": "rail" },
+          { "d": "M 85 12 L 24 22 L 15 88", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 25, "y": 25, "r": 12, "role": "heavy", "grid": "C2–C3", "label": "Staden (Nordväst)", "spawn": "both", "note": "Tät strid runt byggnaderna i C2–C3. Hull-down och sidescraping avgör denna flank." },
-        { "x": 80, "y": 80, "r": 12, "role": "medium", "grid": "H8–J8", "label": "Järnvägsbron (Sydöst)", "spawn": "both", "note": "Kullar, träd och räls i sydöst där snabba mediums kämpar om kartans andra halva." },
-        { "x": 50, "y": 50, "r": 11, "role": "danger", "grid": "E5–F6", "label": "Träsket & Sjön", "spawn": "both", "note": "Vatten och dy gör dig superlångsam utan skydd. Korsa aldrig mitt över vattnet!" },
-        { "x": 55, "y": 20, "r": 8, "role": "td", "grid": "B6–C6", "label": "Nordöstra TD-kullen", "spawn": "north", "note": "Täcker rälsen och övergångarna runt vattnet med utmärkt kamouflage." },
-        { "x": 25, "y": 75, "r": 8, "role": "td", "grid": "G3–H3", "label": "Sydvästra TD-kullen", "spawn": "south", "note": "Vaktar mot anfall över spåren och straffar alla som kikar ut i mitten." },
-        { "x": 45, "y": 35, "r": 8, "role": "light", "grid": "D5", "label": "Norra strandkanten", "spawn": "both", "note": "Lätta vagnar använder träden längs vattnet för att spotta över till motsatta sidan." }
+        { "x": 24, "y": 24, "aimX": 16, "aimY": 36, "role": "heavy", "grid": "C3", "label": "Staden – nordöstra hörnet", "spawn": "north", "note": "Kör in bland tegelhusen i C3, använd väggarna för sidescraping och håll trycket sydväst mot D2." },
+        { "x": 84, "y": 66, "aimX": 76, "aimY": 82, "role": "medium", "grid": "G9", "label": "Järnvägen – norra vallen", "spawn": "north", "note": "Spela hull-down bakom rälsbanken i G9, kika över spåren och skjut mot fiendens mediums i H8." },
+        { "x": 55, "y": 18, "aimX": 78, "aimY": 68, "role": "td", "grid": "B6", "label": "Nordöstra TD-skogen", "spawn": "north", "note": "Ställ dig bakom träden i B6 för att straffa allt som kör över spåren i sydöst eller korsar vattnet." },
+        { "x": 46, "y": 34, "aimX": 28, "aimY": 70, "role": "light", "grid": "D5", "label": "Norra strandbuskarna", "spawn": "north", "note": "Smyg fram till buskraden vid sjökanten i D5 för att spotta över vattnet mot södra lagets TD:s i G3." },
+        { "x": 16, "y": 35, "aimX": 25, "aimY": 22, "role": "heavy", "grid": "D2", "label": "Staden – sydvästra kvarteret", "spawn": "south", "note": "Ta position bakom de stadiga husen i D2, vinkla fronten och duellera norrut mot C3." },
+        { "x": 76, "y": 76, "aimX": 84, "aimY": 64, "role": "medium", "grid": "H8", "label": "Järnvägen – södra kullen", "spawn": "south", "note": "Ta skydd bakom kullarna och järnvägsvallen i H8 och utnyttja gun depression norrut mot G9." },
+        { "x": 26, "y": 68, "aimX": 72, "aimY": 56, "role": "td", "grid": "G3", "label": "Sydvästra TD-skogen", "spawn": "south", "note": "Göm dig bakom buskarna vid skogsbrynet i G3 och håll siktet österut över sjön mot rälssträckan." },
+        { "x": 38, "y": 55, "aimX": 58, "aimY": 24, "role": "light", "grid": "F4", "label": "Södra strandkanten", "spawn": "south", "note": "Krama strandkanten i F4 bakom buskarna för att spotta fiendens övergångar norr om sjön mot B6." },
+        { "x": 48, "y": 48, "role": "danger", "grid": "E5", "label": "Djupa träsket (Mitten)", "spawn": "both", "note": "Vatten och dy mitt i sjön gör dig extremt långsam utan något skydd – kör aldrig ut i E5." }
       ],
       "classes": {
         "heavy": {
@@ -471,13 +816,42 @@
       "typeColor": "green",
       "summary": "Klassikernas klassiker! Väderkvarnskullen i nordöst (A9–B0) vinner matchen, medan det stora öppna fältet i mitten är en ren dödszon utan en skicklig scout.",
       "spawns": { "north": "Nordväst (B2–C3)", "south": "Sydöst (H8–J9)" },
+      "bases": {
+        "north": { "x": 22, "y": 24, "label": "I" },
+        "south": { "x": 80, "y": 78, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "0,56 16,60 22,74 12,92 0,94", "label": "Sjö" }
+        ],
+        "hills": [
+          { "points": "72,4 98,4 98,32 76,28", "label": "Kvarnkulle" }
+        ],
+        "forests": [
+          { "points": "8,8 42,8 42,26 8,26" },
+          { "points": "16,74 44,74 44,92 16,92" },
+          { "points": "62,64 90,64 90,88 62,88" },
+          { "points": "42,42 56,42 56,54 42,54" }
+        ],
+        "city": [
+          { "x": 42, "y": 16, "w": 9, "h": 7, "label": "Kyrka" },
+          { "x": 66, "y": 76, "w": 8, "h": 7, "label": "By" }
+        ],
+        "roads": [
+          { "d": "M 22 24 Q 55 12 86 16 Q 92 46 80 78", "kind": "road" },
+          { "d": "M 22 24 Q 24 62 32 82 Q 56 88 80 78", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 90, "y": 10, "r": 12, "role": "heavy", "grid": "A9–B0", "label": "Väderkvarnskullen", "spawn": "both", "note": "Tunga och medeltunga vagnar klättrar upp hit. Vinnaren kontrollerar nästan hela kartan!" },
-        { "x": 50, "y": 50, "r": 12, "role": "danger", "grid": "E5–F5", "label": "Öppna fältet", "spawn": "both", "note": "Helt platt dödszon! Den som kör ut på fältet utan busktäckning förintas på sekunder." },
-        { "x": 45, "y": 45, "r": 9, "role": "light", "grid": "E4–E5", "label": "Mitt-busken (E4/F5)", "spawn": "both", "note": "Kartan mest kända scouting-buskar. En enda bra light här kan lysa upp hela fiendelaget!" },
-        { "x": 20, "y": 80, "r": 10, "role": "medium", "grid": "H2–J3", "label": "Sydvästra skogen", "spawn": "both", "note": "Skyddad skogskant och svacka för mediums/TD:s att smyga längs södra flanken." },
-        { "x": 35, "y": 25, "r": 8, "role": "td", "grid": "C4", "label": "Nordvästra TD-skogen", "spawn": "north", "note": "Perfekt bakhåll för att täcka öppna fältet och vägen upp mot kullen." },
-        { "x": 75, "y": 75, "r": 8, "role": "td", "grid": "H8", "label": "Sydöstra TD-åsen", "spawn": "south", "note": "Täcker fältet och skyddar södra infarten från kullen." }
+        { "x": 84, "y": 8, "aimX": 90, "aimY": 22, "role": "heavy", "grid": "A9", "label": "Väderkvarnskullen – norra krönet", "spawn": "north", "note": "Klättra bakom skogen upp till stenkrönet i A9, spela hull-down och tryck neråt mot B0." },
+        { "x": 68, "y": 18, "aimX": 84, "aimY": 22, "role": "medium", "grid": "B7", "label": "Norra slänten nedanför kullen", "spawn": "north", "note": "Använd sluttningen i B7 för att skjuta sidoskott in i fiender som klättrar upp längs C9–B0." },
+        { "x": 35, "y": 24, "aimX": 50, "aimY": 50, "role": "td", "grid": "C4", "label": "Nordvästra TD-skogen", "spawn": "north", "note": "Ställ dig 15 meter bakom buskarna vid skogskanten i C4 och skjut på allt som scouten lyser upp på fältet." },
+        { "x": 38, "y": 45, "aimX": 62, "aimY": 64, "role": "light", "grid": "E4", "label": "Klassiska mittbusken (E4)", "spawn": "north", "note": "Glid tyst ner i diket och busken i E4 – skjut INTE, utan håva in tusentals assist-poäng över fältet!" },
+        { "x": 92, "y": 18, "aimX": 84, "aimY": 8, "role": "heavy", "grid": "B0", "label": "Väderkvarnskullen – östra väggen", "spawn": "south", "note": "Klättra upp längs östra gränsen till B0, ta skydd bakom kvarnstenarna och håll krönet mot A9." },
+        { "x": 28, "y": 78, "aimX": 44, "aimY": 52, "role": "medium", "grid": "H3", "label": "Sydvästra skogssänkan", "spawn": "south", "note": "Ta skydd i den låga svackan och buskarna i H3 för flankskott mot mitten och västra kanten." },
+        { "x": 75, "y": 75, "aimX": 48, "aimY": 46, "role": "td", "grid": "H8", "label": "Sydöstra TD-åsen", "spawn": "south", "note": "Göm dig bakom trädlinjen på åsen i H8 och straffa alla vagnar som vågar sig ut på öppna fältet." },
+        { "x": 48, "y": 52, "aimX": 34, "aimY": 26, "role": "light", "grid": "F5", "label": "Södra mittbusken (F5)", "spawn": "south", "note": "Kör snabbt till lilla skogsdungen vid F5 i fältkanten för att lysa upp hela norra lagets bas och TD-skog." },
+        { "x": 55, "y": 46, "role": "danger", "grid": "E6", "label": "Öppna fältet (Dödszonen)", "spawn": "both", "note": "Helt platt äng utan minsta skydd – kör du ut över E6 i fullt dagsljus dör du på tre sekunder." }
       ],
       "classes": {
         "heavy": {
@@ -513,13 +887,44 @@
       "typeColor": "purple",
       "summary": "Allt handlar om den centrala kullen (E5–F5)! Det lag som tar toppen vinner nästan alltid. Västra ön ger bra sidskott om kullen är jämn.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 48, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "20,0 34,0 32,28 24,42 24,58 32,72 34,100 20,100 18,72 16,50 18,28", "label": "Flod" }
+        ],
+        "hills": [
+          { "points": "42,38 62,38 64,56 56,64 42,60", "label": "Kullen" },
+          { "points": "4,30 18,30 20,50 18,70 4,70", "label": "Ön" },
+          { "points": "24,14 38,14 36,26 24,26" },
+          { "points": "24,74 36,74 38,86 24,86" }
+        ],
+        "forests": [
+          { "points": "24,12 40,12 38,24 24,24" },
+          { "points": "24,76 38,76 40,88 24,88" }
+        ],
+        "city": [
+          { "x": 76, "y": 28, "w": 16, "h": 16 },
+          { "x": 76, "y": 48, "w": 16, "h": 20, "label": "Stad" }
+        ],
+        "roads": [
+          { "d": "M 48 10 L 50 48 L 50 90", "kind": "road" },
+          { "d": "M 48 10 L 82 26 L 82 72 L 50 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 50, "y": 50, "r": 10, "role": "medium", "grid": "E5–F5", "label": "Kullen (Mitten)", "spawn": "both", "note": "Kartans viktigaste punkt! Snabba mediums och lights måste vinna toppen direkt." },
-        { "x": 15, "y": 50, "r": 10, "role": "light", "grid": "E1–F2", "label": "Västra ön (1–2-linjen)", "spawn": "both", "note": "Flank över vattnet som ger bra skott mot kullen och baserna." },
-        { "x": 85, "y": 50, "r": 10, "role": "heavy", "grid": "E8–F9", "label": "Östra staden", "spawn": "both", "note": "Tunga vagnar slåss mellan husen, men se upp för skott från kullen!" },
-        { "x": 35, "y": 50, "r": 8, "role": "danger", "grid": "E4–F4", "label": "Öppna vattnet / Uppfarten", "spawn": "both", "note": "Långsamma vagnar som kör upp mot kullen sent blir helt sönderskjutna i uppförsbacken." },
-        { "x": 30, "y": 20, "r": 8, "role": "td", "grid": "B3–C3", "label": "Norra TD-kullen", "spawn": "north", "note": "Straffar allt som klättrar upp på kullen eller åker ut på västra ön." },
-        { "x": 30, "y": 80, "r": 8, "role": "td", "grid": "H3–J3", "label": "Södra TD-kullen", "spawn": "south", "note": "Täcker kullens ingång, vattnet och västra ön." }
+        { "x": 55, "y": 35, "aimX": 52, "aimY": 52, "role": "heavy", "grid": "D6", "label": "Kullens norra fot (Stenen)", "spawn": "north", "note": "Ställ dig bakom stora stenen vid kullens infart i D6 för att stoppa fiender på toppen och skjuta mot F6." },
+        { "x": 47, "y": 46, "aimX": 52, "aimY": 56, "role": "medium", "grid": "E5", "label": "Kullen – norra krönet", "spawn": "north", "note": "Rusa upp på toppen direkt från start och använd bergskanten i E5 som hull-down-skydd mot F5." },
+        { "x": 25, "y": 15, "aimX": 48, "aimY": 46, "role": "td", "grid": "B3", "label": "Norra TD-kullen", "spawn": "north", "note": "Parkera bakom buskarna i B3 med fritt sikte rakt in mot kullens uppgång i E5 och ut på ön." },
+        { "x": 8, "y": 36, "aimX": 46, "aimY": 52, "role": "light", "grid": "D1", "label": "Västra ön – norra busken", "spawn": "north", "note": "Korsa vattnet ut till ön i D1 för att få sidskott och spottar rakt in i fiendens uppställning på kullen." },
+        { "x": 56, "y": 65, "aimX": 52, "aimY": 48, "role": "heavy", "grid": "G6", "label": "Kullens södra mur", "spawn": "south", "note": "Ta skydd bakom klippväggen och husruinen i G6 för att låsa kullens nedfart och hjälpa mot mitten." },
+        { "x": 47, "y": 55, "aimX": 52, "aimY": 44, "role": "medium", "grid": "F5", "label": "Kullen – södra stenblocket", "spawn": "south", "note": "Full gas upp till stenen på södra delen av kullen i F5 för att bryta kontrollen över E5." },
+        { "x": 25, "y": 84, "aimX": 48, "aimY": 52, "role": "td", "grid": "J3", "label": "Södra TD-kullen", "spawn": "south", "note": "Ställ dig bakom buskraden på kullen i J3 och straffa alla fiender som kikar fram på E5 eller västra ön." },
+        { "x": 8, "y": 56, "aimX": 46, "aimY": 48, "role": "light", "grid": "F1", "label": "Västra ön – södra klippan", "spawn": "south", "note": "Ta busken vid stenen på ön i F1 för att hålla koll på 1–2-linjen och skjuta in i sidan på mitten." },
+        { "x": 34, "y": 48, "role": "danger", "grid": "E4", "label": "Öppna floden / Uppfarten", "spawn": "both", "note": "Att åka ner i djupa vattnet i E4 eller klättra sent upp mot kullen gör dig till en sittande måltavla." },
+        { "x": 84, "y": 48, "role": "danger", "grid": "E9", "label": "Öppna östra gatan", "spawn": "both", "note": "Utan kontroll på kullen i E5–F5 skjuter fienden rakt ner i nacken på allt som står i byn på 8–9-linjen." }
       ],
       "classes": {
         "heavy": {
@@ -555,13 +960,42 @@
       "typeColor": "green",
       "summary": "En klassisk uppdelning: tunga vagnar krigar i byn i väst (1–3-linjen) medan lätta vagnar, mediums och TD:s avgör i den täta skogen i öst (8–0-linjen).",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "42,36 58,36 60,50 58,64 42,64", "label": "Mittås" },
+          { "points": "6,28 24,28 24,72 6,72" }
+        ],
+        "forests": [
+          { "points": "70,12 98,12 98,88 70,88 66,50" },
+          { "points": "14,8 36,8 36,18 14,18" },
+          { "points": "14,82 36,82 36,92 14,92" }
+        ],
+        "city": [
+          { "x": 10, "y": 32, "w": 12, "h": 14 },
+          { "x": 10, "y": 50, "w": 12, "h": 16, "label": "By" }
+        ],
+        "roads": [
+          { "d": "M 50 10 L 16 30 L 16 70 L 50 90", "kind": "road" },
+          { "d": "M 50 10 L 50 90", "kind": "road" },
+          { "d": "M 50 10 L 76 26 L 76 74 L 50 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 15, "y": 50, "r": 11, "role": "heavy", "grid": "E2–F2", "label": "Byn (1–2-linjen)", "spawn": "both", "note": "Tunga vagnar slåss mellan trähus och småkullar längs västra kanten." },
-        { "x": 85, "y": 50, "r": 12, "role": "medium", "grid": "E8–F9", "label": "Magiska skogen (8–0-linjen)", "spawn": "both", "note": "Tät skog med mängder av buskar och sänkor. Perfekt för sneaky mediums och lights." },
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Mittåsen", "spawn": "both", "note": "Kuperad ås mitt på kartan. Ger snabba spottar mot både byn och skogen." },
-        { "x": 35, "y": 50, "r": 9, "role": "danger", "grid": "E4–F4", "label": "Öppna åkern", "spawn": "both", "note": "Platt, öppen mark mellan byn och mitten. Att åka här i fullt dagsljus är självmord." },
-        { "x": 75, "y": 25, "r": 8, "role": "td", "grid": "C8", "label": "Norra skogs-TD", "spawn": "north", "note": "Grymt bakhåll i skogens norra bryn – straffar alla som trycker fram på 8–0-linjen." },
-        { "x": 75, "y": 75, "r": 8, "role": "td", "grid": "H8", "label": "Södra skogs-TD", "spawn": "south", "note": "Skyddar skogens södra bryn och väntar på otåliga mediums." }
+        { "x": 16, "y": 36, "aimX": 16, "aimY": 56, "role": "heavy", "grid": "D2", "label": "Byn – norra ladan", "spawn": "north", "note": "Ställ dig bakom de solida husväggarna och kullarna i D2, vinkla fronten och duellera mot F2." },
+        { "x": 75, "y": 35, "aimX": 78, "aimY": 56, "role": "medium", "grid": "D8", "label": "Skogen – norra åsen", "spawn": "north", "note": "Använd sänkorna och trädlinjen i D8 för att kontrollera norra halvan av skogen mot F8." },
+        { "x": 75, "y": 24, "aimX": 78, "aimY": 52, "role": "td", "grid": "C8", "label": "Norra skogs-TD", "spawn": "north", "note": "Stå 15 meter bakom de dubbla buskarna vid C8 och straffa fiendens mediums som pushar i D8–E8." },
+        { "x": 48, "y": 37, "aimX": 48, "aimY": 56, "role": "light", "grid": "D5", "label": "Mittåsen – norra krönet", "spawn": "north", "note": "Glid upp till buskarna vid lilla åsen i D5 för att spotta både fältet och rörelserna in i östra skogen." },
+        { "x": 16, "y": 56, "aimX": 16, "aimY": 36, "role": "heavy", "grid": "F2", "label": "Byn – södra husknuten", "spawn": "south", "note": "Ta skydd bakom trähusen och jordvallarna i F2 och håll trycket uppe norrut mot D2." },
+        { "x": 75, "y": 56, "aimX": 78, "aimY": 35, "role": "medium", "grid": "F8", "label": "Skogen – södra svackan", "spawn": "south", "note": "Jobba bakom kullarna i F8 och låt din scout lysa upp innan du kikar upp mot D8." },
+        { "x": 75, "y": 75, "aimX": 78, "aimY": 48, "role": "td", "grid": "H8", "label": "Södra skogs-TD", "spawn": "south", "note": "Göm dig bakom buskraden vid skogsbrynet i H8 och täck hela skogskorridoren på 8–9-linjen." },
+        { "x": 48, "y": 56, "aimX": 48, "aimY": 37, "role": "light", "grid": "F5", "label": "Mittåsen – södra busken", "spawn": "south", "note": "Ta position i svackan vid F5 på mittåsen för tidig info om fiendens vägval mellan by och skog." },
+        { "x": 34, "y": 48, "role": "danger", "grid": "E4", "label": "Öppna åkern (4-linjen)", "spawn": "both", "note": "Helt platt åker mellan byn och mittåsen – blir du spottad här ute smäller det från alla håll." },
+        { "x": 88, "y": 48, "role": "danger", "grid": "E9", "label": "Djupa östskogen (9–0-linjen)", "spawn": "both", "note": "Rusa inte rakt in längs 9–0-linjen utan spottar; osynliga TD:s i C8/H8 väntar alltid på det." }
       ],
       "classes": {
         "heavy": {
@@ -597,13 +1031,45 @@
       "typeColor": "green",
       "summary": "Överlandet i mitten och öst (bunkrarna på 8–0-linjen) vinner alltid kartan! Undvik stranden i väst (1–2-linjen) – det är en klassisk nybörjarfälla.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 52, "y": 10, "label": "I" },
+        "south": { "x": 52, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "0,0 14,0 12,50 14,100 0,100", "label": "Hav" }
+        ],
+        "hills": [
+          { "points": "14,0 24,0 22,50 24,100 14,100", "label": "Klippa" },
+          { "points": "42,36 62,36 64,62 42,62" },
+          { "points": "72,26 94,26 96,74 72,74", "label": "Ås" }
+        ],
+        "forests": [
+          { "points": "40,24 58,24 58,34 40,34" },
+          { "points": "40,66 58,66 58,76 40,76" },
+          { "points": "72,14 90,14 90,26 72,26" },
+          { "points": "72,74 90,74 90,86 72,86" }
+        ],
+        "city": [
+          { "x": 80, "y": 44, "w": 10, "h": 12, "label": "Bunkrar" },
+          { "x": 46, "y": 18, "w": 8, "h": 6 },
+          { "x": 46, "y": 76, "w": 8, "h": 6 }
+        ],
+        "roads": [
+          { "d": "M 52 10 L 28 24 L 28 76 L 52 90", "kind": "road" },
+          { "d": "M 52 10 L 84 26 L 84 74 L 52 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 85, "y": 50, "r": 12, "role": "heavy", "grid": "E8–F9", "label": "Bunkrarna & Åsarna (Öst)", "spawn": "both", "note": "Tunga och medeltunga vagnar slåss över krönen i öst. Den som äger öst äger kartan." },
-        { "x": 50, "y": 50, "r": 10, "role": "medium", "grid": "E5–F5", "label": "Mitten / Kratrarna", "spawn": "both", "note": "Viktiga hull-down-svackor mitt på kartan för korseld och spottar." },
-        { "x": 15, "y": 50, "r": 11, "role": "danger", "grid": "E1–F2", "label": "Stranden (1–2-fällan)", "spawn": "both", "note": "Låg mark längs havet. Om du åker ner hit kan du inte hjälpa laget uppe på platån på flera minuter!" },
-        { "x": 45, "y": 40, "r": 8, "role": "light", "grid": "D5–E4", "label": "Klippan / Mittbuskarna", "spawn": "both", "note": "Ger tidiga spottar på fiendens rörelser uppe på platån." },
-        { "x": 75, "y": 25, "r": 8, "role": "td", "grid": "C8", "label": "Norra bunker-TD", "spawn": "north", "note": "Täcker fältet och bunkrarna i öst." },
-        { "x": 75, "y": 75, "r": 8, "role": "td", "grid": "H8", "label": "Södra bunker-TD", "spawn": "south", "note": "Skyddar östra åsen och straffar fiender som sticker upp över krönet." }
+        { "x": 78, "y": 36, "aimX": 82, "aimY": 56, "role": "heavy", "grid": "D8", "label": "Östra bunkrarna – norra krönet", "spawn": "north", "note": "Kör bakom betongbunkern och jordvallen i D8, visa bara tornet och skjut söderut mot F8." },
+        { "x": 48, "y": 36, "aimX": 52, "aimY": 55, "role": "medium", "grid": "D5", "label": "Mittkratrarna – norra kanten", "spawn": "north", "note": "Spela hull-down i granatkratrarna vid D5 och skapa korseld in mot både mitten och D8–F8." },
+        { "x": 76, "y": 24, "aimX": 82, "aimY": 52, "role": "td", "grid": "C8", "label": "Norra bunker-TD", "spawn": "north", "note": "Ställ dig bakom buskraden vid höjden i C8 för att straffa allt som sticker upp över krönet i E8–F8." },
+        { "x": 38, "y": 38, "aimX": 54, "aimY": 58, "role": "light", "grid": "D4", "label": "Norra platåbusken", "spawn": "north", "note": "Smyg fram till buskarna vid kullen i D4 och spotta hela mitten samt fiendens rörelser vid F5." },
+        { "x": 78, "y": 56, "aimX": 82, "aimY": 36, "role": "heavy", "grid": "F8", "label": "Östra åsen – södra bunkern", "spawn": "south", "note": "Ta skydd bakom krönet och bunkern i F8, använd gun depression och duellera norrut mot D8." },
+        { "x": 48, "y": 56, "aimX": 52, "aimY": 38, "role": "medium", "grid": "F5", "label": "Mittkratrarna – södra svackan", "spawn": "south", "note": "Använd kratrarna och buskarna vid F5 för att hålla mittplatån och skjuta mot D5." },
+        { "x": 76, "y": 75, "aimX": 82, "aimY": 48, "role": "td", "grid": "H8", "label": "Södra bunker-TD", "spawn": "south", "note": "Göm dig bakom buskarna vid H8 på södra åsen för att täcka östra flanken mot genombrott." },
+        { "x": 38, "y": 56, "aimX": 54, "aimY": 40, "role": "light", "grid": "F4", "label": "Södra platåbusken", "spawn": "south", "note": "Ta busken i svackan vid F4 för att hålla koll på hela västra sidan av platån och mitten." },
+        { "x": 16, "y": 48, "role": "danger", "grid": "E2", "label": "Stranden (1–2-fällan)", "spawn": "both", "note": "Kör ALDRIG ner på stranden! Du tar dig knappt upp för klippan igen och laget spelar utan din kanon." }
       ],
       "classes": {
         "heavy": {
@@ -639,13 +1105,41 @@
       "typeColor": "purple",
       "summary": "En kuperad karta där bergsdalarna i nordväst är tunga vagnars hem, medan snabba mediums kämpar i byn i mitten och kullarna i sydöst.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 55, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "36,0 44,18 58,36 56,56 44,74 36,100 30,100 38,72 50,54 52,36 38,20 30,0", "label": "Flod" }
+        ],
+        "hills": [
+          { "points": "2,6 34,6 32,38 4,40", "label": "Bergsdal" },
+          { "points": "26,44 44,44 42,64 22,64", "label": "Berg" },
+          { "points": "68,54 96,48 96,90 64,90", "label": "Terrass" }
+        ],
+        "forests": [
+          { "points": "50,14 68,14 66,28 50,28" },
+          { "points": "30,74 48,74 48,88 30,88" }
+        ],
+        "city": [
+          { "x": 45, "y": 44, "w": 11, "h": 11, "label": "By" }
+        ],
+        "roads": [
+          { "d": "M 55 10 Q 20 12 18 32 Q 16 64 50 90", "kind": "road" },
+          { "d": "M 55 10 Q 82 28 82 68 Q 76 86 50 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 25, "y": 25, "r": 12, "role": "heavy", "grid": "C2–C3", "label": "Nordvästra bergsdalen", "spawn": "both", "note": "Klassisk närstrid mellan klipporna för tunga vagnar med starkt torn och sidopansar." },
-        { "x": 50, "y": 50, "r": 10, "role": "medium", "grid": "E5–F5", "label": "Mittbyn & Bron", "spawn": "both", "note": "Centrum av kartan – ger snabb passage mellan flankerna och korseld mot mitten." },
-        { "x": 80, "y": 75, "r": 11, "role": "medium", "grid": "H8–G8", "label": "Sydöstra terrasserna", "spawn": "both", "note": "Öppen bergsrygg med risfält och stenar där snabba vagnar flankar." },
-        { "x": 55, "y": 40, "r": 8, "role": "danger", "grid": "D6–E6", "label": "Öppna flodfåran", "spawn": "both", "note": "Helt öppen flodövergång under direkt eld från flera håll." },
-        { "x": 55, "y": 20, "r": 8, "role": "td", "grid": "B6–C6", "label": "Norra klipp-TD", "spawn": "north", "note": "Håller koll på mittbyn och stoppar genombrott från östra flanken." },
-        { "x": 35, "y": 80, "r": 8, "role": "td", "grid": "H4–J4", "label": "Södra klipp-TD", "spawn": "south", "note": "Täcker flodfåran, mitten och infarten från sydöst." }
+        { "x": 16, "y": 18, "aimX": 18, "aimY": 34, "role": "heavy", "grid": "B2", "label": "Bergsdalen – norra stenen", "spawn": "north", "note": "Kör in i korridoren vid klippväggen i B2, sidescrapa runt hörnet och sikta söderut mot C2." },
+        { "x": 78, "y": 55, "aimX": 78, "aimY": 74, "role": "medium", "grid": "F8", "label": "Östra terrasserna – norra krönet", "spawn": "north", "note": "Ta vägen runt östra berget till krönet vid F8 och skjut ner mot fiendens mediums i H8." },
+        { "x": 56, "y": 18, "aimX": 50, "aimY": 48, "role": "td", "grid": "B6", "label": "Norra klipp-TD", "spawn": "north", "note": "Stå bakom buskarna vid stenhyllan i B6 med fri skottlinje ner mot mittbyn i E5 och broarna." },
+        { "x": 48, "y": 38, "aimX": 52, "aimY": 54, "role": "light", "grid": "D5", "label": "Norra byinfarten", "spawn": "north", "note": "Smyg upp till husväggen vid bron i D5 för att spotta fiender som kör in i mittbyn E5." },
+        { "x": 16, "y": 28, "aimX": 18, "aimY": 16, "role": "heavy", "grid": "C2", "label": "Bergsdalen – södra hörnet", "spawn": "south", "note": "Ta skydd bakom klippblocket i C2 i den trånga dalen och håll fronten norrut mot B2." },
+        { "x": 78, "y": 76, "aimX": 78, "aimY": 56, "role": "medium", "grid": "H8", "label": "Sydöstra terrasserna – södra åsen", "spawn": "south", "note": "Spela hull-down på risterrasserna i H8, göm chassit bakom kanten och sikta norrut mot F8." },
+        { "x": 35, "y": 76, "aimX": 52, "aimY": 50, "role": "td", "grid": "H4", "label": "Södra klipp-TD", "spawn": "south", "note": "Använd buskaget uppe på kullen i H4 för att täcka både mittbyn i E5 och östra flodövergången." },
+        { "x": 48, "y": 54, "aimX": 54, "aimY": 36, "role": "light", "grid": "F5", "label": "Södra byhuset", "spawn": "south", "note": "Krama trähusen i F5 i mitten för snabba spottar mot flodkanten och fiendens TD-hylla i B6." },
+        { "x": 55, "y": 35, "role": "danger", "grid": "D6", "label": "Öppna flodfåran", "spawn": "both", "note": "Helt öppen vattenövergång mellan berget och byn – blir du spottad här skjuter alla krypskyttar samtidigt." }
       ],
       "classes": {
         "heavy": {
@@ -681,13 +1175,42 @@
       "typeColor": "green",
       "summary": "Världens bästa scouting-karta! 1-linjens buskar, mittåsen och Kullen i öst (0-linjen) bestämmer allt. Tålamod och vision vinner över rå eldkraft.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 48, "y": 10, "label": "I" },
+        "south": { "x": 48, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "82,16 100,16 100,84 82,84 78,50", "label": "Kulle" },
+          { "points": "38,24 52,24 52,76 38,76", "label": "Mittås" }
+        ],
+        "forests": [
+          { "points": "2,10 18,10 18,90 2,90" },
+          { "points": "20,14 38,14 38,28 20,28" },
+          { "points": "20,72 38,72 38,86 20,86" }
+        ],
+        "city": [
+          { "x": 46, "y": 42, "w": 7, "h": 7, "label": "By" },
+          { "x": 44, "y": 54, "w": 7, "h": 7 }
+        ],
+        "roads": [
+          { "d": "M 56 0 L 56 100", "kind": "rail" },
+          { "d": "M 8 0 L 8 100", "kind": "road" },
+          { "d": "M 48 10 L 88 22 L 88 78 L 48 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 5, "y": 50, "r": 10, "role": "light", "grid": "E1–F1", "label": "1-linjens buskar", "spawn": "both", "note": "Lätta vagnars paradis! Smyg från buske till buske längs vägen för att lysa upp hela västflanken." },
-        { "x": 95, "y": 50, "r": 11, "role": "medium", "grid": "E0–F0", "label": "Kullen (0-linjen)", "spawn": "both", "note": "Högsta punkten i öst! Ger sidskott ner över mittåsen och ända bort till järnvägen." },
-        { "x": 50, "y": 50, "r": 10, "role": "heavy", "grid": "E5–F6", "label": "Mittåsen (5–6-linjen)", "spawn": "both", "note": "Hull-down-strid över krönet mitt på kartan. Rör på dig hela tiden för att undvika artilleri!" },
-        { "x": 75, "y": 50, "r": 9, "role": "danger", "grid": "E7–F8", "label": "Öppna fältet vid spåren", "spawn": "both", "note": "Helt utan skydd mot både Kullen och Mittåsen. Korsa bara om kullen är er." },
-        { "x": 15, "y": 25, "r": 8, "role": "td", "grid": "C2", "label": "Norra busk-TD", "spawn": "north", "note": "Klassiskt TD-ställe på 1–2-linjen som straffar allt som lagets scout lyser upp." },
-        { "x": 15, "y": 75, "r": 8, "role": "td", "grid": "H2", "label": "Södra busk-TD", "spawn": "south", "note": "Står i väntan på 1–2-linjen och skjuter sönder allt som vågar trycka söderut." }
+        { "x": 44, "y": 36, "aimX": 46, "aimY": 56, "role": "heavy", "grid": "D5", "label": "Mittåsen – norra krönet", "spawn": "north", "note": "Spela hull-down bakom åskammen i D5, rulla fram och tillbaka mot artilleri och sikta mot F5." },
+        { "x": 92, "y": 36, "aimX": 90, "aimY": 58, "role": "medium", "grid": "D0", "label": "Kullen – norra stenen", "spawn": "north", "note": "Klättra upp bakom kullen till krönet i D0 för att kontrollera östra flanken och skjuta mot F0." },
+        { "x": 15, "y": 25, "aimX": 12, "aimY": 55, "role": "td", "grid": "C2", "label": "Norra busk-TD (1–2-linjen)", "spawn": "north", "note": "Parkera 15 meter bakom buskarna i skogen vid C2 och straffa allt som din scout lyser upp i E1–F1." },
+        { "x": 8, "y": 45, "aimX": 8, "aimY": 70, "role": "light", "grid": "E1", "label": "1-linjens norra magic-buske", "spawn": "north", "note": "Smyg tyst fram till buskraden i E1 längs vägen – rör dig inte och skjut INTE förrän fiendens light är borta!" },
+        { "x": 44, "y": 56, "aimX": 46, "aimY": 36, "role": "heavy", "grid": "F5", "label": "Mittåsen – södra krönet", "spawn": "south", "note": "Använd höjden vid byn i F5 för hull-down, kika bara upp kort och duellera norrut mot D5." },
+        { "x": 92, "y": 56, "aimX": 90, "aimY": 36, "role": "medium", "grid": "F0", "label": "Kullen – södra sluttningen", "spawn": "south", "note": "Ta position vid buskarna och stenen på kullens sydsida i F0 och pressa fiendens mediums i D0." },
+        { "x": 15, "y": 75, "aimX": 12, "aimY": 45, "role": "td", "grid": "H2", "label": "Södra busk-TD (1–2-linjen)", "spawn": "south", "note": "Göm dig bakom de täta buskarna i H2 längs vägen och skjut mot allt som spottas i D1–E1." },
+        { "x": 8, "y": 55, "aimX": 8, "aimY": 30, "role": "light", "grid": "F1", "label": "1-linjens södra buskrad", "spawn": "south", "note": "Glid upp i buskarna vid vägsluttningen i F1 och håll tålamodet för att kontra norra lagets scout." },
+        { "x": 65, "y": 48, "role": "danger", "grid": "E7", "label": "Öppna slätten öster om spåren", "spawn": "both", "note": "Helt platt mark utan täckning – kör du över E7 innan Kullen är vunnen dör du direkt." },
+        { "x": 56, "y": 48, "role": "danger", "grid": "E6", "label": "Öppna tågbanvallen", "spawn": "both", "note": "Att åka rakt över rälsbanken i E6 exponerar hela vagnen för både Mittåsen och TD:s." }
       ],
       "classes": {
         "heavy": {
@@ -723,13 +1246,44 @@
       "typeColor": "green",
       "summary": "Slottet/luftskeppet i öst (9–0-linjen) är tunga vagnars arena, medan mitten ger kontroll över floden. Västra kullarna är perfekta för snabba mediums och TD:s.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 52, "y": 10, "label": "I" },
+        "south": { "x": 52, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "60,0 68,24 62,48 68,72 60,100 54,100 62,72 56,48 62,24 54,0", "label": "Flod" }
+        ],
+        "hills": [
+          { "points": "42,40 56,40 56,58 42,58", "label": "Mittkulle" },
+          { "points": "8,24 28,24 28,76 8,76", "label": "Kullar" },
+          { "points": "78,24 96,24 96,76 78,76", "label": "Slott" }
+        ],
+        "forests": [
+          { "points": "16,12 36,12 36,28 16,28" },
+          { "points": "16,72 36,72 36,88 16,88" },
+          { "points": "44,44 54,44 54,54 44,54" }
+        ],
+        "city": [
+          { "x": 84, "y": 42, "w": 11, "h": 14, "label": "Slott" },
+          { "x": 76, "y": 46, "w": 7, "h": 10, "label": "Luftskepp" }
+        ],
+        "roads": [
+          { "d": "M 52 10 Q 18 24 18 50 Q 18 76 52 90", "kind": "road" },
+          { "d": "M 52 10 Q 86 24 86 50 Q 86 76 52 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 90, "y": 50, "r": 11, "role": "heavy", "grid": "E9–F0", "label": "Slottet & Luftskeppet", "spawn": "both", "note": "Tunga vagnar slåss i korridoren vid det kraschade luftskeppet och slottet i öst." },
-        { "x": 50, "y": 50, "r": 10, "role": "light", "grid": "E5–F5", "label": "Mittkullen", "spawn": "both", "note": "Hög punkt mitt i kartan som spottar fiender över nästan hela slagfältet." },
-        { "x": 20, "y": 50, "r": 10, "role": "medium", "grid": "E2–F3", "label": "Västra kullarna", "spawn": "both", "note": "Kuperat fält på 1–3-linjen där mediums och TD:s tävlar om åsarna." },
-        { "x": 65, "y": 55, "r": 9, "role": "danger", "grid": "F7–E7", "label": "Öppna floddalen", "spawn": "both", "note": "Låg, oskyddad dal mellan mitten och luftskeppet. Korsa inte här i början!" },
-        { "x": 25, "y": 25, "r": 8, "role": "td", "grid": "C3", "label": "Norra TD-åsen", "spawn": "north", "note": "Starkt fäste bakom buskar för att täcka västra flanken och mitten." },
-        { "x": 25, "y": 75, "r": 8, "role": "td", "grid": "H3", "label": "Södra TD-åsen", "spawn": "south", "note": "Täcker hela 1–3-linjen och straffar fiender som klättrar upp i mitten." }
+        { "x": 85, "y": 38, "aimX": 85, "aimY": 58, "role": "heavy", "grid": "D9", "label": "Slottet & Luftskeppet – norr", "spawn": "north", "note": "Kör bakom murarna och luftskeppsvraket i D9, sidescrapa mot väggen och sikta mot F9." },
+        { "x": 18, "y": 35, "aimX": 20, "aimY": 58, "role": "medium", "grid": "D2", "label": "Västra kullarna – norra åsen", "spawn": "north", "note": "Spela hull-down bakom gräskullen i D2 och håll kontroll på västra flanken söderut mot F2." },
+        { "x": 24, "y": 25, "aimX": 46, "aimY": 48, "role": "td", "grid": "C3", "label": "Norra TD-åsen (Väst)", "spawn": "north", "note": "Ställ dig bakom buskarna uppe på höjden i C3 för att täcka västra kullarna och mittkullen E5." },
+        { "x": 48, "y": 38, "aimX": 48, "aimY": 56, "role": "light", "grid": "D5", "label": "Mittkullen – norra busken", "spawn": "north", "note": "Smyg in i buskraden på norra sidan av mittkullen i D5 och spotta fiender som korsar mot luftskeppet." },
+        { "x": 85, "y": 56, "aimX": 85, "aimY": 38, "role": "heavy", "grid": "F9", "label": "Slottet & Luftskeppet – söder", "spawn": "south", "note": "Ställ dig bakom det kraschade luftskeppets skrov i F9 och duellera norrut mot D9." },
+        { "x": 18, "y": 58, "aimX": 20, "aimY": 35, "role": "medium", "grid": "F2", "label": "Västra kullarna – södra krönet", "spawn": "south", "note": "Använd kullarna och stenarna i F2 för att gömma chassit och skjuta norrut mot D2." },
+        { "x": 24, "y": 75, "aimX": 46, "aimY": 50, "role": "td", "grid": "H3", "label": "Södra TD-åsen (Väst)", "spawn": "south", "note": "Göm dig bakom skogsdungen i H3 för att straffa både 1–3-linjen och fiender på mittkullen." },
+        { "x": 48, "y": 54, "aimX": 48, "aimY": 36, "role": "light", "grid": "F5", "label": "Mittkullen – södra träden", "spawn": "south", "note": "Ta buskarna vid träden på södra delen av mittkullen i F5 för tidiga spots över floden och åsarna." },
+        { "x": 64, "y": 48, "role": "danger", "grid": "E7", "label": "Öppna floddalen", "spawn": "both", "note": "Låg och oskyddad dalgång mellan mitten och luftskeppet – korsas endast när mitten är er." },
+        { "x": 34, "y": 48, "role": "danger", "grid": "E4", "label": "Öppna ängarna väster om mitten", "spawn": "both", "note": "Att åka öppet mellan västkullarna och mittkullen i E4 lockar eld från både C3 och H3." }
       ],
       "classes": {
         "heavy": {
@@ -765,13 +1319,40 @@
       "typeColor": "green",
       "summary": "En sandlåda full av dyner där gun depression och hull-down är kung. Norra och södra sanddynerna styr flankerna medan mitten ger snabb närstrid.",
       "spawns": { "north": "Väst (1-raden)", "south": "Öst (0-raden)" },
+      "bases": {
+        "north": { "x": 12, "y": 54, "label": "V" },
+        "south": { "x": 88, "y": 54, "label": "Ö" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "22,10 78,10 74,28 26,28", "label": "Dyner" },
+          { "points": "18,74 82,74 86,94 14,94", "label": "Dyner" },
+          { "points": "30,44 70,44 68,62 32,62", "label": "Flodbädd" }
+        ],
+        "forests": [
+          { "points": "14,30 26,30 26,40 14,40" },
+          { "points": "74,30 86,30 86,40 74,40" }
+        ],
+        "city": [
+          { "x": 45, "y": 47, "w": 10, "h": 9, "label": "By" }
+        ],
+        "roads": [
+          { "d": "M 12 54 L 45 51 L 88 54", "kind": "road" },
+          { "d": "M 12 54 Q 24 18 50 18 Q 76 18 88 54", "kind": "road" },
+          { "d": "M 12 54 Q 24 84 50 84 Q 76 84 88 54", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 50, "y": 50, "r": 11, "role": "heavy", "grid": "E5–F6", "label": "Mittdynerna / Flodbädden", "spawn": "both", "note": "Tunga och tåliga vagnar använder sandvallarna mitt på kartan för hull-down-dueller." },
-        { "x": 50, "y": 20, "r": 10, "role": "medium", "grid": "B5–C6", "label": "Norra dynerna", "spawn": "both", "note": "Snabba vagnar tävlar om högsta sandkullen i norr för korseld ner mot mitten." },
-        { "x": 50, "y": 85, "r": 10, "role": "medium", "grid": "H5–J6", "label": "Södra dynerna", "spawn": "both", "note": "Södra flankvägen bakom höga sanddyner – ger skyddad rutt mot fiendens rygg." },
-        { "x": 50, "y": 35, "r": 8, "role": "danger", "grid": "D5–D6", "label": "Öppna sandslätten", "spawn": "both", "note": "Platt öken mellan norra dynerna och mitten. Lätt att bli skjuten från alla håll." },
-        { "x": 15, "y": 35, "r": 8, "role": "td", "grid": "C2–D2", "label": "Västra TD-kullen", "spawn": "north", "note": "Täcker norra flanken och mitten från hög mark." },
-        { "x": 85, "y": 35, "r": 8, "role": "td", "grid": "C9–D9", "label": "Östra TD-kullen", "spawn": "south", "note": "Håller koll på norra dynerna och det öppna fältet." }
+        { "x": 38, "y": 48, "aimX": 58, "aimY": 52, "role": "heavy", "grid": "E4", "label": "Flodbädden – västra sandvallen", "spawn": "north", "note": "Kör ner i den torra flodbädden vid E4, göm skrovet bakom dynerna och sikta österut mot byn i F6." },
+        { "x": 36, "y": 18, "aimX": 62, "aimY": 22, "role": "medium", "grid": "B4", "label": "Norra dynerna – västra krönet", "spawn": "north", "note": "Klättra upp till sandkrönet i B4, spela hull-down med gun depression och skjut österut mot B6." },
+        { "x": 18, "y": 26, "aimX": 48, "aimY": 36, "role": "td", "grid": "C2", "label": "Västra TD-kullen", "spawn": "north", "note": "Ställ dig bakom buskarna uppe på platån i C2 för att täcka norra dynerna och öppna sanden i D5." },
+        { "x": 36, "y": 36, "aimX": 64, "aimY": 24, "role": "light", "grid": "D4", "label": "Västra ökendiken (C4–D4)", "spawn": "north", "note": "Smyg längs svackan vid sanddynen i D4 för att spotta fiendens mediums som klättrar upp mot B6." },
+        { "x": 58, "y": 54, "aimX": 38, "aimY": 48, "role": "heavy", "grid": "F6", "label": "Flodbädden – östra dynkanten", "spawn": "south", "note": "Ta skydd bakom sandvallarna och husen öster om byn i F6 och duellera västerut mot E4." },
+        { "x": 58, "y": 18, "aimX": 36, "aimY": 18, "role": "medium", "grid": "B6", "label": "Norra dynerna – östra kammen", "spawn": "south", "note": "Ta högsta dynen i B6, visa endast tornet över sandkammen och håll västra lagets mediums i schack vid B4." },
+        { "x": 84, "y": 26, "aimX": 52, "aimY": 36, "role": "td", "grid": "C9", "label": "Östra TD-platån", "spawn": "south", "note": "Använd buskarna och höjden i C9 för skott mot både norra dynerna (B5) och sandslätten i D6." },
+        { "x": 48, "y": 54, "aimX": 28, "aimY": 42, "role": "light", "grid": "F5", "label": "Mittbyns buskhörn", "spawn": "south", "note": "Utnyttja sandsvackorna och småhusen vid F5 i mitten för att spotta upp mot C2 och D4." },
+        { "x": 48, "y": 36, "role": "danger", "grid": "D5", "label": "Öppna sandslätten (D5)", "spawn": "both", "note": "Platt öken mellan norra dynerna och flodbädden – kör du här ute ser både C2, C9 och B4–B6 dig direkt." }
       ],
       "classes": {
         "heavy": {
@@ -807,13 +1388,43 @@
       "typeColor": "green",
       "summary": "En klassisk flankeringskarta med tunga vagnar bland stenarna i väst (1–2-linjen) och snabba vagnar i öst (8–0-linjen). Mitt-spåren är till för spottar!",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "4,22 24,22 24,78 4,78", "label": "Klippor" },
+          { "points": "74,22 96,22 96,78 74,78", "label": "Östdal" }
+        ],
+        "forests": [
+          { "points": "14,12 32,12 32,26 14,26" },
+          { "points": "14,74 32,74 32,88 14,88" },
+          { "points": "68,12 86,12 86,26 68,26" },
+          { "points": "68,74 86,74 86,88 68,88" }
+        ],
+        "city": [
+          { "x": 46, "y": 16, "w": 8, "h": 6 },
+          { "x": 46, "y": 78, "w": 8, "h": 6 }
+        ],
+        "roads": [
+          { "d": "M 48 0 L 52 100", "kind": "rail" },
+          { "d": "M 50 10 L 14 28 L 14 72 L 50 90", "kind": "road" },
+          { "d": "M 50 10 L 84 28 L 84 72 L 50 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 15, "y": 50, "r": 11, "role": "heavy", "grid": "E1–F2", "label": "Västra stenarna (1–2-linjen)", "spawn": "both", "note": "Tunga vagnar slåss i svackorna och bland stenblocken längs västra gränsen." },
-        { "x": 85, "y": 50, "r": 11, "role": "medium", "grid": "E8–F9", "label": "Östra dalen (8–0-linjen)", "spawn": "both", "note": "Snabba mediums och lätta vagnar krigar om kullarna och stenarna i öst." },
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Tågspåren (Mitten)", "spawn": "both", "note": "Låg sänka längs rälsen med stenar och buskar där en light kan spotta båda flankerna." },
-        { "x": 35, "y": 50, "r": 9, "role": "danger", "grid": "D4–F4", "label": "Öppna slätten", "spawn": "both", "note": "Platt gräsmark mellan 1-linjen och mitten. Omöjlig att korsa tidigt utan att dö." },
-        { "x": 20, "y": 20, "r": 8, "role": "td", "grid": "B2–C2", "label": "Norra väst-TD", "spawn": "north", "note": "Täcker 1–2-linjen om fiendens heavies trycker igenom stenarna." },
-        { "x": 20, "y": 80, "r": 8, "role": "td", "grid": "H2–J2", "label": "Södra väst-TD", "spawn": "south", "note": "Vaktar mot genombrott från norr längs 1–2-linjen." }
+        { "x": 8, "y": 36, "aimX": 12, "aimY": 56, "role": "heavy", "grid": "D1", "label": "Västra klipporna – norra stenblocket", "spawn": "north", "note": "Kör ner i sänkan vid stenblocken i D1, göm skrovet och duellera söderut mot F1–F2." },
+        { "x": 85, "y": 35, "aimX": 85, "aimY": 56, "role": "medium", "grid": "D9", "label": "Östra dalen – norra åsen", "spawn": "north", "note": "Använd svackorna och stenarna i D9 för att vinna östra kanten och pressa söderut mot F9." },
+        { "x": 16, "y": 16, "aimX": 12, "aimY": 48, "role": "td", "grid": "B2", "label": "Norra väst-TD (1–2-linjen)", "spawn": "north", "note": "Ställ dig bakom buskarna i skogsdungen vid B2 för att straffa allt som trycker fram från F1–E1." },
+        { "x": 46, "y": 36, "aimX": 52, "aimY": 62, "role": "light", "grid": "D5", "label": "Mittspåren – norra stenen", "spawn": "north", "note": "Smyg fram längs tågbanvallens sänka till stenen och busken i D5 för att spotta övergångar i mitten." },
+        { "x": 8, "y": 56, "aimX": 12, "aimY": 36, "role": "heavy", "grid": "F1", "label": "Västra klipporna – södra sänkan", "spawn": "south", "note": "Ta skydd bakom klippblocken i F1, spela hull-down i svackan och sikta norrut mot D1." },
+        { "x": 85, "y": 56, "aimX": 85, "aimY": 35, "role": "medium", "grid": "F9", "label": "Östra dalen – södra krönet", "spawn": "south", "note": "Spela aktivt i sänkorna runt stenarna i F9 för att stoppa norra lagets mediums i D9." },
+        { "x": 16, "y": 76, "aimX": 12, "aimY": 48, "role": "td", "grid": "H2", "label": "Södra väst-TD (1–2-linjen)", "spawn": "south", "note": "Göm dig bakom träden vid H2 och täck hela västra dalens utgång mot D1–E1." },
+        { "x": 46, "y": 56, "aimX": 52, "aimY": 32, "role": "light", "grid": "F5", "label": "Mittspåren – södra svackan", "spawn": "south", "note": "Håll dig låg i diket intill spåren vid F5 och spotta fiender som kikar fram vid D5–C5." },
+        { "x": 34, "y": 48, "role": "danger", "grid": "E4", "label": "Öppna slätten (Väst om rälsen)", "spawn": "both", "note": "Helt platt gräsmark mellan 1-linjen och spåren – korsar du här utan att rensa flanken dör du direkt." },
+        { "x": 65, "y": 48, "role": "danger", "grid": "E7", "label": "Öppna slätten (Öst om rälsen)", "spawn": "both", "note": "Stanna inte i den öppna terrängen i E7; både östdalen och TD:s på B8/H8 har fritt skottfält." }
       ],
       "classes": {
         "heavy": {
@@ -849,13 +1460,43 @@
       "typeColor": "purple",
       "summary": "En kompakt, actionfylld karta där östra kullen (9–0-linjen) är helt avgörande. Den som tar kullen kan dominera resten av kartan uppifrån.",
       "spawns": { "north": "Norr (A-raden)", "south": "Söder (K-raden)" },
+      "bases": {
+        "north": { "x": 50, "y": 10, "label": "I" },
+        "south": { "x": 50, "y": 90, "label": "II" }
+      },
+      "terrain": {
+        "water": [
+          { "points": "36,0 44,28 38,50 44,72 36,100 30,100 38,72 32,50 38,28 30,0", "label": "Flod" }
+        ],
+        "hills": [
+          { "points": "76,22 98,22 98,78 76,78 72,50", "label": "Östkulle" },
+          { "points": "4,24 22,24 22,76 4,76", "label": "Klippor" }
+        ],
+        "forests": [
+          { "points": "18,14 34,14 34,30 18,30" },
+          { "points": "18,70 34,70 34,86 18,86" },
+          { "points": "58,16 74,16 74,30 58,30" },
+          { "points": "58,70 74,70 74,84 58,84" }
+        ],
+        "city": [
+          { "x": 45, "y": 43, "w": 11, "h": 13, "label": "By" }
+        ],
+        "roads": [
+          { "d": "M 50 10 L 14 26 L 14 74 L 50 90", "kind": "road" },
+          { "d": "M 50 10 L 86 26 L 86 74 L 50 90", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 90, "y": 50, "r": 11, "role": "heavy", "grid": "E9–F0", "label": "Östra kullen (9–0-linjen)", "spawn": "both", "note": "Kartans viktigaste område! Snabba heavies och mediums klättrar hit direkt från start." },
-        { "x": 50, "y": 50, "r": 9, "role": "light", "grid": "E5–F5", "label": "Mittbyn & Floden", "spawn": "both", "note": "Trähusen och flodkanten i mitten. Bra för att bromsa fienden och skjuta i sidor." },
-        { "x": 15, "y": 50, "r": 10, "role": "heavy", "grid": "E1–F2", "label": "Västra vägen (1–2-linjen)", "spawn": "both", "note": "Smalare stridskorridor för tunga vagnar och TD:s bakom stenblock." },
-        { "x": 35, "y": 50, "r": 8, "role": "danger", "grid": "E4–F4", "label": "Öppna flodstranden", "spawn": "both", "note": "Låg, oskyddad sänka under direkt eld från både kullen och mittbyn." },
-        { "x": 25, "y": 25, "r": 8, "role": "td", "grid": "C3", "label": "Norra TD-kullen", "spawn": "north", "note": "Täcker västra vägen (1–2-linjen) och mittbyn." },
-        { "x": 25, "y": 75, "r": 8, "role": "td", "grid": "H3", "label": "Södra TD-kullen", "spawn": "south", "note": "Bevakar västra vägen och försvarar basen mot snabba rusher." }
+        { "x": 14, "y": 36, "aimX": 14, "aimY": 56, "role": "heavy", "grid": "D2", "label": "Västra vägen – norra klippan", "spawn": "north", "note": "Ta hörnet vid den stora stenen i D2, sidescrapa runt kanten och duellera söderut mot F2." },
+        { "x": 92, "y": 36, "aimX": 90, "aimY": 56, "role": "medium", "grid": "D0", "label": "Östra kullen – norra krönet", "spawn": "north", "note": "Rusa upp längs östra kanten till stenkrönet i D0, ta toppen och tryck ner fienden mot F0." },
+        { "x": 24, "y": 25, "aimX": 16, "aimY": 50, "role": "td", "grid": "C3", "label": "Norra TD-kullen (1–2-linjen)", "spawn": "north", "note": "Ställ dig bakom buskarna uppe på kullen i C3 med fri sikt ner längs västra vägen och in i mittbyn." },
+        { "x": 48, "y": 38, "aimX": 52, "aimY": 54, "role": "light", "grid": "D5", "label": "Mittbyn – norra stugan", "spawn": "north", "note": "Smyg ner till husen och buskarna i D5 för att spotta över floden och störa fienden på E5–F5." },
+        { "x": 14, "y": 56, "aimX": 14, "aimY": 36, "role": "heavy", "grid": "F2", "label": "Västra vägen – södra stenen", "spawn": "south", "note": "Använd klippblocket i F2 för att gömma skrovet och hålla västra korridoren norrut mot D2." },
+        { "x": 92, "y": 56, "aimX": 90, "aimY": 36, "role": "medium", "grid": "F0", "label": "Östra kullen – södra rampen", "spawn": "south", "note": "Klättra upp på östkullen till stenen i F0 och använd höjden för att bekämpa fienden vid D0." },
+        { "x": 24, "y": 75, "aimX": 16, "aimY": 46, "role": "td", "grid": "H3", "label": "Södra TD-kullen (1–2-linjen)", "spawn": "south", "note": "Göm dig i buskaget på kullen vid H3 för att straffa allt som kikar fram på västra vägen och i byn." },
+        { "x": 48, "y": 54, "aimX": 52, "aimY": 38, "role": "light", "grid": "F5", "label": "Mittbyn – södra planket", "spawn": "south", "note": "Ta skydd bakom trähusen i F5 i mitten för snabba spottar mot D5 och sidoskott upp mot östkullen." },
+        { "x": 35, "y": 48, "role": "danger", "grid": "E4", "label": "Öppna flodstranden", "spawn": "both", "note": "Låg, oskyddad flodbädd i E4 under direkt eld från både mittbyn och TD-kullarna i C3/H3." },
+        { "x": 74, "y": 48, "role": "danger", "grid": "E8", "label": "Öppna fältet nedanför kullen", "spawn": "both", "note": "Stanna inte nere på platten i E8 medan motståndaren äger östkullen (9–0-linjen) rakt ovanför dig." }
       ],
       "classes": {
         "heavy": {
@@ -891,13 +1532,42 @@
       "typeColor": "purple",
       "summary": "En klassisk gun-depression-karta! Tunga vagnar klättrar till åsarna i norr (A2–C4) medan mediums kämpar i sydöst. Korsa aldrig den sönderbombade bron i mitten!",
       "spawns": { "north": "Nordväst (C1–D2)", "south": "Sydöst (H8–J9)" },
+      "bases": {
+        "north": { "x": 20, "y": 24, "label": "I" },
+        "south": { "x": 80, "y": 78, "label": "II" }
+      },
+      "terrain": {
+        "water": [],
+        "hills": [
+          { "points": "6,6 54,6 48,30 12,34", "label": "Norra åsen" },
+          { "points": "56,56 96,54 96,96 46,96", "label": "Sydöstås" }
+        ],
+        "forests": [
+          { "points": "28,20 44,20 44,32 28,32" },
+          { "points": "54,70 74,70 74,84 54,84" }
+        ],
+        "city": [
+          { "x": 60, "y": 64, "w": 12, "h": 11, "label": "By" },
+          { "x": 14, "y": 14, "w": 9, "h": 8 }
+        ],
+        "roads": [
+          { "d": "M 36 58 L 46 52 M 54 48 L 64 42", "kind": "road" },
+          { "d": "M 20 24 Q 34 10 52 16", "kind": "road" },
+          { "d": "M 48 16 Q 82 28 80 78", "kind": "road" },
+          { "d": "M 20 24 Q 14 64 48 84 Q 68 88 80 78", "kind": "road" }
+        ]
+      },
       "zones": [
-        { "x": 30, "y": 20, "r": 12, "role": "heavy", "grid": "B3–B4", "label": "Norra åsen (Heavy-kullen)", "spawn": "both", "note": "Huvudstriden för tunga vagnar! Hull-down längs bergskammen i B3–C4 avgör norra sidan." },
-        { "x": 65, "y": 70, "r": 11, "role": "medium", "grid": "G7–H7", "label": "Sydöstra byn & kullarna", "spawn": "both", "note": "Kuperat område kring husen i sydöst där mediums och lätta vagnar flankar." },
-        { "x": 50, "y": 50, "r": 11, "role": "danger", "grid": "E5–F5", "label": "Trasiga bron / Dalen", "spawn": "both", "note": "Vidöppen dal rakt i mitten under sikt från både norr och sydöst. Ren självmordszon!" },
-        { "x": 45, "y": 40, "r": 8, "role": "light", "grid": "D5", "label": "Norra dal-buskarna", "spawn": "north", "note": "Lätta vagnar spottar ner i dalen och över mot fiendens mediums." },
-        { "x": 35, "y": 25, "r": 8, "role": "td", "grid": "C4–D2", "label": "Nordvästra TD-platån", "spawn": "north", "note": "Stötta heavies på åsen eller skjut ner över mittdalen från buskarna." },
-        { "x": 65, "y": 80, "r": 8, "role": "td", "grid": "J7", "label": "Sydöstra TD-åsen", "spawn": "south", "note": "Täcker sydöstra flanken och straffar fiender som kliver ner i dalen." }
+        { "x": 26, "y": 16, "aimX": 38, "aimY": 24, "role": "heavy", "grid": "B3", "label": "Norra åsen – västra krönet", "spawn": "north", "note": "Klättra upp till bergskammen i B3, använd gun depression över krönet och skjut sydöst mot C4." },
+        { "x": 56, "y": 18, "aimX": 64, "aimY": 64, "role": "medium", "grid": "B6", "label": "Nordöstra krönet (Över dalen)", "spawn": "north", "note": "Ta buskarna och åsen i B6 för att skjuta rakt över dalen ner mot fiendens mediums i G7." },
+        { "x": 18, "y": 34, "aimX": 56, "aimY": 64, "role": "td", "grid": "D2", "label": "Nordvästra TD-platån", "spawn": "north", "note": "Ställ dig bakom träden på kanten i D2 och täck både mittdalen och hela byn borta i G6–G7." },
+        { "x": 45, "y": 35, "aimX": 62, "aimY": 62, "role": "light", "grid": "D5", "label": "Norra dal-buskarna", "spawn": "north", "note": "Smyg ut till busken på bergskanten i D5 för att spotta fiender som åker in i byn vid G6 och dalen." },
+        { "x": 36, "y": 24, "aimX": 25, "aimY": 16, "role": "heavy", "grid": "C4", "label": "Norra åsen – östra sluttningen", "spawn": "south", "note": "Kör norrut längs kartkanten upp till bergskammen i C4, spela hull-down och tryck mot B3." },
+        { "x": 65, "y": 66, "aimX": 38, "aimY": 26, "role": "medium", "grid": "G7", "label": "Sydöstra byn – västra kullen", "spawn": "south", "note": "Använd kullarna och husen i G7 för att kika över kanten och snipa norrut mot B6 och B3–C4." },
+        { "x": 65, "y": 84, "aimX": 36, "aimY": 36, "role": "td", "grid": "J7", "label": "Sydöstra TD-åsen", "spawn": "south", "note": "Göm dig bakom buskraden på kullen i J7 för att täcka hela dalen och straffa vagnar på norra åsen." },
+        { "x": 56, "y": 64, "aimX": 36, "aimY": 30, "role": "light", "grid": "G6", "label": "Sydöstra dalbrinken", "spawn": "south", "note": "Ta buskarna i sluttningen vid G6 utanför byn för att lysa upp D5 och fiendens TD:s på D2." },
+        { "x": 48, "y": 48, "role": "danger", "grid": "E5", "label": "Trasiga bron / Djupa dalen", "spawn": "both", "note": "Vidöppen dalbotten mitt under eldgivning från båda åsarna – kör ALDRIG ner i E5 i början av matchen." },
+        { "x": 38, "y": 56, "role": "danger", "grid": "F4", "label": "Västra dalgången", "spawn": "both", "note": "Långsam uppförsbacke utan skydd – fastnar du här nere plockas du enkelt bort av TD:s i D2 och J7." }
       ],
       "classes": {
         "heavy": {

@@ -397,34 +397,90 @@
   transition: opacity 0.15s ease;
 }
 
-.wot-zone-circle {
-  transition: stroke-width 0.12s ease, fill-opacity 0.12s ease;
+.wot-pin-inner {
+  transform-origin: 0 0;
+  transition: transform 0.12s ease;
 }
 
-.wot-zone-group:hover .wot-zone-circle,
-.wot-zone-group.is-selected .wot-zone-circle {
-  stroke-width: 1.5;
-  fill-opacity: 0.48;
+.wot-zone-group:hover .wot-pin-inner,
+.wot-zone-group.is-selected .wot-pin-inner {
+  transform: scale(1.16);
 }
 
 .wot-zone-group.is-dimmed {
-  opacity: 0.2;
+  opacity: 0.14;
 }
 
 .wot-zone-group.is-dimmed:hover {
-  opacity: 0.65;
+  opacity: 0.78;
 }
 
-.wot-zone-label {
-  font-family: "Segoe UI", Roboto, sans-serif;
+@keyframes wotReticlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.wot-pin-reticle {
+  animation: wotReticlePulse 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wot-pin-grid-pill {
+  transition: stroke-width 0.12s ease, fill 0.12s ease;
+}
+
+.wot-zone-group:hover .wot-pin-grid-pill,
+.wot-zone-group.is-selected .wot-pin-grid-pill {
+  fill: rgba(13, 20, 33, 0.98);
+}
+
+.wot-pin-grid-text {
+  font-family: Consolas, "Cascadia Code", monospace;
   font-weight: 800;
-  fill: #ffffff;
+  fill: #f8fafc;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.wot-vector-layer {
+  pointer-events: none;
+}
+
+/* Terrain landmarks & spawn base markers on SVG minimap */
+.wot-terrain-label {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.25px;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(7, 13, 22, 0.8);
+  stroke-width: 0.75px;
+}
+
+.wot-base-marker {
+  transition: opacity 0.15s ease;
+}
+
+.wot-base-marker.is-dimmed {
+  opacity: 0.3;
+}
+
+.wot-base-label {
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-weight: 800;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
   paint-order: stroke;
-  stroke: rgba(7, 11, 18, 0.9);
-  stroke-width: 1.2px;
+  stroke: rgba(7, 11, 18, 0.92);
+  stroke-width: 0.95px;
 }
 
 /* Zone Detail Readout below SVG */
@@ -474,6 +530,61 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.wot-legend-svg {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.wot-legend-terrain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  flex-basis: 100%;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(34, 52, 82, 0.65);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.terrain-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.terrain-swatch.water {
+  background: rgba(14, 78, 138, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.7);
+}
+
+.terrain-swatch.hills {
+  background: rgba(120, 144, 178, 0.35);
+  border: 1px dashed rgba(148, 179, 214, 0.75);
+}
+
+.terrain-swatch.forest {
+  background: rgba(22, 101, 68, 0.55);
+  border: 1px solid rgba(52, 211, 153, 0.6);
+}
+
+.terrain-swatch.city {
+  background: rgba(148, 163, 184, 0.45);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+}
+
+.terrain-swatch.base {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #34d399 50%, #fb7185 50%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1px;
 }
 
 /* Right Column: 30-Second Class Briefing Cards */
@@ -534,6 +645,22 @@
 
 .wot-grid-chip:hover {
   border-color: var(--cyan);
+}
+
+.wot-grid-chip.is-selected {
+  border-color: #ffffff;
+  background: var(--cyan-soft);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+.wot-zone-aim-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .wot-class-spawns {
@@ -743,6 +870,39 @@
   margin: 0;
   font-size: 16px;
   color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Crisp Inline SVG Nation Flags */
+.wot-flag {
+  display: inline-block;
+  width: 26px;
+  height: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.badge .wot-flag {
+  width: 17px;
+  height: 11px;
+}
+
+#techFilters .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#techFilters .filter-btn .wot-flag {
+  width: 20px;
+  height: 13px;
 }
 
 .wot-tech-nation {
@@ -860,5 +1020,160 @@
   }
   .wot-search-wrap .search-input {
     padding-right: 12px;
+  }
+}
+
+/* Map Toolbar & Maximize Modal */
+.wot-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.wot-expand-btn {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.wot-expand-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  color: #fff;
+}
+
+.wot-minimap-svg {
+  cursor: zoom-in;
+}
+
+.wot-minimap-svg .wot-zone-group {
+  cursor: pointer;
+}
+
+.wot-map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(4, 8, 16, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.wot-map-modal-dialog {
+  width: min(1180px, 100%);
+  max-height: 94vh;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.wot-map-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wot-modal-close {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wot-modal-close:hover {
+  background: rgba(248, 113, 113, 0.26);
+  color: #fff;
+}
+
+.wot-map-modal-body {
+  display: grid;
+  grid-template-columns: minmax(320px, min(74vh, 690px)) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.wot-minimap-frame-lg {
+  width: 100%;
+  max-width: min(74vh, 690px);
+  margin: 0 auto;
+}
+
+.wot-minimap-frame-lg .wot-minimap-svg {
+  cursor: default;
+}
+
+.wot-modal-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 74vh;
+  overflow-y: auto;
+}
+
+.wot-modal-pin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wot-modal-pin-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.8px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.wot-modal-pin-btn:hover {
+  border-color: var(--cyan);
+  background: var(--bg-hover);
+}
+
+.wot-modal-pin-btn.is-selected {
+  border-color: #fff;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+@media (max-width: 960px) {
+  .wot-map-modal-body {
+    grid-template-columns: 1fr;
+  }
+  .wot-modal-side {
+    max-height: none;
   }
 }

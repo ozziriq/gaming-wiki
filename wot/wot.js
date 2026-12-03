@@ -130,12 +130,32 @@ function getFilteredMaps() {
   return [...starts, ...contains];
 }
 
+const GRID_COLS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+const GRID_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'];
+
+function coordsToGrid(x, y) {
+  const col = Math.max(0, Math.min(9, Math.floor(Number(x) / 10)));
+  const row = Math.max(0, Math.min(9, Math.floor(Number(y) / 10)));
+  return `${GRID_ROWS[row]}${GRID_COLS[col]}`;
+}
+
+function hasValidAim(zone) {
+  if (!zone) return false;
+  const ax = zone.aimX;
+  const ay = zone.aimY;
+  if (ax === null || ax === undefined || ax === '') return false;
+  if (ay === null || ay === undefined || ay === '') return false;
+  return Number.isFinite(Number(ax)) && Number.isFinite(Number(ay));
+}
+
 function isZoneMatch(zone) {
   const zRole = normalizeRole(zone.role);
   const zSpawn = normalizeSpawn(zone.spawn);
-  const roleOk = state.tankClass === 'all' || zRole === state.tankClass;
   const spawnOk = state.spawn === 'both' || zSpawn === 'both' || zSpawn === state.spawn;
-  return roleOk && spawnOk;
+  if (!spawnOk) return false;
+  if (state.tankClass === 'all') return true;
+  if (zRole === 'danger') return true;
+  return zRole === state.tankClass;
 }
 
 function setMode(mode, options = {}) {
@@ -226,13 +246,19 @@ function renderMapBanner(map) {
   `;
 }
 
+function getAimLabel(role) {
+  if (role === 'td') return 'Skottkon (±11°) mot';
+  if (role === 'light') return 'Spottingkon (±18°) mot';
+  return 'Siktar / pushar mot';
+}
+
 function renderZoneReadout(map) {
   const box = document.getElementById('zoneReadout');
   if (!box) return;
 
   const zones = Array.isArray(map?.zones) ? map.zones : [];
   if (!zones.length) {
-    box.innerHTML = `<p style="color:var(--text-dim);">Inga markerade zoner för denna karta ännu.</p>`;
+    box.innerHTML = `<p style="color:var(--text-dim);">Inga markerade positioner för denna karta ännu.</p>`;
     return;
   }
 
@@ -240,7 +266,13 @@ function renderZoneReadout(map) {
   let isAuto = false;
 
   if (idx === null || idx < 0 || idx >= zones.length) {
-    const firstMatch = zones.findIndex(z => isZoneMatch(z));
+    let firstMatch = -1;
+    if (state.tankClass !== 'all') {
+      firstMatch = zones.findIndex(z => isZoneMatch(z) && normalizeRole(z.role) === state.tankClass);
+    }
+    if (firstMatch < 0) {
+      firstMatch = zones.findIndex(z => isZoneMatch(z));
+    }
     idx = firstMatch >= 0 ? firstMatch : 0;
     isAuto = true;
   }
@@ -250,11 +282,13 @@ function renderZoneReadout(map) {
   const meta = ROLE_META[role] || ROLE_META.medium;
   const spawnKey = normalizeSpawn(z.spawn);
   const spawnText = SPAWN_LABELS[spawnKey] || 'Båda spawns';
+  const showAim = role !== 'danger' && hasValidAim(z);
+  const targetGrid = showAim ? coordsToGrid(z.aimX, z.aimY) : '';
 
   box.innerHTML = `
     <div class="wot-zone-readout-head">
       <span class="wot-zone-readout-title">
-        ${z.grid ? `<code>${esc(z.grid)}</code> ` : ''}${esc(z.label || 'Zon')}
+        ${z.grid ? `<code>${esc(z.grid)}</code> ` : ''}${esc(z.label || 'Position')}
       </span>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <span class="badge ${esc(meta.badge)}">${esc(meta.label)}</span>
@@ -262,25 +296,344 @@ function renderZoneReadout(map) {
       </div>
     </div>
     <p>${esc(z.note || '')}</p>
-    ${isAuto ? `<div class="sub" style="margin-top:5px;">Tips: Klicka på valfri cirkel i kartan (eller en ruta som t.ex. <code>${esc(z.grid || 'E5')}</code>) för att inspektera just den positionen.</div>` : ''}
+    ${showAim ? `<div class="wot-zone-aim-meta">➔ ${esc(getAimLabel(role))} <code>${esc(targetGrid)}</code></div>` : ''}
+    ${isAuto ? `<div class="sub" style="margin-top:5px;">Exakt position — klicka på valfri ikon i kartan (eller en ruta nedan) för att se exakt hörn/buske och skottriktning.</div>` : ''}
   `;
 }
 
-function renderMinimap(map) {
-  const svg = document.getElementById('minimapSvg');
-  if (!svg) return;
+function getPolygonCenter(pointsStr) {
+  const nums = String(pointsStr || '').match(/-?\d+(?:\.\d+)?/g);
+  if (!nums || nums.length < 2) return null;
+  let sx = 0;
+  let sy = 0;
+  let count = 0;
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    sx += Number(nums[i]);
+    sy += Number(nums[i + 1]);
+    count += 1;
+  }
+  return count ? { x: sx / count, y: sy / count } : null;
+}
 
+function renderTerrainAndBases(map) {
+  const terrain = map?.terrain;
+  const bases = map?.bases;
+  const out = [];
+  const labels = [];
+
+  if (terrain && typeof terrain === 'object') {
+    out.push('<g class="wot-terrain-layer" pointer-events="none">');
+
+    const water = Array.isArray(terrain.water) ? terrain.water : [];
+    for (const item of water) {
+      if (!item?.points) continue;
+      out.push(`<polygon points="${esc(item.points)}" fill="rgba(14, 78, 138, 0.55)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="0.55" />`);
+      if (item.label) {
+        const c = getPolygonCenter(item.points);
+        if (c) labels.push({ x: c.x, y: c.y, text: item.label });
+      }
+    }
+
+    const hills = Array.isArray(terrain.hills) ? terrain.hills : [];
+    for (const item of hills) {
+      if (!item?.points) continue;
+      out.push(`<polygon points="${esc(item.points)}" fill="rgba(120, 144, 178, 0.22)" stroke="rgba(148, 179, 214, 0.45)" stroke-width="0.55" stroke-dasharray="2.2 1.2" />`);
+      if (item.label) {
+        const c = getPolygonCenter(item.points);
+        if (c) labels.push({ x: c.x, y: c.y, text: item.label });
+      }
+    }
+
+    const forests = Array.isArray(terrain.forests) ? terrain.forests : [];
+    for (const item of forests) {
+      if (!item?.points) continue;
+      out.push(`<polygon points="${esc(item.points)}" fill="rgba(22, 101, 68, 0.32)" stroke="rgba(52, 211, 153, 0.35)" stroke-width="0.45" />`);
+      if (item.label) {
+        const c = getPolygonCenter(item.points);
+        if (c) labels.push({ x: c.x, y: c.y, text: item.label });
+      }
+    }
+
+    const roads = Array.isArray(terrain.roads) ? terrain.roads : [];
+    for (const item of roads) {
+      if (!item?.d) continue;
+      if (item.kind === 'rail') {
+        out.push(`<path d="${esc(item.d)}" stroke="rgba(245, 158, 11, 0.42)" stroke-width="0.9" stroke-dasharray="2.2 1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />`);
+      } else {
+        out.push(`<path d="${esc(item.d)}" stroke="rgba(203, 213, 225, 0.30)" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />`);
+      }
+    }
+
+    const city = Array.isArray(terrain.city) ? terrain.city : [];
+    for (const item of city) {
+      const x = Number(item?.x);
+      const y = Number(item?.y);
+      const w = Number(item?.w);
+      const h = Number(item?.h);
+      if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) continue;
+      out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="0.8" fill="rgba(148, 163, 184, 0.28)" stroke="rgba(203, 213, 225, 0.5)" stroke-width="0.5" />`);
+      if (item.label) {
+        labels.push({ x: x + w / 2, y: y + h / 2, text: item.label });
+      }
+    }
+
+    for (const lbl of labels) {
+      out.push(`<text class="wot-terrain-label" x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" font-size="2.7" fill="rgba(226, 232, 240, 0.55)">${esc(lbl.text)}</text>`);
+    }
+
+    out.push('</g>');
+  }
+
+  if (bases && typeof bases === 'object') {
+    const baseDefs = [
+      { key: 'north', data: bases.north, color: '#34d399', fill: 'rgba(52, 211, 153, 0.24)', defaultLabel: 'I' },
+      { key: 'south', data: bases.south, color: '#fb7185', fill: 'rgba(251, 113, 133, 0.24)', defaultLabel: 'II' },
+    ];
+    out.push('<g class="wot-bases-layer" pointer-events="none">');
+    for (const def of baseDefs) {
+      if (!def.data) continue;
+      const bx = Number(def.data.x);
+      const by = Number(def.data.y);
+      if (!Number.isFinite(bx) || !Number.isFinite(by)) continue;
+      const isSelected = state.spawn === def.key;
+      const isDimmed = state.spawn !== 'both' && state.spawn !== def.key;
+      const s = isSelected ? 4.4 : 3.6;
+      const label = def.data.label || def.defaultLabel;
+      const pts = `${bx},${(by - s).toFixed(1)} ${(bx + s).toFixed(1)},${by} ${bx},${(by + s).toFixed(1)} ${(bx - s).toFixed(1)},${by}`;
+      const outerS = s + 1.8;
+      const outerPts = `${bx},${(by - outerS).toFixed(1)} ${(bx + outerS).toFixed(1)},${by} ${bx},${(by + outerS).toFixed(1)} ${(bx - outerS).toFixed(1)},${by}`;
+      out.push(`
+        <g class="wot-base-marker${isSelected ? ' is-active' : ''}${isDimmed ? ' is-dimmed' : ''}">
+          ${isSelected ? `<polygon points="${outerPts}" fill="none" stroke="${def.color}" stroke-width="0.65" stroke-dasharray="1.4 1.0" />` : ''}
+          <polygon points="${pts}" fill="${def.fill}" stroke="${def.color}" stroke-width="${isSelected ? '1.0' : '0.75'}" />
+          <text class="wot-base-label" x="${bx}" y="${by}" fill="#ffffff" font-size="${isSelected ? '3.4' : '3.0'}">${esc(label)}</text>
+        </g>
+      `);
+    }
+    out.push('</g>');
+  }
+
+  return out.join('');
+}
+
+function renderMinimapDefs(idPrefix = '') {
+  const arrowDefs = [
+    { id: `${idPrefix}arrow-heavy`, color: '#f87171' },
+    { id: `${idPrefix}arrow-medium`, color: '#38bdf8' },
+    { id: `${idPrefix}arrow-td`, color: '#c084fc' },
+    { id: `${idPrefix}arrow-light`, color: '#34d399' },
+  ];
+  return `
+    <defs>
+      ${arrowDefs.map(a => `
+        <marker
+          id="${a.id}"
+          markerWidth="4.4"
+          markerHeight="4.4"
+          refX="3.3"
+          refY="2.2"
+          orient="auto"
+          markerUnits="userSpaceOnUse"
+        >
+          <path d="M 0.3,0.4 L 4.0,2.2 L 0.3,4.0 L 1.25,2.2 Z" fill="${a.color}" stroke="#070b12" stroke-width="0.28" stroke-linejoin="round" />
+        </marker>
+      `).join('')}
+    </defs>
+  `;
+}
+
+function buildConeSectorGeometry(cx, cy, tx, ty, halfDeg) {
+  const dx = tx - cx;
+  const dy = ty - cy;
+  const dist = Math.hypot(dx, dy);
+  const theta = Math.atan2(dy, dx);
+  const halfRad = (halfDeg * Math.PI) / 180;
+  const a1 = theta - halfRad;
+  const a2 = theta + halfRad;
+  const x1 = cx + dist * Math.cos(a1);
+  const y1 = cy + dist * Math.sin(a1);
+  const x2 = cx + dist * Math.cos(a2);
+  const y2 = cy + dist * Math.sin(a2);
+  const r = dist.toFixed(2);
+  const sectorPath = `M ${cx.toFixed(2)},${cy.toFixed(2)} L ${x1.toFixed(2)},${y1.toFixed(2)} A ${r},${r} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z`;
+  const raysPath = `M ${x1.toFixed(2)},${y1.toFixed(2)} L ${cx.toFixed(2)},${cy.toFixed(2)} L ${x2.toFixed(2)},${y2.toFixed(2)}`;
+  const arcPath = `M ${x1.toFixed(2)},${y1.toFixed(2)} A ${r},${r} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)}`;
+  return { dist, dx, dy, sectorPath, raysPath, arcPath };
+}
+
+function renderDirectionalVector(cx, cy, z, role, meta, selected, idPrefix = '') {
+  if (role === 'danger' || !hasValidAim(z)) return '';
+  const tx = Math.max(1.5, Math.min(98.5, Number(z.aimX)));
+  const ty = Math.max(1.5, Math.min(98.5, Number(z.aimY)));
+  const dx = tx - cx;
+  const dy = ty - cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 2.2) return '';
+
+  const startOffset = dist > 5.2 ? 3.2 : 0;
+  const sx = cx + (dx / dist) * startOffset;
+  const sy = cy + (dy / dist) * startOffset;
+
+  if (role === 'td') {
+    const cone = buildConeSectorGeometry(cx, cy, tx, ty, 11);
+    const fillOpacity = selected ? '0.26' : '0.16';
+    const rayOpacity = selected ? '0.88' : '0.58';
+    return `
+      <g class="wot-vector-item${selected ? ' is-selected' : ''}">
+        <path d="${cone.sectorPath}" fill="rgba(192, 132, 252, ${fillOpacity})" stroke="none" />
+        <path d="${cone.raysPath}" fill="none" stroke="rgba(192, 132, 252, ${rayOpacity})" stroke-width="${selected ? '0.52' : '0.40'}" stroke-dasharray="1.6 1.1" stroke-linecap="round" />
+        <path d="${cone.arcPath}" fill="none" stroke="rgba(192, 132, 252, ${selected ? '0.70' : '0.40'})" stroke-width="0.38" stroke-dasharray="1.3 1.1" />
+        <line x1="${sx.toFixed(2)}" y1="${sy.toFixed(2)}" x2="${tx.toFixed(2)}" y2="${ty.toFixed(2)}" stroke="rgba(7, 11, 18, 0.72)" stroke-width="${selected ? '1.35' : '1.05'}" stroke-linecap="round" />
+        <line x1="${sx.toFixed(2)}" y1="${sy.toFixed(2)}" x2="${tx.toFixed(2)}" y2="${ty.toFixed(2)}" stroke="#c084fc" stroke-width="${selected ? '0.85' : '0.62'}" stroke-linecap="round" marker-end="url(#${idPrefix}arrow-td)" />
+      </g>
+    `;
+  }
+
+  if (role === 'light') {
+    const cone = buildConeSectorGeometry(cx, cy, tx, ty, 18);
+    const fillOpacity = selected ? '0.25' : '0.15';
+    const rayOpacity = selected ? '0.88' : '0.58';
+    return `
+      <g class="wot-vector-item${selected ? ' is-selected' : ''}">
+        <path d="${cone.sectorPath}" fill="rgba(52, 211, 153, ${fillOpacity})" stroke="none" />
+        <path d="${cone.raysPath}" fill="none" stroke="rgba(52, 211, 153, ${rayOpacity})" stroke-width="${selected ? '0.50' : '0.38'}" stroke-dasharray="1.4 1.1" stroke-linecap="round" />
+        <path d="${cone.arcPath}" fill="none" stroke="rgba(52, 211, 153, ${selected ? '0.78' : '0.46'})" stroke-width="0.45" stroke-dasharray="1.8 1.2" />
+        <line x1="${sx.toFixed(2)}" y1="${sy.toFixed(2)}" x2="${tx.toFixed(2)}" y2="${ty.toFixed(2)}" stroke="#34d399" stroke-width="${selected ? '0.78' : '0.55'}" stroke-dasharray="1.8 1.1" stroke-linecap="round" marker-end="url(#${idPrefix}arrow-light)" />
+      </g>
+    `;
+  }
+
+  const markerId = `${idPrefix}${role === 'heavy' ? 'arrow-heavy' : 'arrow-medium'}`;
+  return `
+    <g class="wot-vector-item${selected ? ' is-selected' : ''}">
+      <line x1="${sx.toFixed(2)}" y1="${sy.toFixed(2)}" x2="${tx.toFixed(2)}" y2="${ty.toFixed(2)}" stroke="rgba(7, 11, 18, 0.78)" stroke-width="${selected ? '1.65' : '1.30'}" stroke-linecap="round" />
+      <line x1="${sx.toFixed(2)}" y1="${sy.toFixed(2)}" x2="${tx.toFixed(2)}" y2="${ty.toFixed(2)}" stroke="${meta.stroke}" stroke-width="${selected ? '0.98' : '0.74'}" stroke-linecap="round" marker-end="url(#${markerId})" />
+    </g>
+  `;
+}
+
+function renderPinIcon(cx, cy, role, meta, selected) {
+  let glyph = '';
+  if (role === 'danger') {
+    glyph = `
+      <polygon
+        points="-1.35,-3.25 1.35,-3.25 3.25,-1.35 3.25,1.35 1.35,3.25 -1.35,3.25 -3.25,1.35 -3.25,-1.35"
+        fill="#14090d"
+        stroke="#f59e0b"
+        stroke-width="${selected ? '0.78' : '0.58'}"
+        stroke-linejoin="round"
+      />
+      <path d="M -1.45,-1.45 L 1.45,1.45 M 1.45,-1.45 L -1.45,1.45" stroke="#f87171" stroke-width="0.96" stroke-linecap="round" />
+      <path d="M -1.45,-1.45 L 1.45,1.45 M 1.45,-1.45 L -1.45,1.45" stroke="#fbbf24" stroke-width="0.30" stroke-linecap="round" />
+    `;
+  } else {
+    const halo = `<circle cx="0" cy="0" r="3.4" fill="#070b12" stroke="${meta.stroke}" stroke-width="${selected ? '0.78' : '0.50'}" />`;
+    if (role === 'heavy') {
+      glyph = `
+        ${halo}
+        <polygon points="0,-2.35 2.25,-0.55 1.75,1.95 0,2.45 -1.75,1.95 -2.25,-0.55" fill="#f87171" stroke="#ffffff" stroke-width="0.32" stroke-linejoin="round" />
+        <line x1="-1.1" y1="-0.42" x2="1.1" y2="-0.42" stroke="#ffffff" stroke-width="0.50" stroke-linecap="round" />
+        <line x1="-1.1" y1="0.58" x2="1.1" y2="0.58" stroke="#ffffff" stroke-width="0.50" stroke-linecap="round" />
+      `;
+    } else if (role === 'medium') {
+      glyph = `
+        ${halo}
+        <polygon points="0,-2.4 2.4,0 0,2.4 -2.4,0" fill="#38bdf8" stroke="#ffffff" stroke-width="0.32" stroke-linejoin="round" />
+        <line x1="-1.05" y1="1.05" x2="1.05" y2="-1.05" stroke="#ffffff" stroke-width="0.55" stroke-linecap="round" />
+      `;
+    } else if (role === 'td') {
+      glyph = `
+        ${halo}
+        <polygon points="-2.2,-1.6 2.2,-1.6 0,2.35" fill="#c084fc" stroke="#ffffff" stroke-width="0.40" stroke-linejoin="round" />
+      `;
+    } else {
+      glyph = `
+        ${halo}
+        <polygon points="0,-2.35 2.35,0 0,2.35 -2.35,0" fill="#34d399" stroke="#ffffff" stroke-width="0.40" stroke-linejoin="round" />
+      `;
+    }
+  }
+
+  return `
+    <g transform="translate(${cx.toFixed(2)}, ${cy.toFixed(2)})">
+      ${selected ? `<circle class="wot-pin-reticle" cx="0" cy="0" r="4.85" fill="none" stroke="#ffffff" stroke-width="0.60" stroke-dasharray="1.5 1.0" />` : ''}
+      <g class="wot-pin-inner">
+        ${glyph}
+      </g>
+    </g>
+  `;
+}
+
+function renderGridPill(cx, cy, gridText, meta, zSpawn, selected) {
+  const showSpawnDot = state.spawn === 'both' && (zSpawn === 'north' || zSpawn === 'south');
+  const dotExtra = showSpawnDot ? 1.8 : 0;
+  const pillW = Math.min(18, Math.max(5.6, gridText.length * 1.48 + 2.2 + dotExtra));
+  const pillH = 3.6;
+  const preferredY = cy < 87 ? cy + 5.7 : cy - 5.7;
+  const pcx = Math.max(pillW / 2 + 0.7, Math.min(100 - pillW / 2 - 0.7, cx));
+  const pcy = Math.max(pillH / 2 + 0.7, Math.min(100 - pillH / 2 - 0.7, preferredY));
+  const px = pcx - pillW / 2;
+  const py = pcy - pillH / 2;
+  const textX = showSpawnDot ? pcx + 0.85 : pcx;
+  const spawnDotColor = zSpawn === 'north' ? '#34d399' : '#fb7185';
+
+  return `
+    <g>
+      <rect
+        class="wot-pin-grid-pill"
+        x="${px.toFixed(2)}"
+        y="${py.toFixed(2)}"
+        width="${pillW.toFixed(2)}"
+        height="${pillH.toFixed(2)}"
+        rx="1.2"
+        fill="rgba(7, 11, 18, 0.92)"
+        stroke="${selected ? '#ffffff' : meta.stroke}"
+        stroke-width="${selected ? '0.52' : '0.36'}"
+      />
+      ${showSpawnDot ? `<circle cx="${(px + 1.45).toFixed(2)}" cy="${pcy.toFixed(2)}" r="0.72" fill="${spawnDotColor}" />` : ''}
+      <text class="wot-pin-grid-text" x="${textX.toFixed(2)}" y="${pcy.toFixed(2)}" font-size="2.35">${esc(gridText)}</text>
+    </g>
+  `;
+}
+
+function buildMinimapSvgContent(map, idPrefix = '') {
   const parts = [];
+  parts.push(renderMinimapDefs(idPrefix));
+
+  // Fallback tactical terrain (visas automatiskt om lokal PNG-minimap saknas)
+  parts.push(renderTerrainAndBases(map));
+
+  // Riktig in-game WoT-minimap (wot/maps/<id>.png) om filen finns på plats
+  if (map?.id) {
+    parts.push(`
+      <g class="wot-minimap-photo-layer" pointer-events="none">
+        <image
+          href="maps/${esc(map.id)}.png"
+          x="0"
+          y="0"
+          width="100"
+          height="100"
+          preserveAspectRatio="xMidYMid slice"
+        />
+        <rect x="0" y="0" width="100" height="100" fill="rgba(7, 11, 18, 0.20)" />
+      </g>
+    `);
+  }
 
   // 10x10 tactical grid lines (columns 1..0, rows A..K)
   for (let i = 1; i < 10; i++) {
     const pos = i * 10;
     const isCenter = i === 5;
-    const stroke = isCenter ? 'rgba(56, 189, 248, 0.30)' : 'rgba(51, 84, 133, 0.42)';
+    const stroke = isCenter ? 'rgba(56, 189, 248, 0.42)' : 'rgba(226, 232, 240, 0.24)';
     const width = isCenter ? '0.45' : '0.28';
     const dash = isCenter ? 'stroke-dasharray="1.8 1.4"' : '';
     parts.push(`<line x1="${pos}" y1="0" x2="${pos}" y2="100" stroke="${stroke}" stroke-width="${width}" ${dash} />`);
     parts.push(`<line x1="0" y1="${pos}" x2="100" y2="${pos}" stroke="${stroke}" stroke-width="${width}" ${dash} />`);
+  }
+
+  // Rita basmarkörer ovanpå kartbilden så de alltid syns skarpt
+  if (map?.bases && typeof map.bases === 'object') {
+    parts.push(renderTerrainAndBases({ bases: map.bases }));
   }
 
   // Subtle North/South orientation watermarks
@@ -302,43 +655,108 @@ function renderMinimap(map) {
     return a.idx - b.idx;
   });
 
+  // Directional firing cones / spotting cones / tactical push arrows underneath pins
+  const vectorParts = [];
+  for (const item of indexed) {
+    const { z, matched, selected } = item;
+    if (!matched && !selected) continue;
+    const role = normalizeRole(z.role);
+    const meta = ROLE_META[role] || ROLE_META.medium;
+    const cx = Math.max(3.6, Math.min(96.4, Number.isFinite(Number(z.x)) ? Number(z.x) : 50));
+    const cy = Math.max(3.6, Math.min(96.4, Number.isFinite(Number(z.y)) ? Number(z.y) : 50));
+    const vecSvg = renderDirectionalVector(cx, cy, z, role, meta, selected, idPrefix);
+    if (vecSvg) vectorParts.push(vecSvg);
+  }
+  if (vectorParts.length) {
+    parts.push(`<g class="wot-vector-layer" pointer-events="none">${vectorParts.join('')}</g>`);
+  }
+
+  // Exact tactical position pins + grid pills
   for (const item of indexed) {
     const { z, idx, matched, selected } = item;
     const role = normalizeRole(z.role);
     const meta = ROLE_META[role] || ROLE_META.medium;
-    const cx = Math.max(4, Math.min(96, Number(z.x) || 50));
-    const cy = Math.max(4, Math.min(96, Number(z.y) || 50));
-    const r = Math.max(4.5, Math.min(18, Number(z.r) || 7.5));
-    const fontSize = Math.max(3.1, Math.min(4.6, r * 0.52));
+    const zSpawn = normalizeSpawn(z.spawn);
+    const cx = Math.max(3.6, Math.min(96.4, Number.isFinite(Number(z.x)) ? Number(z.x) : 50));
+    const cy = Math.max(3.6, Math.min(96.4, Number.isFinite(Number(z.y)) ? Number(z.y) : 50));
     const gridText = z.grid ? String(z.grid) : (z.label ? String(z.label).slice(0, 4) : '•');
     const ariaText = `${z.grid || ''} ${z.label || ''} (${meta.label})`.trim();
 
     parts.push(`
       <g
-        class="wot-zone-group${matched ? '' : ' is-dimmed'}${selected ? ' is-selected' : ''}"
+        class="wot-zone-group spawn-${esc(zSpawn)}${matched ? '' : ' is-dimmed'}${selected ? ' is-selected' : ''}"
         data-zone-idx="${idx}"
         tabindex="0"
         role="button"
         aria-label="${esc(ariaText)}"
       >
         <title>${esc(ariaText)}: ${esc(z.note || '')}</title>
-        ${selected ? `<circle cx="${cx}" cy="${cy}" r="${(r + 1.8).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="0.65" stroke-dasharray="1.8 1.2" />` : ''}
-        <circle
-          class="wot-zone-circle"
-          cx="${cx}"
-          cy="${cy}"
-          r="${r}"
-          fill="${meta.fill}"
-          fill-opacity="${matched ? '0.85' : '0.45'}"
-          stroke="${meta.stroke}"
-          stroke-width="${selected ? '1.2' : '0.8'}"
-        />
-        <text class="wot-zone-label" x="${cx}" y="${cy}" font-size="${fontSize.toFixed(2)}">${esc(gridText)}</text>
+        ${renderPinIcon(cx, cy, role, meta, selected)}
+        ${renderGridPill(cx, cy, gridText, meta, zSpawn, selected)}
       </g>
     `);
   }
 
-  svg.innerHTML = parts.join('');
+  return parts.join('');
+}
+
+function renderMapModal(map) {
+  const modal = document.getElementById('mapModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+
+  const titleEl = document.getElementById('modalMapTitle');
+  const badgeEl = document.getElementById('modalMapBadge');
+  const modalSvg = document.getElementById('modalMinimapSvg');
+  const modalReadout = document.getElementById('modalZoneReadout');
+  const modalList = document.getElementById('modalPinList');
+
+  if (titleEl) titleEl.textContent = map?.name || 'Karta';
+  if (badgeEl) {
+    badgeEl.textContent = map?.type || '';
+    badgeEl.className = `badge ${esc(map?.typeColor || 'cyan')}`;
+  }
+  if (modalSvg) {
+    modalSvg.innerHTML = buildMinimapSvgContent(map, 'm-');
+  }
+
+  const mainReadout = document.getElementById('zoneReadout');
+  if (modalReadout && mainReadout) {
+    modalReadout.innerHTML = mainReadout.innerHTML;
+  }
+
+  if (modalList) {
+    const zones = Array.isArray(map?.zones) ? map.zones : [];
+    const visible = zones
+      .map((z, idx) => ({ z, idx }))
+      .filter(({ z }) => isZoneMatch(z));
+
+    modalList.innerHTML = visible.map(({ z, idx }) => {
+      const role = normalizeRole(z.role);
+      const meta = ROLE_META[role] || ROLE_META.medium;
+      const isSelected = state.selectedZoneIdx === idx;
+      return `
+        <button type="button" class="wot-modal-pin-btn${isSelected ? ' is-selected' : ''}" data-modal-zone="${idx}">
+          <span><code>${esc(z.grid || '•')}</code> <strong>${esc(z.label || 'Position')}</strong></span>
+          <span class="badge ${esc(meta.badge)}">${esc(meta.label)}</span>
+        </button>
+      `;
+    }).join('');
+  }
+}
+
+function renderMinimap(map) {
+  const svg = document.getElementById('minimapSvg');
+  if (svg) {
+    svg.innerHTML = buildMinimapSvgContent(map, '');
+  }
+  renderMapModal(map);
+}
+
+function syncSelectedGridChips() {
+  document.querySelectorAll('#mapClassCards [data-focus-zone]').forEach(chip => {
+    const idx = Number(chip.dataset.focusZone);
+    chip.classList.toggle('is-selected', state.selectedZoneIdx === idx);
+  });
 }
 
 function renderClassBriefings(map) {
@@ -390,8 +808,8 @@ function renderClassBriefings(map) {
           ${matchingZones.length ? `
             <div class="wot-grid-tags">
               ${matchingZones.map(({ z, idx }) => `
-                <button type="button" class="wot-grid-chip" data-focus-zone="${idx}" title="Markera ${esc(z.grid || '')} på kartan">
-                  ${esc(z.grid || z.label || 'Zon')}
+                <button type="button" class="wot-grid-chip${state.selectedZoneIdx === idx ? ' is-selected' : ''}" data-focus-zone="${idx}" title="Markera ${esc(z.grid || '')} på kartan">
+                  ${esc(z.grid || z.label || 'Position')}
                 </button>
               `).join('')}
             </div>
@@ -432,8 +850,8 @@ function renderActiveMap() {
   const map = getSelectedMap();
   renderMapPills();
   renderMapBanner(map);
-  renderMinimap(map);
   renderZoneReadout(map);
+  renderMinimap(map);
   renderClassBriefings(map);
 }
 
@@ -547,6 +965,114 @@ function renderHolidayChecklist() {
   }).join('');
 }
 
+const NATION_SVG_MAP = {
+  ussr: `
+    <rect width="28" height="18" fill="#b91c1c" />
+    <polygon points="6.4,2.1 6.9,3.6 8.5,3.6 7.2,4.5 7.7,6.0 6.4,5.1 5.1,6.0 5.6,4.5 4.3,3.6 5.9,3.6" fill="#facc15" />
+    <path d="M5.0,11.1 A2.4,2.4 0 1,0 8.3,7.7 L7.7,8.3 A1.6,1.6 0 1,1 5.5,10.6 Z" fill="#facc15" />
+    <path d="M4.2,8.5 L5.2,7.5 L8.1,10.4 L7.4,11.1 Z" fill="#facc15" />
+    <path d="M3.7,9.0 L4.7,8.0 L5.4,8.7 L4.4,9.7 Z" fill="#facc15" />
+  `,
+  germany: `
+    <rect width="28" height="18" fill="#991b1b" />
+    <rect width="28" height="3.2" fill="#1e293b" />
+    <rect y="14.8" width="28" height="3.2" fill="#1e293b" />
+    <rect y="3.2" width="28" height="0.7" fill="#e2e8f0" />
+    <rect y="14.1" width="28" height="0.7" fill="#e2e8f0" />
+    <rect x="12.2" y="4.2" width="3.6" height="9.6" fill="#f8fafc" />
+    <rect x="9.2" y="7.2" width="9.6" height="3.6" fill="#f8fafc" />
+    <rect x="12.9" y="4.9" width="2.2" height="8.2" fill="#0f172a" />
+    <rect x="9.9" y="7.9" width="8.2" height="2.2" fill="#0f172a" />
+  `,
+  poland: `
+    <rect width="28" height="9" fill="#f8fafc" />
+    <rect y="9" width="28" height="9" fill="#dc2626" />
+  `,
+  sweden: `
+    <rect width="28" height="18" fill="#006aa7" />
+    <rect x="8" width="3.6" height="18" fill="#fecc00" />
+    <rect y="7.2" width="28" height="3.6" fill="#fecc00" />
+  `,
+  usa: `
+    <rect width="28" height="18" fill="#b91c1c" />
+    <rect y="2.6" width="28" height="1.35" fill="#f8fafc" />
+    <rect y="5.3" width="28" height="1.35" fill="#f8fafc" />
+    <rect y="8.0" width="28" height="1.35" fill="#f8fafc" />
+    <rect y="10.7" width="28" height="1.35" fill="#f8fafc" />
+    <rect y="13.4" width="28" height="1.35" fill="#f8fafc" />
+    <rect y="16.1" width="28" height="1.35" fill="#f8fafc" />
+    <rect width="12.6" height="9.6" fill="#1e3a8a" />
+    <g fill="#f8fafc">
+      <circle cx="2.5" cy="2.1" r="0.6" /><circle cx="5.2" cy="2.1" r="0.6" /><circle cx="7.9" cy="2.1" r="0.6" /><circle cx="10.5" cy="2.1" r="0.6" />
+      <circle cx="3.8" cy="4.0" r="0.6" /><circle cx="6.5" cy="4.0" r="0.6" /><circle cx="9.2" cy="4.0" r="0.6" />
+      <circle cx="2.5" cy="5.9" r="0.6" /><circle cx="5.2" cy="5.9" r="0.6" /><circle cx="7.9" cy="5.9" r="0.6" /><circle cx="10.5" cy="5.9" r="0.6" />
+      <circle cx="3.8" cy="7.8" r="0.6" /><circle cx="6.5" cy="7.8" r="0.6" /><circle cx="9.2" cy="7.8" r="0.6" />
+    </g>
+  `,
+  uk: `
+    <rect width="28" height="18" fill="#012169" />
+    <path d="M0,0 L28,18 M28,0 L0,18" stroke="#f8fafc" stroke-width="3.2" />
+    <path d="M0,0 L28,18 M28,0 L0,18" stroke="#c8102e" stroke-width="1.5" />
+    <path d="M14,0 V18 M0,9 H28" stroke="#f8fafc" stroke-width="4.6" />
+    <path d="M14,0 V18 M0,9 H28" stroke="#c8102e" stroke-width="2.6" />
+  `,
+  france: `
+    <rect width="9.35" height="18" fill="#0055a4" />
+    <rect x="9.35" width="9.35" height="18" fill="#f8fafc" />
+    <rect x="18.7" width="9.3" height="18" fill="#ef4135" />
+  `,
+  czech: `
+    <rect width="28" height="9" fill="#f8fafc" />
+    <rect y="9" width="28" height="9" fill="#d7141a" />
+    <polygon points="0,0 13,9 0,18" fill="#11457e" />
+  `,
+  italy: `
+    <rect width="9.35" height="18" fill="#009246" />
+    <rect x="9.35" width="9.35" height="18" fill="#f8fafc" />
+    <rect x="18.7" width="9.3" height="18" fill="#ce2b37" />
+  `,
+  japan: `
+    <rect width="28" height="18" fill="#f8fafc" />
+    <circle cx="14" cy="9" r="4.8" fill="#bc002d" />
+  `,
+  china: `
+    <rect width="28" height="18" fill="#de2910" />
+    <polygon points="5.4,2.4 6.1,4.5 8.3,4.5 6.5,5.8 7.2,7.9 5.4,6.6 3.6,7.9 4.3,5.8 2.5,4.5 4.7,4.5" fill="#ffde00" />
+    <g fill="#ffde00">
+      <circle cx="10.2" cy="2.5" r="0.85" />
+      <circle cx="11.6" cy="4.4" r="0.85" />
+      <circle cx="11.4" cy="6.8" r="0.85" />
+      <circle cx="9.8" cy="8.5" r="0.85" />
+    </g>
+  `,
+};
+
+function resolveNationCode(item) {
+  if (item?.nationCode) return String(item.nationCode).trim().toLowerCase();
+  const n = String(item?.nation || '').trim().toLowerCase();
+  if (n.includes('sovjet') || n.includes('ussr')) return 'ussr';
+  if (n.includes('tysk') || n.includes('german')) return 'germany';
+  if (n.includes('polen') || n.includes('poland')) return 'poland';
+  if (n.includes('sverige') || n.includes('swed')) return 'sweden';
+  if (n.includes('usa')) return 'usa';
+  if (n.includes('storbrit') || n.includes('uk') || n.includes('brit')) return 'uk';
+  if (n.includes('frank') || n.includes('franc')) return 'france';
+  if (n.includes('tjeck') || n.includes('czech')) return 'czech';
+  if (n.includes('ital')) return 'italy';
+  if (n.includes('japan')) return 'japan';
+  if (n.includes('kina') || n.includes('china')) return 'china';
+  return '';
+}
+
+function renderNationFlag(nationCode) {
+  const code = String(nationCode || '').trim().toLowerCase();
+  const inner = NATION_SVG_MAP[code] || `
+    <rect width="28" height="18" fill="#1e293b" />
+    <path d="M9,12 L14,6 L19,12" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  `;
+  return `<svg class="wot-flag" viewBox="0 0 28 18" aria-hidden="true">${inner}</svg>`;
+}
+
 function renderTechTrees() {
   const grid = document.getElementById('techTreesGrid');
   if (!grid) return;
@@ -563,7 +1089,7 @@ function renderTechTrees() {
 
     if (!q) return true;
     const hl = Array.isArray(item.highlights) ? item.highlights.join(' ') : (item.highlights || '');
-    const hay = `${item.name} ${item.nation} ${item.classLabel} ${item.tankClass} ${hl} ${item.playstyle} ${item.whyGood} ${item.watchOut}`.toLowerCase();
+    const hay = `${item.name} ${item.nation} ${item.classLabel} ${item.tankClass} ${hl} ${item.playstyle} ${item.whyGood} ${item.equipHint || ''} ${item.watchOut}`.toLowerCase();
     return hay.includes(q);
   });
 
@@ -576,12 +1102,13 @@ function renderTechTrees() {
     const highlights = Array.isArray(item.highlights)
       ? item.highlights.join(' → ')
       : (item.highlights || '');
+    const nationFlag = renderNationFlag(resolveNationCode(item));
 
     return `
       <article class="wot-tech-card${item.freeBranchPick ? ' is-free-pick' : ''}">
         <div class="wot-tech-head">
           <div>
-            <h3>${esc(item.flag || '🚜')} ${esc(item.name)}</h3>
+            <h3>${nationFlag} ${esc(item.name)}</h3>
             <div class="wot-tech-nation">${esc(item.nation)} · ${esc(item.classLabel || item.tankClass || '')}</div>
           </div>
           ${item.difficulty ? `<span class="badge ${esc(item.diffColor || 'cyan')}">${esc(item.difficulty)}</span>` : ''}
@@ -589,13 +1116,14 @@ function renderTechTrees() {
 
         <div class="wot-tech-badges">
           ${item.freeBranchPick ? `<span class="badge amber">⭐ Bäst för Gratis-grenen</span>` : ''}
-          ${item.swedish ? `<span class="badge cyan">🇸🇪 Sverige</span>` : ''}
+          ${item.swedish ? `<span class="badge cyan">${renderNationFlag('sweden')} Sverige</span>` : ''}
         </div>
 
         <div class="wot-tech-box">
           ${highlights ? `<div><strong>Höjdpunkter:</strong> ${esc(highlights)}</div>` : ''}
           ${item.playstyle ? `<div><strong>Spelstil:</strong> ${esc(item.playstyle)}</div>` : ''}
           ${item.whyGood ? `<div><strong>Varför bra:</strong> ${esc(item.whyGood)}</div>` : ''}
+          ${item.equipHint ? `<div><strong>70–80 % Utrustning:</strong> ${esc(item.equipHint)}</div>` : ''}
         </div>
 
         ${item.watchOut ? `<div class="wot-watchout"><strong>⚠️ Se upp för:</strong> ${esc(item.watchOut)}</div>` : ''}
@@ -800,50 +1328,130 @@ function bindEvents() {
     });
   }
 
-  // Spawn toggle
+  // Spawn toggle (synced across main page & fullscreen modal)
   document.querySelectorAll('[data-spawn]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.spawn = btn.dataset.spawn || 'both';
       state.selectedZoneIdx = null;
       document.querySelectorAll('[data-spawn]').forEach(b => {
-        b.classList.toggle('active', b === btn);
+        b.classList.toggle('active', b.dataset.spawn === state.spawn);
       });
       renderActiveMap();
     });
   });
 
-  // Tank class selector
+  // Tank class selector (synced across main page & fullscreen modal)
   document.querySelectorAll('[data-class]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.tankClass = btn.dataset.class || 'all';
       state.selectedZoneIdx = null;
       document.querySelectorAll('[data-class]').forEach(b => {
-        b.classList.toggle('active', b === btn);
+        b.classList.toggle('active', b.dataset.class === state.tankClass);
       });
       renderActiveMap();
     });
   });
 
-  // SVG minimap zone click & keyboard selection
+  const mapModal = document.getElementById('mapModal');
+  function openMapModal() {
+    if (!mapModal) return;
+    mapModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    const map = getSelectedMap();
+    renderZoneReadout(map);
+    renderMapModal(map);
+  }
+  function closeMapModal() {
+    if (!mapModal || mapModal.classList.contains('hidden')) return;
+    mapModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  const expandMapBtn = document.getElementById('expandMapBtn');
+  if (expandMapBtn) expandMapBtn.addEventListener('click', openMapModal);
+
+  const closeMapModalBtn = document.getElementById('closeMapModalBtn');
+  if (closeMapModalBtn) closeMapModalBtn.addEventListener('click', closeMapModal);
+
+  if (mapModal) {
+    mapModal.addEventListener('click', e => {
+      if (e.target === mapModal) closeMapModal();
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeMapModal();
+      return;
+    }
+    if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (state.mode === 'battle') {
+        e.preventDefault();
+        if (mapModal && !mapModal.classList.contains('hidden')) {
+          closeMapModal();
+        } else {
+          openMapModal();
+        }
+      }
+    }
+  });
+
+  function selectZoneIndex(idx, scrollIfHidden = false) {
+    if (Number.isNaN(idx)) return;
+    state.selectedZoneIdx = idx;
+    const map = getSelectedMap();
+    renderZoneReadout(map);
+    renderMinimap(map);
+    syncSelectedGridChips();
+    if (scrollIfHidden && minimapSvg) {
+      const rect = minimapSvg.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        minimapSvg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  // SVG minimap zone click (pin = select, empty map background = maximize!)
   const minimapSvg = document.getElementById('minimapSvg');
   if (minimapSvg) {
     const handleZoneSelect = target => {
       const group = target.closest('.wot-zone-group');
-      if (!group) return;
-      const idx = Number(group.dataset.zoneIdx);
-      if (Number.isNaN(idx)) return;
-      state.selectedZoneIdx = idx;
-      const map = getSelectedMap();
-      renderMinimap(map);
-      renderZoneReadout(map);
+      if (!group) return false;
+      selectZoneIndex(Number(group.dataset.zoneIdx), false);
+      return true;
     };
 
-    minimapSvg.addEventListener('click', e => handleZoneSelect(e.target));
+    minimapSvg.addEventListener('click', e => {
+      if (!handleZoneSelect(e.target)) {
+        openMapModal();
+      }
+    });
     minimapSvg.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         handleZoneSelect(e.target);
       }
+    });
+  }
+
+  // Modal minimap & pin list clicks
+  const modalMinimapSvg = document.getElementById('modalMinimapSvg');
+  if (modalMinimapSvg) {
+    modalMinimapSvg.addEventListener('click', e => {
+      const group = e.target.closest('.wot-zone-group');
+      if (!group) return;
+      selectZoneIndex(Number(group.dataset.zoneIdx), false);
+    });
+  }
+
+  const modalPinList = document.getElementById('modalPinList');
+  if (modalPinList) {
+    modalPinList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-modal-zone]');
+      if (!btn) return;
+      selectZoneIndex(Number(btn.dataset.modalZone), false);
     });
   }
 
@@ -853,12 +1461,7 @@ function bindEvents() {
     classCardsEl.addEventListener('click', e => {
       const chip = e.target.closest('[data-focus-zone]');
       if (!chip) return;
-      const idx = Number(chip.dataset.focusZone);
-      if (Number.isNaN(idx)) return;
-      state.selectedZoneIdx = idx;
-      const map = getSelectedMap();
-      renderMinimap(map);
-      renderZoneReadout(map);
+      selectZoneIndex(Number(chip.dataset.focusZone), true);
     });
   }
 
