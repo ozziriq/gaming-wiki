@@ -1,0 +1,144 @@
+{
+  "updated": "2026-12-03",
+  "patch": "Alpha 4.10.3 (+ 5.0 PTU-koll)",
+  "ships": [
+    {
+      "id": "drake-corsair",
+      "name": "Drake Corsair",
+      "role": "Gunship / PvE Bounties / Exploration",
+      "badge": "Kanon-Build (4.10.3 & 5.0-redo)",
+      "summary": "Enorm framåtriktad pilot-eldkraft (2× S5 + 4× S4) och 72 SCU lastutrymme. Laserkanoner (M7A/M6A) dominerar i 4.10.3 och ser även ut att bli den stora vinnaren i Alpha 5.0 (PTU) tack vare hög alpha-skada mot Armor Deflection och stora sköldpooler.",
+      "hardpoints": "Pilot: 2× S5 + 4× S4 | Torn (co-pilot/skyttar): 3× (2× S2)",
+      "slots": "2× S2 Power · 1× S3 Shield · 1× S2 Quantum · 2× S2 Coolers",
+      "cockpitTip": "Stäng av 1 av dina 2 Coolers i Power-MFD:n för gratis extra power pips. Flyger du solo kan du även plocka av tornens Badgers i Loadout Manager för extra weapon capacitor. Skippa Nursa i lasten om du vill ha 72 SCU buggfritt lootutrymme + en 2 SCU Stor*All-låda!",
+      "weaponOptions": [
+        {
+          "label": "⭐ #1 All-Laser i 4.10.3 & 5.0-redo (Gratis original!)",
+          "recommended": true,
+          "title": "Laserkanoner: 2× M7A (S5) + 4× M6A (S4)",
+          "loadout": "2× M7A (S5) + 4× M6A (S4)",
+          "velocity": "1 112 / 1 152 m/s (4.10.3)",
+          "rpm": "100 RPM (~7 170 Burst DPS i 4.10.3)",
+          "notes": "Krossar repeaters i både 4.10.3 och kommande 5.0! Hög alpha per skott slår igenom Armor Deflection-trösklar och strippar 5.0:s större sköldpooler utan ammokostnad. Alternativ med snabbare projektiler: Omnisky XV (S5) + Omnisky XII (S4). Obs: 40 m/s skillnad mellan M7A och M6A ger två nära pips — sikta mitt emellan."
+        },
+        {
+          "label": "⚠️ Hybrid / Ballistiska kanoner (Tappar mot sköldar i 5.0)",
+          "recommended": false,
+          "title": "Omnisky XV / XII · eller Hybrid M7A + Deadbolt IV",
+          "loadout": "Omnisky XV (S5) + XII (S4) · eller hybrid M7A (S5) + Deadbolt IV (S4)",
+          "velocity": "Matcha kanoner för samlad pip",
+          "rpm": "100–150 RPM",
+          "notes": "I 4.10.3 slår Deadbolt V/IV hårt genom sköldar, MEN i 5.0 PTU höjs sköldarnas ballistiska absorption kraftigt (upp mot ~80 %). Undvik därför att investera i ren full-ballistik inför 5.0 — kör hellre full all-laser (M7A/M6A eller Omnisky) eller skjut ballistik först när sköldarna är nere. Undvik Attrition/CF-repeaters i både 4.10 och 5.0!"
+        }
+      ],
+      "components": [
+        {
+          "id": "corsair-weapons",
+          "slot": "Pilotvapen",
+          "size": "2× S5 + 4× S4",
+          "shop": "Behåll original 2× M7A + 4× M6A! (Vinnare i både 4.10.3 & 5.0)",
+          "bis": "2× M7A + 4× M6A (el. Omnisky XV/XII för snabbare skott)",
+          "note": "Köp INTE Attrition-5/4 eller CF-557/447 — repeaters studsar mot Armor Deflection på medelstora/stora skepp i 5.0!"
+        },
+        {
+          "id": "corsair-power1",
+          "slot": "Power Plant #1",
+          "size": "S2",
+          "shop": "Lotus (Civ A, 19 pwr) eller StarBurn (Ind)",
+          "bis": "JS-400 (Mil A) · alt. Bolide (Mil B, 20 pwr) · Eclipse / GammaMax (Stealth)",
+          "note": "OBS: Corsair tar Size 2, inte Size 3! Bolide (loot-only) slår Lotus direkt."
+        },
+        {
+          "id": "corsair-power2",
+          "slot": "Power Plant #2",
+          "size": "S2",
+          "shop": "Lotus (Civ A, 19 pwr) eller StarBurn (Ind)",
+          "bis": "JS-400 (Mil A) · alt. Bolide (Mil B, 20 pwr) · Eclipse / GammaMax (Stealth)",
+          "note": "2× JS-400 (InterSec TSG) ger full kraft till 6 lasrar + S3-sköld."
+        },
+        {
+          "id": "corsair-shield",
+          "slot": "Shield Generator",
+          "size": "S3",
+          "shop": "Parapet (Industrial A — 72k HP, #1 i butik för PvE)",
+          "bis": "FR-86 (Mil A — Foxwell blueprint) · eller behåll Parapet för max rå PvE-HP",
+          "note": "Parapet = mest rå HP; FR-86 = snabbast regen (ännu viktigare med 5.0:s längre regen-delay!). Inre S3-fack är låsta i 4.10 (måste craftas/hittas lösa)."
+        },
+        {
+          "id": "corsair-qd",
+          "slot": "Quantum Drive",
+          "size": "S2",
+          "shop": "Hemera (Civ A — #1 i butik, glöm ej Jump Module vid byte!)",
+          "bis": "XL-1 (Mil A — Covalex blueprint) · alt. Spicule (Stealth A)",
+          "note": "Hemera ger suverän räckvidd och fart för långa Pyro/Nyx-hopp."
+        },
+        {
+          "id": "corsair-coolers",
+          "slot": "Coolers",
+          "size": "2× S2",
+          "shop": "Original (stäng av 1 i MFD för extra power pips!)",
+          "bis": "Nightfall (Stealth A) · Avalanche (Mil A — Headhunters) · AbsoluteZero (Comp B)",
+          "note": "1 aktiv cooler räcker utmärkt och frigör kraft."
+        }
+      ]
+    },
+    {
+      "id": "argo-raft",
+      "name": "Argo RAFT",
+      "role": "Ren Frakt / Smidig Medium Hauler",
+      "badge": "192 SCU · Enklast att lasta",
+      "summary": "Efter 4.1.1-reworken har RAFT dubbla kapaciteten (192 SCU) på ett platt öppet lastgrid undertill och en grym bakre tractor beam-station. Superenkel solo-fraktare (perfekt för Covalex XL-1-grind!).",
+      "hardpoints": "Defensiv: 2× S1 pilot + 2× S3 remote turret",
+      "slots": "192 SCU (upp till 32 SCU-lådor) · Medium Hangar · ~3,3–3,5M aUEC in-game",
+      "cockpitTip": "Backa in eller landa nära Freight Elevatorn och använd bakre remote tractor beam-stationen — allt lastas på ett plan utan balansproblem.",
+      "weaponOptions": [],
+      "components": [
+        {
+          "id": "raft-qd",
+          "slot": "Quantum Drive",
+          "size": "S2",
+          "shop": "Hemera (Civ A)",
+          "bis": "XL-1 (Mil A) eller Spicule (Stealth A)",
+          "note": "Snabbare rutter = högre aUEC/timme på fraktkontrakt."
+        },
+        {
+          "id": "raft-shield",
+          "slot": "Shield",
+          "size": "S2",
+          "shop": "Rampart (Industrial A)",
+          "bis": "FR-76 (Mil A) eller Umbra (Stealth A)",
+          "note": "Bra säkerhetsmarginal om du blir beskjuten vid outposts."
+        }
+      ]
+    },
+    {
+      "id": "misc-hull-b",
+      "name": "MISC Hull B",
+      "role": "Ren Bulk-Frakt / Medium Hangar",
+      "badge": "512 SCU · Landar fullastad",
+      "summary": "Kungen av ren volym i Medium Hangar. Bär hela 512 SCU på en utfällbar X-spindel runt skrovet och kan till skillnad från Hull C landa fullastad på planeter.",
+      "hardpoints": "Defensiv: 2× S3 pilot + 2× S3 remote turret + 8× S3 missiler",
+      "slots": "512 SCU (upp till 32 SCU-lådor) · Medium Hangar · ~7,54M aUEC in-game",
+      "cockpitTip": "VIKTIGT: Lasta och lossa jämnt på båda sidor av spindeln! Ojämn viktfördelning kan få Hull B att tippa i hangaren. Komplettera gärna skeppets tractor beams med ATLS eller MaxLift.",
+      "weaponOptions": [],
+      "components": [
+        {
+          "id": "hullb-qd",
+          "slot": "Quantum Drive",
+          "size": "S2",
+          "shop": "Hemera (Civ A)",
+          "bis": "XL-1 (Mil A) eller Spicule (Stealth A)",
+          "note": "Håller långa bulk-rutter snabba och bränslesnåla."
+        },
+        {
+          "id": "hullb-shield",
+          "slot": "Shield",
+          "size": "S2",
+          "shop": "Rampart (Industrial A)",
+          "bis": "FR-76 (Mil A)",
+          "note": "Skör konstruktion — håll dig helst till trygga handelsrutter i Stanton."
+        }
+      ]
+    }
+  ]
+}

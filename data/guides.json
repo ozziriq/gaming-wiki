@@ -1,0 +1,139 @@
+{
+  "updated": "2026-12-03",
+  "lootBoxGuide": {
+    "title": "2 SCU Stor*All-lådan — Hitta, köpa & loota FPS-grejer",
+    "price": "~4 250 aUEC",
+    "whyMissed": "Den säljs INTE på Commodity/Trade-terminalen! Du måste gå till butikskiosken (Shop / Supplies) inne på Cargo Services / Cargo Center eller Refinery Shop. Dessutom gömmer/buggar kategorierna ibland — skriv \"SCU\" eller \"Stor\" direkt i kioskens sökfält så dyker 1, 2, 4 & 8 SCU-lådorna upp!",
+    "whereToBuy": [
+      "Nyx (Levski): Ta hissen till Surface 00 → Cargo Services (leta upp butikskiosken, inte handelsterminalen) — eller Sublevel 03 → Refinery Shop.",
+      "Stanton (enklast att hitta): Alla 4 huvudstationer i omloppsbana — Everus Harbor (Hurston), Seraphim Station (Crusader), Baijini Point (ArcCorp) och Port Tressler (microTech) → hissen till Cargo Center → Cargo Center Supplies-kiosken. Finns även på Refinery Shops vid L1-stationer (CRU-L1, HUR-L1, ARC-L1, MIC-L1).",
+      "Pyro: Cargo Services / Supplies-kiosken på stationer som Orbituary, Checkmate och Ruin Station."
+    ],
+    "howToUseSteps": [
+      "Öppna butikskiosken (Cargo Supplies / Refinery Shop), skriv \"SCU\" eller \"Stor\" i sökfältet och köp en Stor*All 2 SCU Self-Storage Container (~4 250 aUEC). Den läggs i stationens lokala lager (Warehouse).",
+      "Gå till din hangars Freight Elevator-terminal, välj filtret Containers (eller sök \"Stor\"), flytta 2 SCU-lådan till vänstersidan (Elevator) och skicka upp hissen.",
+      "Lyft lådan med din vanliga lilla Multi-Tool Tractor Beam (TruHold) och snäpp fast den på Corsairens cargo grid längst bak i lastutrymmet.",
+      "I fält (FPS-loot): 2 SCU-lådan går igenom dörrar och hissar! Dra med den in i bunkern/skeppet (eller ställ den på rampen), håll F → Open och dra över rustningar, vapen och ammo direkt.",
+      "Hemma i hangaren: Skicka ner hela den fyllda lådan i Freight Elevatorn så har du allt i lagret — eller öppna den bredvid din Item Fabricator och smält ner överskott med Dismantling!"
+    ]
+  },
+  "craftingWorthIt": {
+    "title": "Är crafting värt besväret? (70–80 %-guiden för dig som inte min-maxar)",
+    "summary": "Du behöver INTE jaga 900–1000-kvalitetsmalm för att ha nytta av crafting. Se blueprints som permanent konto-progression och din Item Fabricator som en bekväm \"3D-skrivare i hangaren\" — kör vanligt Q500–700 material och strunta i god-rolls.",
+    "rows": [
+      {
+        "category": "Unika Grade A skeppsdelar (XL-1, FR-86, JS-400)",
+        "verdict": "Ja — på Q500–700",
+        "verdictColor": "green",
+        "why": "Går inte att köpa i butik (och S3-delar som FR-86 går inte att rycka ur vrak i 4.10). Redan med vanligt Q500–650 material är själva komponenten ett stort lyft."
+      },
+      {
+        "category": "Favorit-FPS & skins (Skarnov, Parallax, Antium, Corbel)",
+        "verdict": "Ja — för smidighet",
+        "verdictColor": "cyan",
+        "why": "Account Bound-bekvämlighet: smält ner extra bunker-loot via Dismantling och printa en ny favoritbössa i hangaren när du dör, istället för att åka runt och handla."
+      },
+      {
+        "category": "Standard-FPS craftat med köpt Q0-butiksmalm",
+        "verdict": "Nej — sämre än butik",
+        "verdictColor": "amber",
+        "why": "Köper du Q0-material i vanlig butik får vapnet sämre stats än ett köpt standardvapen. Använd minst ~Q500-material (dismantlat eller minat) eller loota direkt."
+      },
+      {
+        "category": "Jaga 900–1000 Q \"God Rolls\"",
+        "verdict": "Skippa (min-max)",
+        "verdictColor": "red",
+        "why": "Klassisk 80/20-vägg: de sista 15–20 % i stats kostar 80 % av tiden (riskzoner, separat raffinering). I PvE märker du knappt skillnaden mellan Q600 och Q950."
+      }
+    ]
+  },
+  "patch50Prep": {
+    "status": "PTU / På gång — siffror kan fortfarande finjusteras innan Live",
+    "summary": "Alpha 5.0 gör om hela stridsbalansen per skeppsklass med ny pansar-deflection, mycket större sköldpooler på stora skepp och hårdare sköldskydd mot ballistik. Den stora vinnaren för din Corsair? Dina gratis original-laserkanoner (2× M7A + 4× M6A)!",
+    "changes": [
+      "Armor Deflection Threshold (Pansar-tröskel per skepp): Varje skepp får egna pansar-HP och en deflection-tröskel. Är ett skotts alpha-skada lägre än målets deflection studsar/nollas skadan tills sköldarna är nere och pansaret slitits ner.",
+      "Skeppsklasser skiljs åt hårdare: Lätta fighters tappar lite pansar, medan medium (+~21 %), heavy fighters och stora skepp (som Corsair) blir märkbart tåligare. Små vapen kan inte längre 'chip-dama' sönder stora skepp.",
+      "Sköld-ombyggnad (+20 % till ~+300 %): Större skepp och capital-skepp får kraftigt ökade sköldpooler, samtidigt som Shield Regen Delay blir längre — det straffar kiting och gör starka sköldar (FR-86 / Parapet) ännu viktigare.",
+      "Ballistik stoppas hårdare av sköldar: Sköldars ballistiska absorption höjs rejält (upp mot ~80 % i PTU-tester). Ren full-ballistik bränner slut på ammo mot stora sköldpooler och fungerar bäst först NÄR sköldarna väl är nere.",
+      "Kolla exakta siffror vid Live-släpp: Använd Erkuls 'Deflection Check' och SPViewer när 5.0 väl går live eftersom CIG skruvar på värdena i PTU-vågorna."
+    ],
+    "weaponVerdicts": [
+      {
+        "weapon": "Laserkanoner — 2× M7A (S5) + 4× M6A (S4)",
+        "status": "⭐ 5.0-Vinnare (Behåll!)",
+        "statusColor": "green",
+        "why": "Hög alpha per skott tar sig förbi Armor Deflection på medelstora/stora skepp OCH strippar de nya större sköldpoolerna utan ammokostnad."
+      },
+      {
+        "weapon": "Laserkanoner — Omnisky XV / XII",
+        "status": "Stark 5.0-kandidat",
+        "statusColor": "cyan",
+        "why": "Snabbare projektilhastighet mot rörliga mål och fortfarande hög alpha för att knäcka deflection-trösklar och pricka komponenter."
+      },
+      {
+        "weapon": "Hybrid — M7A (Laser) + Deadbolt IV (Ballistik)",
+        "status": "Funkar, men mer nischad",
+        "statusColor": "amber",
+        "why": "Kräver disciplin: strippa sköldarna med M7A först och skjut ballistiken först när skölden är nere (annars äts skotten upp av sköldabsorptionen)."
+      },
+      {
+        "weapon": "Ren Ballistik (Full Deadbolt / Gatlings)",
+        "status": "Tappar i 5.0 PvE",
+        "statusColor": "red",
+        "why": "Hög ballistisk sköldabsorption + större sköldpooler gör att ammon tar slut alldeles för fort i längre PvE-pass."
+      },
+      {
+        "weapon": "Laser Repeaters (Attrition / CF-557 / CF-447)",
+        "status": "Undvik på Corsair",
+        "statusColor": "red",
+        "why": "Låg alpha per skott gör att skotten studsar mot deflection-tröskeln på medelstora och stora skepp — bara bra mot lätta fighters och sköldar."
+      }
+    ]
+  },
+  "softDeathSteps": [
+    "Glöm Soft Death på NPC-skepp i 4.10.3: Engineering-härdsmälta gör att vanliga bounty-/uppdragsskepp i princip alltid exploderar direkt (Hard Death). Slösa inte tid på att försöka skjuta dem försiktigt!",
+    "FPS-loot är huvudspåret just nu: Boarding-uppdrag (t.ex. Retake Boarded Vessel), Nyx QV Warehouses, Pyro Contested Zones och PAF/OLP-bunkrar ger mest och roligast loot — ta med 2 SCU Stor*All-lådan!",
+    "Övergivna skepp & vrak (Wrecks): Håll utkik efter övergivna spelarskepp utanför stationer, bunkrar, QV-stationer och outposts — där kan du plundra riktiga S1/S2-komponenter och skeppsvapen.",
+    "S3-komponenter & Grade A: Eftersom S3-fack i skepp är låsta i 4.10 är Blueprint-crafting på lagom kvalitet (Q500–700) eller lösa delar i warehouses enda smidiga vägen för t.ex. FR-86."
+  ],
+  "extractSteps": [
+    "VIKTIG 4.10-REGEL: Alla inre Size 3+ komponentfack i skepp (t.ex. S3-sköld/QD i M2, Corsair, Liberator) är LÅSTA mot handhållna tractor beams (inkl. MaxLift). Bara S1 & S2 kan dras ur skeppsfack — S3-delar måste hittas lösa i lådor/warehouses eller craftas!",
+    "Övergivet skepp (t.ex. Corsair utanför QV-station): skjut upp bakrampen om sköldarna är nere, hoppa in i pilotsätet och tryck Right Alt + K (Unlock Ports) + U (Power Off) — sen kan du dra loss alla S1/S2-delar med vanliga Multi-Toolen!",
+    "Lilla Multi-Toolen (TruHold) klarar 95 % av allt i fält: S1/S2-komponenter, upp till 8 SCU-lådor, Vanduul Cryopods och kroppar. Lämna MaxLift i skeppet så du får fri ryggplats för en extra bössa!",
+    "Kolla alltid efter Nyx-guldkorn i boarding: Living Vanduul Cryopod (~177,5k aUEC via InterSec-kontrakt), Vanduul Corpse (~142k), Vanduul Metal/Plating, Testudo, Wrecker Ashen, Deadhead Shutdown, P6-LR & F55.",
+    "OBS: Äldre Esperia Prowler har ofta buggade inre komponentluckor (går ej att gripa), och delar från spelarskepp kan vara låsta för försäljning i butik."
+  ],
+  "craftingSetupSteps": [
+    "Köp en Item Fabricator på Dumper's Depot, Kel-To (t.ex. Tammy & Sons i Lorville) eller Refinery-butiker i Stanton & Pyro.",
+    "Gå till din personliga hangars Freight Elevator-terminal, sök på \"FAB\", kalla upp maskinen och placera ut den med din Tractor Beam (eller lasta den i din Corsair för mobil crafting).",
+    "I hangaren läser Item Fabricatorn direkt från ditt lokala hangar-inventory — du kan använda Auto-Fill för att automatiskt välja bästa eller lägsta materialkvalitet.",
+    "VIKTIGT: Skicka alltid ner din Item Fabricator i Freight Elevatorn igen när du loggar ut, så slipper du risken att lösa objekt i hangaren buggar bort!"
+  ],
+  "craftingTips": [
+    "Kvalitetsskalan (0–1000, där 500 = standard/butik): Material över 500 ger bättre stats än butiksprylar! Olika delar i receptet styr olika saker (t.ex. pipa → mer skada, kolv/stomme → mindre rekyl).",
+    "Dismantling (Återvinning): Lägg standard-vapen och rustningar du lootat i bunkrar på Fabricatorns dismantling-hylla för att smälta ner dem till råmaterial-lådor (skicka ner lådorna i lokalt inventory). Obs: sällsynta mineraler som Quantanium, Stileron, Savrilium m.fl. kan inte återvinnas utan måste minas/köpas.",
+    "Permanent & duplikatskydd: Alla upplåsta blueprints är Account Bound. Dör du och tappar din favoritbössa printar du helt enkelt en ny.",
+    "Hur du vet att en Blueprint-pool är färdig: Så fort du klarar en uppdragstyp (t.ex. Target Shattered Blade eller Preemptive Strike) och INTE längre får någon blueprint-notis, har du tömt den poolen — dags att klättra i rank eller byta uppdragstyp!"
+  ],
+  "shortcuts": [
+    { "category": "FPS & Loadout", "key": "Slot 3 = MedGun · Slot 4 = Multi-Tools", "desc": "Slot 3 tar bara Pistol ELLER MedGun (välj MedGun i PvE). Slot 4 rymmer 2× Pyro Multi-Tools (Tractor Beam + Cambio-Lite SRT, tryck 4 igen för att växla)." },
+    { "category": "FPS & Loadout", "key": "Medium Armor (30 %) + 2 SCU Stor*All", "desc": "Medium Armor är mycket snabbare än Heavy i PvE. Köp en 2 SCU Stor*All (~4 250 aUEC) i Cargo Services/Cargo Center-butikskiosken (sök \"SCU\" eller \"Stor\" i sökfältet!), hämta via Freight Elevator och snäpp fast på Corsairens cargo grid!" },
+    { "category": "FPS & Ammo", "key": "Left Alt + 1", "desc": "Ammo Repool — slår ihop halvfulla magasin och fyller på från ryggsäcken." },
+    { "category": "FPS & Ammo", "key": "I (inte ESC!)", "desc": "Stäng ALLTID inventory med I. Stänger du med ESC tappar HUD:en ofta kopplingen till ryggsäcksammon (dubbeltryck I → I för att fixa)." },
+    { "category": "Överlevnad", "key": "CRUZ Dark / CRUZ Pulse", "desc": "Både mat & dryck i ett (köps på Levski Sublevel 02 → Grand Barter Market). Glöm inte Set Regeneration Point på Levski-kliniken om en Nursa sprängs!" },
+    { "category": "Skepp & Salvage", "key": "Right Alt + K", "desc": "Låser upp skeppsportar och vapenfästen från förarsätet på övergivna skepp (tryck även U för Power Off)." },
+    { "category": "Skepp & Salvage", "key": "Högerklick (Tractor)", "desc": "Växlar till Detach Mode så du kan dra loss S1/S2-komponenter och vapen." },
+    { "category": "Crafting", "key": "Sök \"FAB\" i Freight Elevator", "desc": "Kallar upp din Item Fabricator i hangaren (kom ihåg att skicka ner den igen när du är klar!)." },
+    { "category": "Prestanda", "key": "Alt + R", "desc": "Slår av/på NVIDIA App performance overlay." },
+    { "category": "Prestanda", "key": "§ → r_displayinfo 1", "desc": "Visar FPS, server-FPS och entitetstal i spelet (stäng av med 0)." }
+  ],
+  "externalTools": [
+    { "name": "Citizen Starter Guide Blueprint Finder", "url": "https://citizen-starter-guide.com/" },
+    { "name": "Veanturverse Mission Blueprint Finder", "url": "https://veanturverse.com/" },
+    { "name": "SC Blueprints Finder", "url": "https://scblueprints.app/" },
+    { "name": "SCMDB (Recept & Stats)", "url": "https://scmdb.net/" },
+    { "name": "Erkul DPS & Deflection Check", "url": "https://www.erkul.games/" },
+    { "name": "SPViewer (Skepps- & Pansardata)", "url": "https://www.spviewer.eu/" },
+    { "name": "CStone Shop Finder", "url": "https://finder.cstone.space/" }
+  ]
+}

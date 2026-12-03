@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Citizen Fältwiki (4.10.3) — gaming.karnehall.com</title>
+  <meta name="description" content="Publik Star Citizen-fältwiki: optimala skeppsbuilds (Corsair, RAFT, Hull B), sökbar komponent-fusklapp för vrak/FPS-loot, 2 SCU-guide, 5.0 PTU-koll och alla 4.10.3 blueprint-uppdrag i Nyx, Pyro & Stanton." />
+  <meta name="theme-color" content="#38bdf8" />
+
+  <!-- Open Graph för snygga förhandsvisningar i Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gaming.karnehall.com" />
+  <meta property="og:url" content="https://gaming.karnehall.com/star-citizen/" />
+  <meta property="og:title" content="Star Citizen Fältwiki — Skepp, Loot, Vrak & Blueprints (4.10.3)" />
+  <meta property="og:description" content="Sökbar komponent-fusklapp (Vrak, Warehouses & Loot-Only), kanon-build för Drake Corsair (M7A/M6A), 2 SCU-låda, 70–80 % crafting-guide, 5.0 PTU-förberedelse & alla 4.10.3 blueprint-uppdrag." />
+
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../" class="back-link">← Alla spel (Bibliotek)</a>
+        <span class="brand-tag">gaming.karnehall.com</span>
+        <h1>Star Citizen Wiki</h1>
+        <p id="patchMeta">Alpha 4.10.3 · Publik fältguide</p>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Navigering</div>
+        <nav class="nav-links">
+          <a href="#ships">🚀 Skepp &amp; Builds</a>
+          <a href="#salvage">🔧 Komponent-fusklapp</a>
+          <a href="#softdeath">🎯 FPS-loot &amp; Vrak</a>
+          <a href="#lootbox">📦 2 SCU-låda (FPS-loot)</a>
+          <a href="#vanduul">🔥 Nyx: Vanduul Incursion</a>
+          <a href="#blueprints">🧬 Alla Blueprint-uppdrag</a>
+          <a href="#crafting">⚙️ Crafting &amp; Verktyg</a>
+          <a href="#patch50">🔮 Inför Alpha 5.0 (PTU)</a>
+          <a href="#shortcuts">⌨️ Kortkommandon &amp; Buggar</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Delbar i Discord:</strong> Varje sektion har en kopiera-länk-knapp.</div>
+        <div style="margin-top:6px;">Dina avbockningar sparas lokalt i din egen webbläsare.</div>
+        <button class="btn-ghost" id="resetProgressBtn" type="button">Återställ mina avbockningar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="loadError" class="callout red hidden"></div>
+
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="badge cyan">STAR CITIZEN · ALPHA 4.10.3 (+ 5.0 PTU-KOLL)</span>
+            <h2>Publik Fältwiki för Skepp, Loot, Vrak &amp; Blueprints</h2>
+          </div>
+          <button class="copy-btn" data-hash="" type="button">📋 Kopiera wiki-länk till Discord</button>
+        </div>
+        <p>
+          Datadriven fälthandbok gjord för sidskärmen och delning i Discord. Sök direkt bland komponenter när du hittar ett vrak eller rensar warehouses, kolla skeppsbuilds, 2 SCU-loot, 5.0-förberedelse eller bocka av dina blueprint-uppdrag.
+        </p>
+        <div class="quick-stats">
+          <div class="stat-pill">
+            <strong>Skeppsguider</strong>
+            <span id="statShips">Laddar...</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Komponent-fusklapp</strong>
+            <span id="statSalvage">Laddar...</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Högsta prio just nu</strong>
+            Nyx → InterSec → Vanduul Incursion
+          </div>
+          <div class="stat-pill">
+            <strong>Spelbibliotek</strong>
+            gaming.karnehall.com
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. SHIPS -->
+      <section id="ships">
+        <div class="section-header">
+          <h2>🚀 Skepp &amp; Optimala Builds</h2>
+          <button class="copy-btn" data-hash="#ships" type="button">📋 Kopiera länk</button>
+        </div>
+        <div class="ship-tabs" id="shipTabs"></div>
+        <div id="shipContent"></div>
+      </section>
+
+      <!-- 2. SALVAGE -->
+      <section id="salvage">
+        <div class="section-header">
+          <h2>🔧 Komponent-fusklapp (Vrak, Warehouses &amp; Blueprints)</h2>
+          <button class="copy-btn" data-hash="#salvage" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Skriv namnet på komponenten du hittar i ett övergivet skepp/vrak eller i en warehouse-låda (t.ex. <code>JS-400</code>, <code>FR-86</code>, <code>NDB</code> eller <code>S2</code>) eller filtrera med knapparna nedan.
+        </p>
+        <div class="toolbar">
+          <input type="text" id="salvageSearch" class="search-input" placeholder="Sök komponentnamn, storlek (S1/S2/S3) eller typ..." />
+          <button class="filter-btn active" data-filter="all" type="button">Alla</button>
+          <button class="filter-btn" data-filter="lootonly" type="button">💎 Loot-Only</button>
+          <button class="filter-btn" data-filter="corsair" type="button">🚀 Corsair</button>
+          <button class="filter-btn" data-filter="s1" type="button">S1</button>
+          <button class="filter-btn" data-filter="s2" type="button">S2</button>
+          <button class="filter-btn" data-filter="s3" type="button">S3</button>
+          <button class="filter-btn" data-filter="power" type="button">Power</button>
+          <button class="filter-btn" data-filter="shield" type="button">Shield</button>
+          <button class="filter-btn" data-filter="qd" type="button">Quantum</button>
+          <button class="filter-btn" data-filter="cooler" type="button">Cooler</button>
+          <button class="filter-btn" data-filter="weapon" type="button">Vapen</button>
+        </div>
+        <div class="table-wrap">
+          <table id="salvageTable">
+            <thead>
+              <tr>
+                <th>Namn</th>
+                <th>Typ &amp; Storlek</th>
+                <th>Klass / Nivå</th>
+                <th>Märkning</th>
+                <th>Varför plocka?</th>
+              </tr>
+            </thead>
+            <tbody id="salvageBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. PLUNDRING: FPS & VRAK -->
+      <section id="softdeath">
+        <div class="section-header">
+          <h2>🎯 Plundring i 4.10.3: FPS-loot &amp; Övergivna skepp</h2>
+          <button class="copy-btn" data-hash="#softdeath" type="button">📋 Kopiera länk</button>
+        </div>
+        <div class="quest-grid" id="softDeathGrid"></div>
+      </section>
+
+      <!-- 3B. 2 SCU LOOT BOX -->
+      <section id="lootbox">
+        <div class="section-header">
+          <h2>📦 2 SCU Stor*All-lådan (FPS-loot)</h2>
+          <button class="copy-btn" data-hash="#lootbox" type="button">📋 Kopiera länk</button>
+        </div>
+        <div id="lootBoxContent"></div>
+      </section>
+
+      <!-- 4. FEATURED EVENT: VANDUUL INCURSION -->
+      <section id="vanduul">
+        <div class="section-header">
+          <h2>🔥 Högsta prio: Vanduul Incursion (Nyx)</h2>
+          <button class="copy-btn" data-hash="#vanduul" type="button">📋 Kopiera länk</button>
+        </div>
+        <div id="vanduulContent"></div>
+      </section>
+
+      <!-- 5. ALL BLUEPRINT FACTIONS & TRACKER -->
+      <section id="blueprints">
+        <div class="section-header">
+          <h2>🧬 Blueprint-tracker &amp; Alla Fraktioner (4.10)</h2>
+          <button class="copy-btn" data-hash="#blueprints" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Bocka av vilka blueprints du redan låst upp (sparas lokalt i din webbläsare), filtrera på vad som är kvar och sortera listan. Blueprints har <strong>duplikatskydd</strong> och är permanent <strong>Account Bound</strong>.
+        </p>
+
+        <div class="card">
+          <div class="tracker-header">
+            <div>
+              <h3 style="margin:0;">📋 Min Blueprint-checklista</h3>
+              <span id="bpProgressText" class="sub">Upplåsta: 0 / 0</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div id="bpProgressFill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-top:12px;">
+            <input type="text" id="bpSearch" class="search-input" placeholder="Sök blueprint, vapen, rustning, tagg eller fraktion..." />
+            <select id="bpSort" class="sort-select" aria-label="Sortera blueprints">
+              <option value="unlocked-last">Sortera: Kvar överst</option>
+              <option value="unlocked-first">Sortera: Upplåsta överst</option>
+              <option value="faction">Sortera: Fraktion</option>
+              <option value="name">Sortera: Namn (A–Ö)</option>
+            </select>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px;">
+            <button class="bp-filter-btn active" data-bp-status="all" type="button">Alla</button>
+            <button class="bp-filter-btn" data-bp-status="todo" type="button">⬜ Kvar att låsa upp</button>
+            <button class="bp-filter-btn" data-bp-status="done" type="button">✅ Upplåsta</button>
+            <span class="toolbar-sep">|</span>
+            <button class="bp-faction-btn active" data-bp-faction="all" type="button">Alla fraktioner</button>
+            <button class="bp-faction-btn" data-bp-faction="InterSec Defense Solutions" type="button">InterSec (Nyx)</button>
+            <button class="bp-faction-btn" data-bp-faction="Foxwell Enforcement" type="button">Foxwell (Sköldar)</button>
+            <button class="bp-faction-btn" data-bp-faction="Covalex Independent Contractors" type="button">Covalex (XL-1)</button>
+            <button class="bp-faction-btn" data-bp-faction="Headhunters" type="button">Headhunters (Pyro)</button>
+            <button class="bp-faction-btn" data-bp-faction="Recco Battaglia" type="button">Recco (Nyx)</button>
+            <button class="bp-faction-btn" data-bp-faction="Northrock Service Group" type="button">Northrock</button>
+            <button class="bp-faction-btn" data-bp-faction="Rayari Incorporated" type="button">Rayari</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52px;">Upplåst</th>
+                  <th>Blueprint</th>
+                  <th>Typ &amp; Värde</th>
+                  <th>Fraktion &amp; System</th>
+                  <th>Uppdrag / Källa</th>
+                </tr>
+              </thead>
+              <tbody id="bpTrackerBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 style="margin:20px 0 12px; color:#fff; font-size:17px;">Översikt per Fraktion</h3>
+        <div class="quest-grid" id="factionsGrid"></div>
+      </section>
+
+      <!-- 6. CRAFTING -->
+      <section id="crafting">
+        <div class="section-header">
+          <h2>⚙️ Crafting, Item Fabricator &amp; Verktyg</h2>
+          <button class="copy-btn" data-hash="#crafting" type="button">📋 Kopiera länk</button>
+        </div>
+        <div id="craftingContent"></div>
+      </section>
+
+      <!-- 6B. ALPHA 5.0 PTU PREP -->
+      <section id="patch50">
+        <div class="section-header">
+          <h2>🔮 Inför Alpha 5.0 (PTU-förberedelse)</h2>
+          <button class="copy-btn" data-hash="#patch50" type="button">📋 Kopiera länk</button>
+        </div>
+        <div id="patch50Content"></div>
+      </section>
+
+      <!-- 7. SHORTCUTS -->
+      <section id="shortcuts">
+        <div class="section-header">
+          <h2>⌨️ Kortkommandon &amp; Viktiga Buggar</h2>
+          <button class="copy-btn" data-hash="#shortcuts" type="button">📋 Kopiera länk</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kategori</th>
+                <th>Kommando / Knep</th>
+                <th>Beskrivning</th>
+              </tr>
+            </thead>
+            <tbody id="shortcutsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="sc.js"></script>
+</body>
+</html>

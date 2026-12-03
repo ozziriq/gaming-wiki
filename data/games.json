@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-03",
+  "siteName": "gaming.karnehall.com",
+  "tagline": "Publikt spelbibliotek med fältguider, builds, fusklappar och checklistor — gjort för sidskärmen och delning i Discord.",
+  "games": [
+    {
+      "id": "star-citizen",
+      "title": "Star Citizen",
+      "subtitle": "Fältwiki för Skepp, Loot, Blueprints & Crafting",
+      "icon": "🚀",
+      "status": "Aktiv · Alpha 4.10.3 (+ 5.0 PTU)",
+      "statusColor": "cyan",
+      "href": "star-citizen/",
+      "description": "Sökbar komponent-fusklapp (vrak & warehouses), kanon-builds för Drake Corsair (M7A/M6A), fraktskepp (RAFT & Hull B), 2 SCU-guide, 70–80 % crafting-guide, Alpha 5.0-förberedelse samt interaktiv blueprint-checklista.",
+      "tags": ["Sci-Fi", "MMO", "Builds", "Blueprints", "Crafting"],
+      "quickLinks": [
+        { "label": "🚀 Skepp & Builds", "href": "star-citizen/#ships" },
+        { "label": "🔧 Komponent-fusklapp", "href": "star-citizen/#salvage" },
+        { "label": "📦 2 SCU-låda", "href": "star-citizen/#lootbox" },
+        { "label": "🧬 Blueprint-tracker", "href": "star-citizen/#blueprints" },
+        { "label": "⚙️ Crafting (70–80 %)", "href": "star-citizen/#crafting" },
+        { "label": "🔮 Alpha 5.0 (PTU)", "href": "star-citizen/#patch50" }
+      ]
+    }
+  ]
+}

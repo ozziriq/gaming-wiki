@@ -1,0 +1,385 @@
+{
+  "updated": "2026-12-03",
+  "patch": "Alpha 4.10.3",
+  "featuredEvent": {
+    "title": "Vanduul Incursion (Nyx — InterSec Defense Solutions)",
+    "status": "Permanent kontraktskedja i Nyx · Ingen tidsgräns / FOMO!",
+    "where": "Nyx-systemet (utgå från Levski)",
+    "tabs": "mobiGlas (F1) → Contracts → General (Verified) → Mercenary (scrolla längst ner!) & Investigation",
+    "giver": "INTERSEC DEFENSE SOLUTIONS (blå text under kontraktsnamnet)",
+    "howToStart": [
+      "Sätt din Regeneration Point på Levski-kliniken och ladda Corsair med 2× M7A + 4× M6A (kanoner!), Medium Armor (30 % — smidigare än Heavy!), MedGun i slot 3, Multi-Tool Tractor i slot 4, CRUZ-drickor och en 2 SCU Stor*All-låda i lastutrymmet.",
+      "Scrolla längst ner i Mercenary-fliken och gör lågnivå InterSec-kontrakt (t.ex. New Defense Contract, ~98k) tills du når Rank 1 (Jr. Contractor).",
+      "Kör Target Shattered Blade (Jr. Contractor) för att direkt låsa upp LBCO Skarnov 'Raider Camo' + 30-cap magasin-blueprinten (samt ev. Vanduul-Tech Smugglers på QV Station).",
+      "Grinda rykte på Contractor-nivån via Preemptive Strike (~168k, rymdstrid) och varva med Retake Boarded Vessel för fet FPS-loot (Testudo, Wrecker Ashen, Living Vanduul Cryopod ~177,5k aUEC!)."
+    ],
+    "tiers": [
+      {
+        "id": "nyx-step0",
+        "rank": "Rank 0 · Start",
+        "mission": "New Defense Contract",
+        "tab": "Mercenary (längst ner)",
+        "payout": "~98k aUEC",
+        "reward": "Bygger rykte till Jr. Contractor",
+        "difficulty": "Solo OK",
+        "diffColor": "green"
+      },
+      {
+        "id": "nyx-skarnov",
+        "rank": "Rank 1 · Jr. Contractor",
+        "mission": "Target Shattered Blade / Shattered Blade Raid",
+        "tab": "Mercenary (QV Station)",
+        "payout": "~72,5k aUEC · +150 rep",
+        "reward": "LBCO Skarnov 'Raider Camo' (kedjeblixt-gevär) + Skarnov 30-cap Battery!",
+        "difficulty": "Solo-mål #1",
+        "diffColor": "cyan"
+      },
+      {
+        "id": "nyx-preemptive",
+        "rank": "Rank 2 · Contractor",
+        "mission": "Preemptive Strike (~168k) / Needs to be Neutralized",
+        "tab": "Mercenary (Rymdstrid)",
+        "payout": "~128k–168k aUEC",
+        "reward": "10-blueprints-pool: R97 Shotgun + 18-cap mag + Monde Base & Hiro armor. Snabbast för rykte!",
+        "difficulty": "Solo i Corsair",
+        "diffColor": "cyan"
+      },
+      {
+        "id": "nyx-retake",
+        "rank": "Rank 2 · Contractor",
+        "mission": "Retake Boarded Vessel + Living Vanduul Sample",
+        "tab": "Mercenary (FPS Boarding)",
+        "payout": "~33,7k (+177,5k per Cryopod!)",
+        "reward": "Rykte + topp-FPS-loot (Testudo, Wrecker Ashen, Deadhead Shutdown, S2-komponenter, Vanduul Cryopods)",
+        "difficulty": "Solo OK",
+        "diffColor": "cyan"
+      },
+      {
+        "id": "nyx-sr-tsg",
+        "rank": "Rank 3 · Sr. Contractor (5 800 rep)",
+        "mission": "Tactical Strike Group (TSG) & högre InterSec",
+        "tab": "Mercenary",
+        "payout": "Hög betalning",
+        "reward": "Tailwind Flight Suit & Helmet (Green Streak / Blackbolt) + TSG-pool (JS-400 S2 Power Plant, QuadraCell MX, Deadbolt)",
+        "difficulty": "Tuff solo / Duo+",
+        "diffColor": "amber"
+      },
+      {
+        "id": "nyx-corbel-limbs",
+        "rank": "Rank 4 · Veteran Contractor (15 000 rep)",
+        "mission": "Counterstrike Against Vanduul Raiders",
+        "tab": "Mercenary",
+        "payout": "~273k aUEC",
+        "reward": "Corbel Arms & Legs (Raider Camo Heavy Armor)",
+        "difficulty": "Grupp rekommenderas",
+        "diffColor": "amber"
+      },
+      {
+        "id": "nyx-corbel-core",
+        "rank": "Rank 4 · Veteran Contractor (15 000 rep)",
+        "mission": "Intercept Vanduul Fleet",
+        "tab": "Mercenary",
+        "payout": "~493k aUEC",
+        "reward": "Corbel Helmet & Core (Raider Camo Heavy Armor)",
+        "difficulty": "Grupp",
+        "diffColor": "amber"
+      },
+      {
+        "id": "nyx-maulers",
+        "rank": "Rank 6 · Elite Contractor (95 250 rep)",
+        "mission": "Draw Out Maulers",
+        "tab": "Mercenary",
+        "payout": "~2,0M aUEC",
+        "reward": "M3A, M4A & M5A Laser Cannons (Raider Camo — OBS: S1–S3, ej S4/S5 till Corsair)",
+        "difficulty": "Kräver stor grupp",
+        "diffColor": "red"
+      }
+    ]
+  },
+  "factions": [
+    {
+      "id": "foxwell",
+      "name": "Foxwell Enforcement",
+      "system": "Stanton & Pyro",
+      "tag": "Stanton & Pyro · #1 Corsair-sköld",
+      "tagColor": "cyan",
+      "where": "Stanton & Pyro (OLP / PAF / patruller / escort)",
+      "tabs": "Mercenary (Verified) & Priority",
+      "missions": "Defend Fuel Tanks & Escort Ships, Bombing Run, Destroy Narcotics, Eliminate All (OLP/PAF), Patrol / Ship Ambush",
+      "rewards": "Military Grade A sköldar (FR-66, FR-76, FR-86 till Corsair!), QuadraCell Power Plants (S1–S3), NDB-30 skeppsvapen, Antium-rustningar (Maroon, Moss Camo, Sand, Jet) & Parallax-varianter (Sanguine, Sunstone).",
+      "warning": ""
+    },
+    {
+      "id": "covalex",
+      "name": "Covalex Independent Contractors",
+      "system": "Stanton / Nyx / Pyro",
+      "tag": "Hauling · #1 Quantum Drives",
+      "tagColor": "green",
+      "where": "Stanton, Pyro & Nyx (Cargo Hauling)",
+      "tabs": "Hauling (Verified)",
+      "missions": "Standard- & högnivå fraktkontrakt (perfekt i 72 SCU Corsair, RAFT eller Hull B)",
+      "rewards": "Snabbaste Military Grade A Quantum Drives i hela spelet: VK-00 (S1), XL-1 (S2 — #1 till Corsair!) och TS-2 (S3).",
+      "warning": ""
+    },
+    {
+      "id": "headhunters",
+      "name": "Headhunters",
+      "system": "Pyro",
+      "tag": "Pyro · Outlaw & Coolers",
+      "tagColor": "red",
+      "where": "Pyro (Monox / Bloom / Terminus & asteroidbaser)",
+      "tabs": "Unverified & Mercenary",
+      "missions": "Turf War, Kill the King, Settle a Grudge, Stop Rival Attack, Asteroidbaser",
+      "rewards": "Stealth/Military Coolers (VaporBlock, Avalanche S2 till Corsair!, Blizzard), outlaw-rustningar (Dust Devil, Morozov-SH, DustUp), FPS-vapen (Coda, Scalpel, Yubarev, Atzkav, Calico) & skeppsvapen (NN-15 / Shredder).",
+      "warning": "Sänker ditt rykte hos Citizens for Prosperity (CFP). Vid asteroidbaser: flyg in lågt bakom pelare för att undvika turrets!"
+    },
+    {
+      "id": "recco",
+      "name": "Recco Battaglia (People's Alliance)",
+      "system": "Nyx (Levski)",
+      "tag": "Nyx · Mining & Moraine",
+      "tagColor": "amber",
+      "where": "Nyx — utgår från Levski (slåss mot fientliga piratgruppen Moraine på Moraine Base)",
+      "tabs": "Mercenary / Recovery / Mining (Recco Battaglia)",
+      "missions": "Welcome to the System, Moraine Movements, Moraine Data Retrieval, Emergency: Blinding Hope in Trouble, Idea for Isaac",
+      "rewards": "Behring CQ7 Bullpup Rifle, gruv-/salvagemoduler (Clearcut, Deluge, Helix, Klein, Hofstede, Abrade) samt 32 SCU Enhanced Ore Pods & GOLEM MC-4 Ore Pods (plus People's Alliance Prestige-skepp på maxrank!).",
+      "warning": "Moraine är den fientliga piratgruppen du slåss MOT — inte fraktionen du jobbar åt."
+    },
+    {
+      "id": "northrock",
+      "name": "Northrock Service Group",
+      "system": "Stanton",
+      "tag": "Stanton · Enklast solo",
+      "tagColor": "green",
+      "where": "Stanton (Hurston / Crusader / ArcCorp / microTech)",
+      "tabs": "Mercenary & Bounty Hunter",
+      "missions": "Defend Location, bunker-rensningar, FPS-bounties",
+      "rewards": "Bästa startpunkten solo! Ger P4-AR-varianter, medeltung/tung säkerhetsrustning, sikten/dämpare samt instegs-sköldar.",
+      "warning": ""
+    },
+    {
+      "id": "rayari",
+      "name": "Rayari Incorporated",
+      "system": "Stanton",
+      "tag": "Stanton · Samling / PvE",
+      "tagColor": "purple",
+      "where": "Stanton (PAF / forskningsstationer)",
+      "tabs": "Investigation / Delivery / Mercenary",
+      "missions": "Recover Item · Irradiated Materials & Recover Item · PAF (Senior Contractor)",
+      "rewards": "Palatino-rustning (inkl. Moonfall-varianter), miljöskyddsdräkter och industriella FPS-verktyg/komponenter.",
+      "warning": ""
+    },
+    {
+      "id": "stealth-haul",
+      "name": "Ling Family Hauling & Eckhart Security",
+      "system": "Stanton & Pyro",
+      "tag": "Stealth-komponenter",
+      "tagColor": "purple",
+      "where": "Stanton & Pyro (Hauling / Ambush / Security)",
+      "tabs": "Hauling (Ling Family) & Mercenary (Eckhart)",
+      "missions": "Ling Family frakt/smuggling · Eckhart Dangerous Ambush & Settle a Score",
+      "rewards": "Stealth-komponenter: Ling Family ger Stealth Quantum Drives & Power/Coolers; Eckhart ger Slipstream/SonicLite-serien.",
+      "warning": ""
+    }
+  ],
+  "blueprintItems": [
+    {
+      "id": "bp-skarnov-rifle",
+      "name": "LBCO Skarnov 'Raider Camo' (+ 30-cap Battery)",
+      "category": "FPS-vapen",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Target Shattered Blade (Rank 1 Jr. Contractor)",
+      "note": "Kedjeblixt-energigevär + 30-skotts magasin — grymt mot grupper av NPC:er!"
+    },
+    {
+      "id": "bp-r97-monde",
+      "name": "R97 Shotgun (+ mag) & Monde Base/Hiro Armor",
+      "category": "FPS-vapen & Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Preemptive Strike (168k) / Needs to be Neutralized (Rank 2 Contractor)",
+      "note": "10-blueprints-pool som delas mellan InterSecs rymdstridsuppdrag på Contractor-nivån."
+    },
+    {
+      "id": "bp-tailwind-suit",
+      "name": "Tailwind Flight Suit & Helmet (Green Streak / Blackbolt)",
+      "category": "Flygdräkt",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "InterSec Sr. Contractor (Rank 3 · 5 800 rep)",
+      "note": "Exklusiv flygdräkt + hjälm som låses upp på Sr. Contractor."
+    },
+    {
+      "id": "bp-js400-tsg",
+      "name": "JS-400 (S2) & QuadraCell MX (S3) Power Plants",
+      "category": "Skeppskomponent",
+      "worthTag": "Går ej att köpa",
+      "worthColor": "green",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "InterSec Tactical Strike Group (TSG — Rank 3 Sr. Contractor+)",
+      "note": "JS-400 är #1 S2 Power Plant till Drake Corsair! Grym redan på Q500–650."
+    },
+    {
+      "id": "bp-corbel-limbs",
+      "name": "Corbel Heavy Armor — Arms & Legs (Raider Camo)",
+      "category": "Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Counterstrike Against Vanduul Raiders (Rank 4 Veteran · 15 000 rep)",
+      "note": "Garanterad drop (Arms + Legs) i Raider Camo Heavy Armor."
+    },
+    {
+      "id": "bp-corbel-core",
+      "name": "Corbel Heavy Armor — Helmet & Core (Raider Camo)",
+      "category": "Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Intercept Vanduul Fleet (Rank 4 Veteran · 15 000 rep)",
+      "note": "Kompletterar hela Corbel Raider Camo-setet."
+    },
+    {
+      "id": "bp-behring-cannons",
+      "name": "M3A / M4A / M5A Laser Cannons (Raider Camo)",
+      "category": "Skeppsvapen",
+      "worthTag": "Min-max / Grupp",
+      "worthColor": "red",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Draw Out Maulers (Rank 6 Elite · 95 250 rep, kräver grupp)",
+      "note": "OBS: S1–S3 Behring laserkanoner med unik camo (passar fighters, ej Corsairens S4/S5)."
+    },
+    {
+      "id": "bp-fr-shields",
+      "name": "FR-66 (S1) / FR-76 (S2) / FR-86 (S3) Shields",
+      "category": "Skeppskomponent",
+      "worthTag": "Går ej att köpa",
+      "worthColor": "green",
+      "faction": "Foxwell Enforcement",
+      "system": "Stanton & Pyro",
+      "source": "Foxwell Senior / Orange Mercenary & Escort-kontrakt",
+      "note": "Military Grade A sköldar — FR-86 är toppvalet till Corsair och går inte att dra ur vrak i 4.10!"
+    },
+    {
+      "id": "bp-ndb30-quadracell",
+      "name": "NDB-30 & QuadraCell Power Plants (S1–S3)",
+      "category": "Skeppskomponent",
+      "worthTag": "Kul extra",
+      "worthColor": "amber",
+      "faction": "Foxwell Enforcement",
+      "system": "Stanton & Pyro",
+      "source": "Foxwell Mercenary / Priority-kontrakt",
+      "note": "Eftertraktade fighter-vapen + starka kraftverk."
+    },
+    {
+      "id": "bp-antium-armor",
+      "name": "Antium Armor-varianter (Maroon, Moss, Sand, Jet)",
+      "category": "Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "Foxwell Enforcement",
+      "system": "Stanton & Pyro",
+      "source": "Bombing Run / Destroy Narcotics / OLP & PAF clears",
+      "note": "Stilrena rustningsset i flera färgvarianter."
+    },
+    {
+      "id": "bp-parallax-variants",
+      "name": "Volt Parallax-varianter (Sanguine / Sunstone)",
+      "category": "FPS-vapen",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "Foxwell Enforcement",
+      "system": "Stanton & Pyro",
+      "source": "Patrol / Ship Ambush / Escort Ships",
+      "note": "Craftbara specialversioner av Parallax-energigeväret!"
+    },
+    {
+      "id": "bp-xl1-qd",
+      "name": "VK-00 (S1) / XL-1 (S2) / TS-2 (S3) Quantum Drives",
+      "category": "Skeppskomponent",
+      "worthTag": "Går ej att köpa",
+      "worthColor": "green",
+      "faction": "Covalex Independent Contractors",
+      "system": "Stanton / Nyx / Pyro",
+      "source": "Covalex Cargo Hauling-kontrakt",
+      "note": "Snabbaste Military Grade A Quantum Drives — XL-1 är #1 till Corsair! Funkar toppen på Q500–650."
+    },
+    {
+      "id": "bp-hh-coolers",
+      "name": "VaporBlock / Avalanche (S2) / Blizzard Coolers",
+      "category": "Skeppskomponent",
+      "worthTag": "Går ej att köpa",
+      "worthColor": "green",
+      "faction": "Headhunters",
+      "system": "Pyro",
+      "source": "Headhunters Bounty / Patrol / Mercenary",
+      "note": "Topp Stealth/Military coolers — Avalanche passar rakt i Corsair!"
+    },
+    {
+      "id": "bp-dust-devil",
+      "name": "Dust Devil, Morozov-SH & DustUp Armor",
+      "category": "Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "Headhunters",
+      "system": "Pyro",
+      "source": "Asteroidbaser, Turf War, Kill the King & Settle a Grudge",
+      "note": "Tåliga outlaw-stridsrustningar med bra miljöskydd."
+    },
+    {
+      "id": "bp-outlaw-fps",
+      "name": "Outlaw FPS-vapen (Coda, Scalpel, Yubarev, Atzkav)",
+      "category": "FPS-vapen",
+      "worthTag": "Kul extra",
+      "worthColor": "amber",
+      "faction": "Headhunters",
+      "system": "Pyro",
+      "source": "Headhunters FPS Mercenary-pool",
+      "note": "Revolver, dubbelpipig sniper och elektronpistoler/gevär."
+    },
+    {
+      "id": "bp-recco-cq7",
+      "name": "Behring CQ7 Bullpup Rifle & 32 SCU Ore Pods",
+      "category": "FPS-vapen & Mining",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "Recco Battaglia",
+      "system": "Nyx (Levski)",
+      "source": "Recco Battaglia-kedjan mot Moraine (Blinding Hope / Idea for Isaac)",
+      "note": "Unikt bullpup-gevär + jättestora 32 SCU mining-bags (Prospector/MOLE)."
+    },
+    {
+      "id": "bp-p4ar-variants",
+      "name": "P4-AR Assault Rifle & Tillbehör",
+      "category": "FPS-vapen",
+      "worthTag": "Kul extra",
+      "worthColor": "amber",
+      "faction": "Northrock Service Group",
+      "system": "Stanton",
+      "source": "Defend Location / Bunker-rensningar / FPS Bounties",
+      "note": "Klassiskt allround-gevär — enklast att loota i bunkrar, men smidig backup-blueprint."
+    },
+    {
+      "id": "bp-palatino-moonfall",
+      "name": "Palatino Armor (Standard & Moonfall)",
+      "category": "Rustning",
+      "worthTag": "Smidig hemmaprint",
+      "worthColor": "cyan",
+      "faction": "Rayari Incorporated",
+      "system": "Stanton",
+      "source": "Recover Item · Irradiated / PAF (Senior Contractor)",
+      "note": "Eftertraktad tung/miljöskyddad rustning."
+    }
+  ]
+}

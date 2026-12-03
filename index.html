@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gaming.karnehall.com — Spelbibliotek &amp; Fältguider</title>
+  <meta name="description" content="Publikt spelbibliotek med fältguider, builds, fusklappar och checklistor för sidskärmen och delning i Discord." />
+  <meta name="theme-color" content="#38bdf8" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gaming.karnehall.com" />
+  <meta property="og:url" content="https://gaming.karnehall.com/" />
+  <meta property="og:title" content="gaming.karnehall.com — Spelbibliotek & Fältguider" />
+  <meta property="og:description" content="Publik samling av spelguider, builds, fusklappar och checklistor — gjort för sidskärmen och Discord." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hub-wrap">
+    <div id="loadError" class="callout red hidden"></div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="brand-tag">gaming.karnehall.com</span>
+          <h2>Spelbibliotek &amp; Fältguider</h2>
+        </div>
+        <button class="copy-btn" id="copyHubBtn" type="button">📋 Kopiera länk till Discord</button>
+      </div>
+      <p id="hubTagline">
+        Publikt spelbibliotek med fältguider, builds, fusklappar och checklistor — gjort för sidskärmen och delning i Discord.
+      </p>
+      <div class="quick-stats">
+        <div class="stat-pill">
+          <strong>Spel i biblioteket</strong>
+          <span id="hubGameCount">Laddar...</span>
+        </div>
+        <div class="stat-pill">
+          <strong>Senast uppdaterad</strong>
+          <span id="hubUpdated">Laddar...</span>
+        </div>
+        <div class="stat-pill">
+          <strong>Sparade avbockningar</strong>
+          Lokalt i din egen webbläsare
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="gameSearch" class="search-input" placeholder="Sök spel, genre eller guide (t.ex. Star Citizen, blueprints, builds)..." />
+    </div>
+
+    <div class="hub-grid" id="gamesGrid"></div>
+
+    <footer class="hub-footer">
+      <div><strong>gaming.karnehall.com</strong> · Publikt spelbibliotek (inga konton, ingen spårning)</div>
+      <div>Fler spel &amp; guider läggs till efter hand.</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
