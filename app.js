@@ -37,26 +37,23 @@ function renderGames(games) {
       <div class="game-card-head">
         <div class="game-title-row">
           <span class="game-icon" aria-hidden="true">${esc(g.icon || '🎮')}</span>
-          <div>
-            <h3>${esc(g.title)}</h3>
+          <div class="game-title-text">
+            <h3><a class="game-title-link" href="${esc(g.href)}">${esc(g.title)}</a></h3>
             <div class="game-sub">${esc(g.subtitle)}</div>
           </div>
         </div>
-        <span class="badge ${esc(g.statusColor || 'cyan')}">${esc(g.status)}</span>
       </div>
 
-      <p class="game-desc">${esc(g.description)}</p>
+      <p class="game-desc" title="${esc(g.description)}">${esc(g.description)}</p>
 
       ${g.quickLinks && g.quickLinks.length ? `
         <div class="game-quick-links">
-          ${g.quickLinks.map(q => `<a href="${esc(q.href)}">${esc(q.label)}</a>`).join('')}
+          ${g.quickLinks.map(q => `<a href="${esc(q.href)}" title="${esc(q.label)}">${esc(q.label)}</a>`).join('')}
         </div>
       ` : ''}
 
       <div class="game-card-foot">
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          ${(g.tags || []).map(t => `<span class="badge purple">${esc(t)}</span>`).join('')}
-        </div>
+        <span class="badge ${esc(g.statusColor || 'cyan')}">${esc(g.status)}</span>
         <a class="btn-primary" href="${esc(g.href)}">Öppna wiki →</a>
       </div>
     </article>
