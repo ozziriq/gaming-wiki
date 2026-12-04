@@ -39,6 +39,40 @@
         { "label": "🚜 Nationer & Gratis-gren", "href": "wot/#tech-trees" },
         { "label": "🔧 Utrustning & Perks", "href": "wot/#equipment" }
       ]
+    },
+    {
+      "id": "poe2",
+      "title": "Path of Exile 2",
+      "subtitle": "En-skärms Priskoll (Ctrl+V) & 70–80 % Guide",
+      "icon": "⚔️",
+      "status": "Patch 1.0 · 11 dec",
+      "statusColor": "amber",
+      "href": "poe2/",
+      "description": "Cockpit utan scroll byggd för sidskärmen: kopiera föremål i spelet med Ctrl+C och klistra in med Ctrl+V för direkt riktpris (Currency, Uniques, Runes & Soul Cores), DPS-räknare, interaktiva mod-filter och 1-klicks PoE 2 Trade-sökning samt Patch 1.0-checklista.",
+      "tags": ["ARPG", "Priskoll (Ctrl+V)", "PoE 2 Trade", "Patch 1.0"],
+      "quickLinks": [
+        { "label": "💰 Priskoll (Ctrl+V)", "href": "poe2/#priskoll" },
+        { "label": "📊 Valuta & Marknad", "href": "poe2/#marknad" },
+        { "label": "🧭 70–80 % Guide & 1.0", "href": "poe2/#guide" }
+      ]
+    },
+    {
+      "id": "valheim",
+      "title": "Valheim (1.0 Deep North)",
+      "subtitle": "Fältwiki för Vana Spelare: Biomer, Drops & Mat",
+      "icon": "🪓",
+      "status": "Valheim 1.0 · Deep North",
+      "statusColor": "green",
+      "href": "valheim/",
+      "description": "Noll nybörjarfluff — snabb uppslagsbok för alla 8 biomer (Meadows → Deep North), entrékrav, 70–80 % sweet-spot-utrustning, vad du kan hoppa över, 70+ sökbara drops ('Vad droppar vad?'), bästa mat/mjöd, alla 3 handlare (Haldor, Hildir, Bog Witch) och boss-checklista.",
+      "tags": ["Survival", "Valheim 1.0", "Biomer & Drops", "Deep North"],
+      "quickLinks": [
+        { "label": "🗺️ Biome-guide (1–8)", "href": "valheim/#biomes" },
+        { "label": "🔎 Vad droppar vad?", "href": "valheim/#drops" },
+        { "label": "🍲 Mat, Mjöd & Handlare", "href": "valheim/#food-traders" },
+        { "label": "⚔️ Vapen & Skadetyper", "href": "valheim/#combat" },
+        { "label": "⚡ Pro-tips & Checklista", "href": "valheim/#tips" }
+      ]
     }
   ]
 }

@@ -1,0 +1,185 @@
+{
+  "rareSlots": [
+    {
+      "id": "weapons",
+      "label": "Vapen",
+      "icon": "⚔️",
+      "title": "Vapen (Bows, Quarterstaves, Maces, Wands, Sceptres)",
+      "mustHave": [
+        "Attack-vapen: Hög total DPS (pDPS eller eDPS) — % Phys + Flat Phys + Attack Speed / Crit.",
+        "Casters (Wand/Staff): +3 till +5 Level of Spell/Elemental Skills + Spell Damage + Cast Speed / Mana.",
+        "Sceptres: Hög Spirit % + +Level of Minion Skills + Allies in Presence deal increased Damage."
+      ],
+      "jackpot": "500+ pDPS (eller 700+ Tot DPS) med Crit/Attack Speed — eller +5 Spell Skills med Cast Speed & Extra Damage.",
+      "skip": "Låg DPS utan +Skill Levels, eller blandade låg-tier stats som inte skalar samma skadetyp."
+    },
+    {
+      "id": "boots",
+      "label": "Skor",
+      "icon": "🥾",
+      "title": "Skor (Boots)",
+      "mustHave": [
+        "Movement Speed är kung: 25 % är bra, 30–35 % är nästan alltid krav för högre värde.",
+        "Hög Life (80+) eller hög Energy Shield / Evasion på bra bas.",
+        "2–3 Resistances (särskilt Chaos Resistance!) eller Item Rarity."
+      ],
+      "jackpot": "35 % Movement Speed + hög Life/ES + dubbla T1/T2 Resistances + Chaos Res eller Rarity.",
+      "skip": "Skor med 0–15 % Movement Speed säljs nästan aldrig i endgame (oavsett hur bra res de har)."
+    },
+    {
+      "id": "rings",
+      "label": "Ringar",
+      "icon": "💍",
+      "title": "Ringar (Rings)",
+      "mustHave": [
+        "Dubbel eller trippel Resistance (70–100 %+ total Ele Res) + Chaos Resistance.",
+        "Hög Life (80+) eller hög Mana (100+) — Mana är dyrt för Archmage/ES-builds!",
+        "Flat Added Damage to Attacks (Phys/Lightning/Cold/Fire), Item Rarity (20 %+) och höga Attributes."
+      ],
+      "jackpot": "Breach Ring med hög Life/Mana + Flat Attack Damage + Rarity + Chaos Res/Attributes (går att höja med Catalysts!).",
+      "skip": "Bara 1 resistance och låg life/mana utan skada, rarity eller attributes."
+    },
+    {
+      "id": "amulets",
+      "label": "Amuletter",
+      "icon": "📿",
+      "title": "Amuletter (Amulets)",
+      "mustHave": [
+        "+2 eller +3 to Level of Projectile / Melee / Spell / Minion Skills.",
+        "Spirit (30–50+) — en av de mest eftertraktade modsen i hela PoE 2.",
+        "Life / % Max Energy Shield, All Attributes, Crit Chance/Damage, Item Rarity och Resistances."
+      ],
+      "jackpot": "+3 Level of Skills + 40+ Spirit + Life/ES + Rarity eller hög Resistance.",
+      "skip": "Saknar både +Skills, Spirit, Crit och Rarity — vanliga res-amuletter utan dessa är sällan dyra."
+    },
+    {
+      "id": "belts",
+      "label": "Bälten",
+      "icon": "🎗️",
+      "title": "Bälten (Belts)",
+      "mustHave": [
+        "Hög Life (100+) och/eller hög Mana + Strength.",
+        "2–3 höga Resistances (gärna inklusive Chaos Resistance).",
+        "Extra Charm Slots (+1/+2 Charm Slots) och Flask-moddar ger bra bonusvärde."
+      ],
+      "jackpot": "120+ Life + trippel Resistance (inkl. Chaos Res) + Strength + extra Charm Slots.",
+      "skip": "Låg Life och enstaka resist utan Charm Slots — konkurrerar hårt mot billiga Uniques och Ingenuity."
+    },
+    {
+      "id": "armour",
+      "label": "Rustning",
+      "icon": "🛡️",
+      "title": "Body Armour, Helmets, Gloves, Shields & Foci",
+      "mustHave": [
+        "Body Armour: Hög ES (500+) eller Evasion (1200+) + Spirit (40–60+) + Life/Resistances.",
+        "Gloves: Attack Speed + Flat Added Damage (Phys/Ele) + Life/ES + Resistances eller +Melee Skills.",
+        "Helmets & Foci: Hög ES (300+ på hjälm, 250+ på Focus), +2 Spell Skills på Focus, Rarity och Resistances."
+      ],
+      "jackpot": "Body Armour med 50+ Spirit + hög ES/Evasion + trippel Res, eller Focus med +2 Spell Skills + Spell Damage + Cast Speed + hög ES.",
+      "skip": "Låg grund-defence (ES/Evasion/Armour) utan Spirit, +Skills eller topproll på Attack Speed/Rarity."
+    },
+    {
+      "id": "jewels",
+      "label": "Jewels",
+      "icon": "💎",
+      "title": "Jewels (Emerald, Ruby, Sapphire) & Flasks",
+      "mustHave": [
+        "Sök synergi! 3–4 mods som alla hjälper SAMMA build-typ (t.ex. 2–3 skademods + 1 försvarsmod).",
+        "Sapphire (ES/Caster): % Max Energy Shield, Crit Chance/Damage, Cast Speed, Spell/Elemental Damage.",
+        "Emerald/Ruby: Attack Speed, Crit, Movement Speed, Bow/Quarterstaff/Melee Damage, Maximum Rage/Block."
+      ],
+      "jackpot": "4 synergistiska mods (t.ex. % Max ES + Crit Chance + Crit Damage + Spell/Cold Damage) — alltid flera Divines!",
+      "skip": "Spretiga mods (t.ex. Minion Life + Mace Damage + Crossbow Reload på samma Jewel)."
+    }
+  ],
+  "patch10": {
+    "title": "Patch 1.0 — Conquerors of Wraeclast",
+    "releaseLabel": "11 december",
+    "highlights": [
+      {
+        "tag": "Kampanj",
+        "text": "Akt 5 och Akt 6 släpps — hela kampanjen i ett svep utan upprepad Cruel-svårighetsgrad."
+      },
+      {
+        "tag": "Ny klass",
+        "text": "The Shadow anländer med nya Ascendancies, smidig Dex/Int-spelstil och nya färdigheter."
+      },
+      {
+        "tag": "Ny liga",
+        "text": "Conquerors of Wraeclast — ny ligaekonomi från dag 1, nya mekaniker och fräsch balans."
+      },
+      {
+        "tag": "Handel",
+        "text": "Instant Buyout (asynkron handel via Merchant-flikar) gör snabba affärer utan viskande/väntetid."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "poe2_filter",
+        "text": "Ladda in uppdaterat lootfilter från FilterBlade (Semi-Strict inför mapping)"
+      },
+      {
+        "id": "poe2_pob",
+        "text": "Uppdatera Path of Building 2 och välj league-starter (t.ex. testa nya The Shadow)"
+      },
+      {
+        "id": "poe2_campaign",
+        "text": "Ta alla permanenta kampanj-bossar i Akt 1–6 (Spirit, Resistances & Passive Points)"
+      },
+      {
+        "id": "poe2_merchant",
+        "text": "Ställ in Merchant / Public Stash-flikar för smidig Instant Buyout-försäljning"
+      },
+      {
+        "id": "poe2_ilvl",
+        "text": "Spara och rulla bra baser (iLvl 80+) i Endgame — kolla alltid med 70–80 %-regeln"
+      },
+      {
+        "id": "poe2_exchange",
+        "text": "Använd Currency Exchange in-game för snabb bulk-växling av Exalted, Chaos, Runes & Distilled"
+      },
+      {
+        "id": "poe2_rates",
+        "text": "Stäm av dagspriset på Divine vs Exalted inför stora uppgraderingar"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "FilterBlade (NeverSink)",
+      "kind": "Webb",
+      "url": "https://www.filterblade.xyz/?game=Poe2",
+      "desc": "Anpassa lootfilter så du direkt ser värdefulla baser, valuta och Uniques."
+    },
+    {
+      "name": "Path of Building 2",
+      "kind": "Desktop",
+      "url": "https://pathofbuilding.community/",
+      "desc": "Planera builds, räkna exakt DPS/EHP och jämför uppgraderingar innan du köper."
+    },
+    {
+      "name": "poe2scout",
+      "kind": "Webb",
+      "url": "https://poe2scout.com/",
+      "desc": "Live-ekonomi och prishistorik för Currency, Runes, Fragments och Uniques."
+    },
+    {
+      "name": "poe.ninja (PoE 2)",
+      "kind": "Webb",
+      "url": "https://poe.ninja/poe2/builds",
+      "desc": "Se populära builds, meta-skills, utrustning och prisutveckling i ligan."
+    },
+    {
+      "name": "Exiled Exchange 2",
+      "kind": "Overlay",
+      "url": "https://kvan7.github.io/Exiled-Exchange-2/download",
+      "desc": "Lokal overlay: tryck Ctrl+D direkt över ett föremål i spelet (kräver Windowed Fullscreen)."
+    },
+    {
+      "name": "Sidekick",
+      "kind": "Overlay",
+      "url": "https://sidekick-poe.github.io/",
+      "desc": "Lättviktig in-game priskoll-overlay som alternativ till Exiled Exchange 2."
+    }
+  ]
+}

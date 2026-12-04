@@ -835,3 +835,181 @@ ol.steps li, ul.clean-list li { margin-bottom: 6px; }
 .sidebar-promo a.ref-mini {
   color: #fcd34d;
 }
+
+/* Optional Right Rail (e.g. Star Citizen top-side Referral Box) */
+.layout.has-right-rail {
+  grid-template-columns: 260px minmax(0, 1fr) 236px;
+}
+
+.layout.has-right-rail > .sidebar {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.layout.has-right-rail > .main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.right-rail {
+  grid-column: 3;
+  grid-row: 1;
+  padding: 28px 18px 28px 0;
+}
+
+.ref-side-box {
+  position: sticky;
+  top: 28px;
+  background: linear-gradient(155deg, rgba(36, 26, 14, 0.72), rgba(13, 20, 33, 0.96));
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  border-radius: 12px;
+  padding: 14px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.ref-side-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ref-side-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.ref-side-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.ref-side-code-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ref-side-code-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #fcd34d;
+  font-weight: 700;
+}
+
+.ref-side-box .ref-code-pill {
+  justify-content: center;
+  width: 100%;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  letter-spacing: 0.5px;
+}
+
+.ref-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ref-side-box .copy-code-btn,
+.ref-side-box .btn-amber {
+  width: 100%;
+  text-align: center;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 1440px) {
+  .layout.has-right-rail {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .layout.has-right-rail > .sidebar {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .layout.has-right-rail > .right-rail {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 20px 34px 0;
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .layout.has-right-rail > .main {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 16px;
+  }
+
+  .ref-side-box {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 11px 16px;
+  }
+
+  .ref-side-head {
+    flex: 1 1 200px;
+  }
+
+  .ref-side-code-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ref-side-box .ref-code-pill {
+    width: auto;
+  }
+
+  .ref-side-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ref-side-box .copy-code-btn,
+  .ref-side-box .btn-amber {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 880px) {
+  .layout.has-right-rail {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .layout.has-right-rail > .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .layout.has-right-rail > .right-rail {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 16px 16px 0;
+  }
+
+  .layout.has-right-rail > .main {
+    grid-column: 1;
+    grid-row: 3;
+    padding-top: 14px;
+  }
+}

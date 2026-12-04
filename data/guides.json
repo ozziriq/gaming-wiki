@@ -92,7 +92,7 @@
   },
   "softDeathSteps": [
     "Glöm Soft Death på NPC-skepp i 4.10.3: Engineering-härdsmälta gör att vanliga bounty-/uppdragsskepp i princip alltid exploderar direkt (Hard Death). Slösa inte tid på att försöka skjuta dem försiktigt!",
-    "FPS-loot är huvudspåret just nu: Boarding-uppdrag (t.ex. Retake Boarded Vessel), Nyx QV Warehouses, Pyro Contested Zones och PAF/OLP-bunkrar ger mest och roligast loot — ta med 2 SCU Stor*All-lådan!",
+    "FPS-loot är huvudspåret just nu: Boarding-uppdrag i Nyx (Retake Boarded Vessel + Target Shattered Blade) tar dig ofta direkt till/intill QV- & Auxiliary-stationer med extra FPS-lootlådor och övergivna skepp! Kombinera med QV Warehouses (Vanduul-Tech Smugglers under Investigation), Pyro Contested Zones och PAF/OLP-bunkrar — ta med 2 SCU Stor*All-lådan!",
     "Övergivna skepp & vrak (Wrecks): Håll utkik efter övergivna spelarskepp utanför stationer, bunkrar, QV-stationer och outposts — där kan du plundra riktiga S1/S2-komponenter och skeppsvapen.",
     "S3-komponenter & Grade A: Eftersom S3-fack i skepp är låsta i 4.10 är Blueprint-crafting på lagom kvalitet (Q500–700) eller lösa delar i warehouses enda smidiga vägen för t.ex. FR-86."
   ],
@@ -100,8 +100,8 @@
     "VIKTIG 4.10-REGEL: Alla inre Size 3+ komponentfack i skepp (t.ex. S3-sköld/QD i M2, Corsair, Liberator) är LÅSTA mot handhållna tractor beams (inkl. MaxLift). Bara S1 & S2 kan dras ur skeppsfack — S3-delar måste hittas lösa i lådor/warehouses eller craftas!",
     "Övergivet skepp (t.ex. Corsair utanför QV-station): skjut upp bakrampen om sköldarna är nere, hoppa in i pilotsätet och tryck Right Alt + K (Unlock Ports) + U (Power Off) — sen kan du dra loss alla S1/S2-delar med vanliga Multi-Toolen!",
     "Lilla Multi-Toolen (TruHold) klarar 95 % av allt i fält: S1/S2-komponenter, upp till 8 SCU-lådor, Vanduul Cryopods och kroppar. Lämna MaxLift i skeppet så du får fri ryggplats för en extra bössa!",
-    "Kolla alltid efter Nyx-guldkorn i boarding: Living Vanduul Cryopod (~177,5k aUEC via InterSec-kontrakt), Vanduul Corpse (~142k), Vanduul Metal/Plating, Testudo, Wrecker Ashen, Deadhead Shutdown, P6-LR & F55.",
-    "OBS: Äldre Esperia Prowler har ofta buggade inre komponentluckor (går ej att gripa), och delar från spelarskepp kan vara låsta för försäljning i butik."
+    "Kolla alltid efter Nyx-guldkorn i boarding (t.ex. Retake Boarded Vessel): Blåmarkerad Living Vanduul Cryopod (max 1 per plats → 177,5k aUEC + 100 % Testudo 'Earthshake' / Pulse Pistol-blueprint via Living Vanduul Sample), död Vanduul Cryopod (142k aUEC via Recover Vanduul Corpses eller högt bytesvärde hos Wikelo!), lösa RMC-behållare i skeppets lastutrymme, Vanduul Metal/Plating samt rustningar/vapen (Testudo, Wrecker Ashen, Deadhead Shutdown, P6-LR & F55).",
+    "4.10.3-varning (Cryopods & Prowler): Blå Vanduul Cryopods kan vara kinkiga att snäppa fast i zero-G — dubbelkolla alltid att podden faktiskt låst mot Corsairens cargo grid innan du quantum-hoppar! Äldre Esperia Prowler har ofta buggade inre komponentluckor, och delar från spelarskepp kan vara låsta för försäljning i butik."
   ],
   "craftingSetupSteps": [
     "Köp en Item Fabricator på Dumper's Depot, Kel-To (t.ex. Tammy & Sons i Lorville) eller Refinery-butiker i Stanton & Pyro.",

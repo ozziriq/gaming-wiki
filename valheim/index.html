@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valheim 1.0 Fältwiki (Deep North) — gaming.karnehall.com</title>
+  <meta name="description" content="Snabb Valheim 1.0 (Deep North) fälthandbok för vana och återvändande spelare: alla 8 biomer & bossar, 70–80 % gear sweet spot, sökbar 'Vad droppar vad?'-fusklapp, mat, mjöd, handlare (Haldor, Hildir, Bog Witch) & pro-tips." />
+  <meta name="theme-color" content="#38bdf8" />
+
+  <!-- Open Graph för Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="gaming.karnehall.com" />
+  <meta property="og:url" content="https://gaming.karnehall.com/valheim/" />
+  <meta property="og:title" content="Valheim 1.0 Fältwiki — Biomer, Drops, Mat & Deep North" />
+  <meta property="og:description" content="Sidskärmsguide för vana Valheim-spelare: alla 8 biomer (Meadows → Deep North), bossar, 70+ sökbara drops, bästa mat/mjöd, Haldor/Hildir/Bog Witch & progression-checklista." />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="valheim.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="../" class="back-link">← Alla spel (Bibliotek)</a>
+        <span class="brand-tag">gaming.karnehall.com</span>
+        <h1>Valheim Fältwiki</h1>
+        <p id="patchMeta">Valheim 1.0 · Deep North</p>
+      </div>
+
+      <div>
+        <div class="nav-group-title">Navigering</div>
+        <nav class="nav-links">
+          <a href="#biomes">🗺️ Biome-guide (1–8)</a>
+          <a href="#drops">🔎 Vad droppar vad?</a>
+          <a href="#food-traders">🍲 Mat, Mjöd &amp; Handlare</a>
+          <a href="#combat">⚔️ Vapen &amp; Skadetyper</a>
+          <a href="#tips">⚡ Pro-tips &amp; Checklista</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>Delbar i Discord:</strong> Varje sektion har en kopiera-länk-knapp.</div>
+        <div style="margin-top:6px;">Tryck <code>/</code> för att söka drops direkt. Checklistan sparas lokalt i din webbläsare.</div>
+        <button class="btn-ghost" id="resetProgressBtn" type="button">Återställ progress-checklista</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="loadError" class="callout red hidden"></div>
+
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="badge cyan">VALHEIM 1.0 · DEEP NORTH · FÄLTHANDBOK FÖR VANA SPELARE</span>
+            <h2>Biomer, Drops, Mat &amp; 70–80 % Progression</h2>
+          </div>
+          <button class="copy-btn" data-hash="" type="button">📋 Kopiera wiki-länk till Discord</button>
+        </div>
+        <p>
+          Gjord för sidskärmen när du redan kan grunderna och bara vill ha snabba svar: vad du faktiskt behöver innan nästa biome, vilken utrustning som bär dig 70–80 % av vägen (och vad du kan hoppa över), vad som droppar vad, bästa maten samt allt nytt i Valheim 1.0 och Deep North.
+        </p>
+        <div class="quick-stats">
+          <div class="stat-pill">
+            <strong>Progression</strong>
+            <span id="statBiomes">8 biomer &amp; 8 bossar</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Drop-fusklapp</strong>
+            <span id="statDrops">Laddar...</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Handlare</strong>
+            Haldor · Hildir · Bog Witch
+          </div>
+          <div class="stat-pill">
+            <strong>Fokus</strong>
+            Noll nybörjarfluff · Snabb uppslagning
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. BIOME-GUIDE -->
+      <section id="biomes">
+        <div class="section-header">
+          <h2>🗺️ Interaktiv Biome-guide (Meadows → Deep North)</h2>
+          <button class="copy-btn" data-hash="#biomes" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Välj en biome nedan för att se exakt entré-checklista, 70–80 % sweet-spot-utrustning, vad du tryggt kan hoppa över, fiendernas svagheter, mat/mjöd och bosskortet.
+        </p>
+        <div class="vh-biome-tabs" id="biomeTabs" role="tablist" aria-label="Välj biome"></div>
+        <div id="biomeContent"></div>
+      </section>
+
+      <!-- 2. VAD DROPPAR VAD? -->
+      <section id="drops">
+        <div class="section-header">
+          <h2>🔎 Vad droppar vad? (Sökbar fusklapp)</h2>
+          <button class="copy-btn" data-hash="#drops" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Sök på material, drop, fiende eller användning (t.ex. <code>Chain</code>, <code>Freeze Gland</code>, <code>Black Core</code>, <code>Frostcore</code>, <code>Abomination</code> eller <code>Grappling</code>) — eller filtrera per biome.
+        </p>
+        <div class="toolbar">
+          <div class="vh-search-wrap">
+            <input
+              type="text"
+              id="dropSearch"
+              class="search-input"
+              placeholder="Sök material, drop, fiende eller användning — t.ex. Chain, Freeze Gland, Black Core, Frostcore..."
+              autocomplete="off"
+              aria-label="Sök material eller drop"
+            />
+            <span class="vh-kbd-hint">/</span>
+          </div>
+          <span class="vh-count-pill" id="dropCount">Laddar...</span>
+        </div>
+        <div class="toolbar" id="dropFilterBar" aria-label="Filtrera på biome"></div>
+        <div class="table-wrap">
+          <table id="dropsTable">
+            <thead>
+              <tr>
+                <th>Föremål / Material</th>
+                <th>Biome</th>
+                <th>Droppas av / Hittas i</th>
+                <th>Används till (Viktigast)</th>
+                <th>Tips</th>
+              </tr>
+            </thead>
+            <tbody id="dropsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. MAT, MJÖD & HANDLARE -->
+      <section id="food-traders">
+        <div class="section-header">
+          <h2>🍲 Mat, Mjöd (Meads) &amp; Handlare</h2>
+          <button class="copy-btn" data-hash="#food-traders" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Mat styr din Max HP (vilket styr din stagger-gräns!), din Stamina och från Mistlands även din Eitr. Kombinera med rätt mjöd och prioriterade köp hos de tre handlarna.
+        </p>
+
+        <h3 class="vh-subhead">🍖 Mat-progression per biome</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Biome</th>
+                <th>HP-fokus</th>
+                <th>Stamina-fokus</th>
+                <th>Eitr / Magi</th>
+                <th>Rekommenderad kombo</th>
+              </tr>
+            </thead>
+            <tbody id="foodTableBody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="vh-subhead">🍺 Viktigaste Mjöd (Meads)</h3>
+        <div class="vh-grid-3" id="meadsGrid"></div>
+
+        <h3 class="vh-subhead">🛒 Alla 3 Handlare (Haldor, Hildir &amp; The Bog Witch)</h3>
+        <div class="vh-grid-3" id="tradersGrid"></div>
+      </section>
+
+      <!-- 4. STRID & SKADETYPER -->
+      <section id="combat">
+        <div class="section-header">
+          <h2>⚔️ Strid &amp; Skadetyper (Snabbreferens)</h2>
+          <button class="copy-btn" data-hash="#combat" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Valheim belönar rätt skadetyp hårt — skillnaden mellan motstånd (grå siffror) och svaghet (gula siffror) är ofta 3–4× skada per slag.
+        </p>
+
+        <div class="vh-grid-3" id="damageTypesGrid"></div>
+
+        <h3 class="vh-subhead">🛡️ Parry, Skadesiffror &amp; Logistik</h3>
+        <div class="vh-grid-3" id="combatMechanicsGrid"></div>
+      </section>
+
+      <!-- 5. PRO-TIPS & CHECKLISTA -->
+      <section id="tips">
+        <div class="section-header">
+          <h2>⚡ Tips &amp; Tricks för vana spelare + Boss-checklista</h2>
+          <button class="copy-btn" data-hash="#tips" type="button">📋 Kopiera länk</button>
+        </div>
+        <p class="section-intro">
+          Tio knep som sparar timmar i både solo och co-op, följt av en lokal progression-checklista för bossar och nyckelstationer från Meadows till Deep North 1.0.
+        </p>
+
+        <div class="vh-grid-2" id="proTipsGrid"></div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="tracker-header">
+            <div>
+              <h3 style="margin:0;">📋 Boss- &amp; Nyckelstation-checklista (1.0)</h3>
+              <span id="checkProgressText" class="sub">Avklarat: 0 / 0</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div id="checkProgressFill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48px;">Klar</th>
+                  <th style="width:155px;">Steg / Biome</th>
+                  <th>Milstolpe</th>
+                  <th>Nyckelkrav &amp; Upplåsning</th>
+                </tr>
+              </thead>
+              <tbody id="checklistBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="vh-footer">
+        <div>
+          <strong>Inofficiell fan-sida:</strong> Detta är en oberoende fälthandbok utan koppling till Iron Gate Studio eller Coffee Stain Publishing. Valheim och tillhörande varumärken tillhör sina respektive rättighetsinnehavare.
+        </div>
+        <div>
+          Del av spelbiblioteket på <strong>gaming.karnehall.com</strong> · All framstegssparning sker lokalt i din egen webbläsare.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="valheim.js"></script>
+</body>
+</html>

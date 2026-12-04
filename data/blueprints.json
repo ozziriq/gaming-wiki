@@ -11,7 +11,7 @@
       "Sätt din Regeneration Point på Levski-kliniken och ladda Corsair med 2× M7A + 4× M6A (kanoner!), Medium Armor (30 % — smidigare än Heavy!), MedGun i slot 3, Multi-Tool Tractor i slot 4, CRUZ-drickor och en 2 SCU Stor*All-låda i lastutrymmet.",
       "Scrolla längst ner i Mercenary-fliken och gör lågnivå InterSec-kontrakt (t.ex. New Defense Contract, ~98k) tills du når Rank 1 (Jr. Contractor).",
       "Kör Target Shattered Blade (Jr. Contractor) för att direkt låsa upp LBCO Skarnov 'Raider Camo' + 30-cap magasin-blueprinten (samt ev. Vanduul-Tech Smugglers på QV Station).",
-      "Grinda rykte på Contractor-nivån via Preemptive Strike (~168k, rymdstrid) och varva med Retake Boarded Vessel för fet FPS-loot (Testudo, Wrecker Ashen, Living Vanduul Cryopod ~177,5k aUEC!)."
+      "Grinda rykte på Contractor-nivån via Preemptive Strike (~168k, rymdstrid) och kör kombon Retake Boarded Vessel + Living Vanduul Sample / Recover Vanduul Corpses: plocka den blåmarkerade Living Vanduul Cryopod (177,5k + garanterad Testudo Earthshake / Pulse-blueprint!), döda Vanduul-pods (142k eller Wikelo), lösa RMC-behållare i lastutrymmet, Shattered Blade-rustningar/vapen — OCH rensa alltid lootlådorna på QV-/Auxiliary-stationerna runt uppdragen (samt kolla Vanduul-Tech Smugglers under Investigation för stora QV Warehouse med lösa Grade A-komponenter — se bara upp för andra spelare runt warehouse-dörrarna!)."
     ],
     "tiers": [
       {
@@ -47,10 +47,10 @@
       {
         "id": "nyx-retake",
         "rank": "Rank 2 · Contractor",
-        "mission": "Retake Boarded Vessel + Living Vanduul Sample",
-        "tab": "Mercenary (FPS Boarding)",
-        "payout": "~33,7k (+177,5k per Cryopod!)",
-        "reward": "Rykte + topp-FPS-loot (Testudo, Wrecker Ashen, Deadhead Shutdown, S2-komponenter, Vanduul Cryopods)",
+        "mission": "Retake Boarded Vessel + Living Vanduul Sample / Recover Vanduul Corpses",
+        "tab": "Mercenary (FPS Boarding · Kombo)",
+        "payout": "~33,7k + 177,5k (Living Pod) / 142k (Corpse) + RMC",
+        "reward": "Topp-loop i 4.10.3! Blå Living Cryopod (max 1/plats → 100 % blueprint: Testudo 'Earthshake' / Pulse Laser Pistol), döda pods (Wikelo/142k), RMC-behållare i lastutrymmet, Shattered Blade-rustningar (Testudo, Wrecker Ashen, Deadhead) & S2-komponenter.",
         "difficulty": "Solo OK",
         "diffColor": "cyan"
       },
@@ -193,6 +193,17 @@
       "system": "Nyx",
       "source": "Target Shattered Blade (Rank 1 Jr. Contractor)",
       "note": "Kedjeblixt-energigevär + 30-skotts magasin — grymt mot grupper av NPC:er!"
+    },
+    {
+      "id": "bp-testudo-earthshake",
+      "name": "Testudo 'Earthshake' Heavy Armor & Pulse Laser Pistol (+ 60-cap Battery)",
+      "category": "Rustning & FPS-vapen",
+      "worthTag": "Garanterad per pod!",
+      "worthColor": "green",
+      "faction": "InterSec Defense Solutions",
+      "system": "Nyx",
+      "source": "Living Vanduul Sample (177,5k · blå Cryopod) / Recover Vanduul Corpses (142k) — Rank 1 Jr. Contractor+",
+      "note": "100 % slumpmässig blueprint-drop per inlämning (Arms, Core, Legs, Helmet, Backpack + Pulse Pistol/Battery). Lättast att hitta under Retake Boarded Vessel!"
     },
     {
       "id": "bp-r97-monde",

@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "version": "Valheim 1.0 · Deep North",
+    "updated": "2026-12"
+  },
+  "biomes": [
+    "Meadows",
+    "Black Forest",
+    "Swamp",
+    "Mountains",
+    "Plains",
+    "Mistlands",
+    "Ashlands",
+    "Deep North",
+    "Ocean"
+  ],
+  "items": [
+    {
+      "name": "Flint",
+      "biome": "Meadows",
+      "source": "Ligger synligt längs stränder, grunda vattenbryn och bäckar.",
+      "uses": "Flint Axe, Flint Knife, Flint Spear, Flinthead Arrows, Chopping Block (Workbench-uppgradering).",
+      "tip": "Följ kusten vid start — plocka 20 st direkt för snabb tidig progression."
+    },
+    {
+      "name": "Fine Wood",
+      "biome": "Meadows",
+      "source": "Birch (Björk) och Oak (Ek) i Meadows/Plains (samt skeppsvrak). Kräver Bronze Axe eller starkare.",
+      "uses": "Portaler, Finewood Bow, Karve, Longship, Drakkar, Comfort-möbler.",
+      "tip": "Du kan lura ett Troll i Black Forest att fälla björkar åt dig redan innan du har bronsyxa!"
+    },
+    {
+      "name": "Queen Bee",
+      "biome": "Meadows",
+      "source": "Slå sönder vilda bikupor i övergivna trähus och torn i Meadows (hörs som surrande).",
+      "uses": "Bygga Beehive (ger oändlig Honey till Stamina-mat och nästan alla mjödbaser).",
+      "tip": "Skjut kupan med båge på håll eller slå och backa snabbt så du slipper giftmolnet."
+    },
+    {
+      "name": "Leather Scraps",
+      "biome": "Meadows",
+      "source": "Boars (vildsvin) samt högar i Swamp-kryptor (Muddy Scrap Piles).",
+      "uses": "Crude Bow, Tanning Rack, båtar, bälten, pilar och uppgraderingar ända in i mid-game.",
+      "tip": "Släng aldrig Leather Scraps — de tar slut fort när du uppgraderar verktyg och bygger dekorationer."
+    },
+    {
+      "name": "Deer Hide",
+      "biome": "Meadows",
+      "source": "Deer (rådjur) i Meadows och Black Forest.",
+      "uses": "Leather Armor, Karve, Longship, Tanning Rack, sängar och verktyg.",
+      "tip": "Använd smyg + båge eller Flint Spear-kast; 2× Deer Trophy behövs dessutom för Eikthyr."
+    },
+    {
+      "name": "Resin",
+      "biome": "Meadows",
+      "source": "Greylings, Greydwarfs och vid trädfällning.",
+      "uses": "Facklor, eldstäder, Fire Arrows och båtar.",
+      "tip": "Spara 1–2 stackar till Fire Arrows (guld mot Elder, Abominations, Moder och Elakings)."
+    },
+    {
+      "name": "Core Wood",
+      "biome": "Black Forest",
+      "source": "Fäll höga Pine Trees (tallar) i Black Forest.",
+      "uses": "Stagbreaker, Finewood Bow, starkare bärande stolpar/bjälkar och smedjeuppgraderingar.",
+      "tip": "Ger 4-meters bärande stockar som låter dig bygga högre hus utan att taket rasar."
+    },
+    {
+      "name": "Copper Ore & Tin Ore",
+      "biome": "Black Forest",
+      "source": "Copper: stora mossiga stenådror i skogen (70 % ligger under mark!). Tin: små blanka svarta stenar längs skogens vattenbryn.",
+      "uses": "2 Copper + 1 Tin = 1 Bronze → Bronze Axe, Buckler, Nails (Karve), Cultivator, Fermenter.",
+      "tip": "Gräv ut HELA kopparådran runt och under så sprängs resterande del i ett slag. Kan ej portalas (träportal)."
+    },
+    {
+      "name": "Surtling Core",
+      "biome": "Black Forest",
+      "source": "Burial Chambers (på piedestaler) samt droppas av Surtlings vid eldgejsrar i Swamp.",
+      "uses": "Charcoal Kiln (5), Smelter (5), Portaler (2 st per portal) och Ward.",
+      "tip": "Gräv ut marken runt en Surtling-gejser i Swamp ner till vattennivå → gratis AFK-farm på Surtling Cores + Coal!"
+    },
+    {
+      "name": "Troll Hide",
+      "biome": "Black Forest",
+      "source": "Trolls i Black Forest och Troll Caves (5 st per troll).",
+      "uses": "Troll Armor-setet (+15 Sneak, noll rörelseavdrag — låter dig skippa Bronze Armor helt!).",
+      "tip": "Trolls är svaga mot Pierce (båge/spjut/kniv-parry) och tunga i svängarna."
+    },
+    {
+      "name": "Ancient Seed",
+      "biome": "Black Forest",
+      "source": "Greydwarf Brutes, Greydwarf Shamans samt förstörda Greydwarf Nests (lila spawners).",
+      "uses": "3× Ancient Seed kallar fram bossen The Elder.",
+      "tip": "Slå sönder en lila Greydwarf-spawner — den droppar nästan alltid 1 Ancient Seed garanterat."
+    },
+    {
+      "name": "Thistle",
+      "biome": "Black Forest",
+      "source": "Blålysande blommor på marken i Black Forest och Swamp.",
+      "uses": "Sausages, Poison Resistance Mead, Frost Resistance Mead, Blood Pudding.",
+      "tip": "Enklast att se på natten! Plocka ALLTID varje gång du springer förbi — går åt i mängder."
+    },
+    {
+      "name": "Greydwarf Eye",
+      "biome": "Black Forest",
+      "source": "Alla Greydwarfs (vanliga, Brute, Shaman).",
+      "uses": "Portaler (10 st), Stone Portals (10 st), Eyescream (65 Stam i Mountains) och Ward.",
+      "tip": "Släng inte alla stackar — Eyescream och Stone Portals i late-game sväljer hundratals ögon."
+    },
+    {
+      "name": "Scrap Iron",
+      "biome": "Swamp",
+      "source": "Muddy Scrap Piles & kistor inne i Sunken Crypts (kräver Swamp Key), samt Oozers (liten chans) och nedgrävda högar (Wishbone).",
+      "uses": "Iron Mace, Buckler, Pickaxe, Longship, Drakkar, Padded Armor, Stonecutter, förstärkta balkar.",
+      "tip": "Behövs från Swamp ända till Ashlands! Ställ en kista på krypttaket som lastdepå innan du bär till Longship."
+    },
+    {
+      "name": "Entrails",
+      "biome": "Swamp",
+      "source": "Draugr och Draugr Elite (samt Draugr-byar i Meadows).",
+      "uses": "Sausages (55 HP — ger 4 st per craft! Bästa prisvärda HP-maten genom Swamp & Mountains).",
+      "tip": "Kombinera med Thistle och Boar Meat; Sausages är extremt lätta att massproducera."
+    },
+    {
+      "name": "Bloodbag",
+      "biome": "Swamp",
+      "source": "Leeches i Swamp-vattnet.",
+      "uses": "Medium Healing Mead, Frost Resistance Mead, Black Soup och Blood Pudding (75 Stam i Plains).",
+      "tip": "Stå på kanten av vattnet och använd Iron Mace eller Stagbreaker/Atgeir för säker Bloodbag-farmning."
+    },
+    {
+      "name": "Chain",
+      "biome": "Swamp",
+      "source": "Kistor i Sunken Crypts samt droppas garanterat (1 st) av Wraiths i Swamp på natten!",
+      "uses": "Forge Bellows, Blackmetal Shield, Silver Shield, Brazier, smedjeuppgraderingar.",
+      "tip": "Behöver du Chain snabbt? Gå ut i Swamp på natten och jaga flygande Wraiths — 100 % drop!"
+    },
+    {
+      "name": "Root",
+      "biome": "Swamp",
+      "source": "Abominations i Swamp (5 st per Abomination).",
+      "uses": "Root Armor — särskilt Root Harnesk (Pierce Resistance: S-tier ända in i Plains & Mistlands!).",
+      "tip": "Abominations är svaga mot Fire & Slash; lura dem över en Surtling-eldgejser så dör de på sekunder."
+    },
+    {
+      "name": "Guck",
+      "biome": "Swamp",
+      "source": "Grönlysande säckar högt upp på oförstörbara träskträd (hackas med Pickaxe via enkel byggstege).",
+      "uses": "Draugr Fang (båge i Mountains), Green-burning Iron Torches.",
+      "tip": "Du behöver 10 Guck till Draugr Fang (+ mer för uppgradering) — ta 20 st direkt när du ändå bygger en trappa."
+    },
+    {
+      "name": "Withered Bone",
+      "biome": "Swamp",
+      "source": "Muddy Scrap Piles och kistor i Sunken Crypts (samt nedgrävda högar med Wishbone).",
+      "uses": "10× Withered Bone kallar fram bossen Bonemass.",
+      "tip": "En enda välfylld Sunken Crypt ger ofta alla 10 Withered Bones du behöver."
+    },
+    {
+      "name": "Turnip Seeds",
+      "biome": "Swamp",
+      "source": "Små gula blommor utspridda på fast mark i Swamp (ovanliga!).",
+      "uses": "Spice Rack (Cauldron nivå 2!) + Turnip Stew (55 Stam) + Black Soup.",
+      "tip": "Högsta prio att hitta i Swamp! Odla upp första fröna till nya fröplantor (Seed Turnips) innan du lagar mat av dem."
+    },
+    {
+      "name": "Ooze",
+      "biome": "Swamp",
+      "source": "Blobs och Oozers i Swamp.",
+      "uses": "Ooze Bombs (grymma i Infested Mines i Mistlands!), Poison Arrows.",
+      "tip": "Spara Ooze! Ooze Bombs skadar genom väggar och dörrar i Mistlands Infested Mines utan att du öppnar rummet."
+    },
+    {
+      "name": "Silver Ore",
+      "biome": "Mountains",
+      "source": "Nedgrävda stjärnformade ådror på höga berg (hittas med Wishbone, kräver Iron Pickaxe).",
+      "uses": "Frostner, Draugr Fang, Wolf Cape, Silver Sword/Shield, Scythe (med Bog Witch-skaft).",
+      "tip": "Gräv ut HELA silverådran utan att den nuddar marken → ett slag spränger hela ådran! Knuffa ner en vagn från toppen för snabb leverans."
+    },
+    {
+      "name": "Freeze Gland",
+      "biome": "Mountains",
+      "source": "Drakes (flygande isdrakar) i Mountains.",
+      "uses": "Frostner (5 st), Frost Arrows, Eyescream (65 Stam) och Frost-mjöd/vapen.",
+      "tip": "Skjut ner varje Drake du ser — Freeze Glands går åt till både Frostner, Eyescream och Frost Arrows inför Ashlands."
+    },
+    {
+      "name": "Fenris Hair & Claw",
+      "biome": "Mountains",
+      "source": "Hårknippen på väggar/golv i Frost Caves (hugg ner dem) samt Ulvs/Cultists.",
+      "uses": "Fenris Armor (+9 % rörelsehastighet + Fire Resistance) och Flesh Rippers.",
+      "tip": "Glöm inte kolla efter Cultist Trophy (krävs till Fenris Hood) och röda jutegardiner (Red Jute) i grottorna!"
+    },
+    {
+      "name": "Wolf Fang & Wolf Pelt",
+      "biome": "Mountains",
+      "source": "Wolves (vargar) i Mountains.",
+      "uses": "Wolf Fur Cape (permanent Frost Resistance!), Fang Spear, Wolf Armor, Fenris Armor.",
+      "tip": "Du behöver bara 6 Pelts + 4 Silver + 1 Wolf Trophy för Wolf Fur Cape — crafta den först i Mountains!"
+    },
+    {
+      "name": "Onion Seeds",
+      "biome": "Mountains",
+      "source": "Träkistor i övergivna stugor och stentorn i Mountains.",
+      "uses": "Onion Soup (60 Stam), Wolf Skewer (65 HP), Scorching Medley (Ashlands!).",
+      "tip": "Samma gyllene regel: plantera första skörden som Seed Onions tills du har 30–50 lökar."
+    },
+    {
+      "name": "Obsidian",
+      "biome": "Mountains",
+      "source": "Blanksvarta block högt upp på bergssluttningar (kräver Iron Pickaxe).",
+      "uses": "Obsidian Arrows, Frost Arrows, Poison Arrows och Tool Shelf (Workbench-uppgradering).",
+      "tip": "Obsidian KAN portalas genom vanliga träportaler! Perfekt att ta med hem direkt."
+    },
+    {
+      "name": "Crystal",
+      "biome": "Mountains",
+      "source": "Stone Golems (8–12 st) samt stora kristaller inne i Frost Caves (mycket snabbare & säkrare!).",
+      "uses": "Crystal Wall (glasfönster), Crystal Battleaxe.",
+      "tip": "Hugg kristallerna i Frost Caves istället för att slåss med Stone Golems."
+    },
+    {
+      "name": "Dragon Egg",
+      "biome": "Mountains",
+      "source": "Lila glödande bon på bergstoppar i Mountains (respawnar efter ~8 timmar).",
+      "uses": "3× Dragon Egg kallar fram bossen Moder.",
+      "tip": "Väger 200 st och kan ej gå genom träportal — markera alla bon nära Moders altare på kartan."
+    },
+    {
+      "name": "Black Metal Scrap",
+      "biome": "Plains",
+      "source": "Fulings, Fuling Berserkers, Fuling Shamans samt kistor i Fuling-byar.",
+      "uses": "Smälts i Blast Furnace → Black Metal Pickaxe (krävs i Mistlands/Deep North!), Blackmetal-vapen/sköld och stora kistor (32 slots).",
+      "tip": "Plundra 1–2 Fuling-byar så har du Black Metal för halva spelet — använd gärna Frostner eller Atgeir."
+    },
+    {
+      "name": "Tar",
+      "biome": "Plains",
+      "source": "Tar Pits i Plains (efter att du dränerat tjäran med hacka) samt Growths.",
+      "uses": "Darkwood-byggdelar, Hot Tub (ger +2 Comfort!), stora möbler och tak.",
+      "tip": "Gräv ett utloppsdike från lägsta sidan av Tar Pit så rinner tjäran bort och 20–40 Tar ligger fritt att plocka."
+    },
+    {
+      "name": "Needle",
+      "biome": "Plains",
+      "source": "Deathsquitos i Plains (100 % drop).",
+      "uses": "Needle Arrows (hög fysisk pilskada!) och Porcupine (Mace).",
+      "tip": "Håll upp skölden när de dyker mot dig, blocka en gång och slå direkt — de har bara 10 HP!"
+    },
+    {
+      "name": "Cloudberry",
+      "biome": "Plains",
+      "source": "Växer överallt på marken i Plains (gula hjortronbuskar).",
+      "uses": "Lox Meat Pie, Plains-mjöd, samt foder för att tämja Lox.",
+      "tip": "Gratis och rikligt — plocka alltid när du springer över slätterna."
+    },
+    {
+      "name": "Flax & Barley",
+      "biome": "Plains",
+      "source": "Plundras från små åkrar i Fuling-byar i Plains.",
+      "uses": "Flax → Spinning Wheel → Linen Thread (Padded Armor & vapen). Barley → Windmill → Barley Flour (Bread, Lox Pie, Fire Resistance Wine, Piquant Pie!).",
+      "tip": "Växer ENDAST i Plains-jord! Odla upp en stor åker direkt — Barley Flour behövs ända in i Ashlands."
+    },
+    {
+      "name": "Lox Pelt & Lox Meat",
+      "biome": "Plains",
+      "source": "Lox-hjordar i Plains.",
+      "uses": "Lox Cape (Frost Resistance), Lox Rug (Comfort), Lox Meat Pie (75 HP).",
+      "tip": "Lox är svaga mot Pierce & Fire (och saktas ner av Frost) men resistenta mot Blunt & Slash!"
+    },
+    {
+      "name": "Fuling Totem",
+      "biome": "Plains",
+      "source": "Fuling-byar (ofta vid elden/altaret), stenvakttorn och ibland Fuling Berserkers.",
+      "uses": "5× Fuling Totem kallar fram bossen Yagluth.",
+      "tip": "Lyser grönt i mörkret — lättare att spana efter på kvällen i Fuling-läger."
+    },
+    {
+      "name": "Black Marble",
+      "biome": "Mistlands",
+      "source": "Jätteskelett (Giant Remains) och Dvergr-ruiner i Mistlands (kräver Black Metal Pickaxe).",
+      "uses": "Black Forge, Galdr Table, Eitr Refinery, Mortar & Pestle, Ceramic Plate (till Drakkar!) och brandsäkra byggnader.",
+      "tip": "Hugg jättarnas bröstkorg och skalle — inne i skallen ligger dessutom högvärdig Soft Tissue!"
+    },
+    {
+      "name": "Soft Tissue",
+      "biome": "Mistlands",
+      "source": "Inuti Jätteskallar (Petrified Bone-huvuden) i Mistlands samt lådor vid Dvergr-utgrävningar.",
+      "uses": "Stoppas i Eitr Refinery ihop med Sap → Refined Eitr (krävs för ALL magi, Feather Cape, Grappling Hook och Mistlands-gear!).",
+      "tip": "Bär Wishbone i Mistlands om du letar skallar? Nej, Wishbone pingar inte skallar — håll utkik efter enorma revben och svärd i dimman."
+    },
+    {
+      "name": "Black Core",
+      "biome": "Mistlands",
+      "source": "Inne i Infested Mines i Mistlands (bakom hemliga stendörrar med blå runor!).",
+      "uses": "Black Forge (5), Galdr Table (5), Eitr Refinery (5) och Shield Generator (1 i Ashlands).",
+      "tip": "Du behöver 15 st totalt för att ha alla 3 stationer uppe samtidigt — men du kan riva/återvinna 5 kärnor mellan dem i nödfall!"
+    },
+    {
+      "name": "Royal Jelly",
+      "biome": "Mistlands",
+      "source": "Gula geléhögar inne i Infested Mines samt Queen-arenan (respawnar ibland i minor).",
+      "uses": "Seeker Aspic (85 Eitr!), Major Healing Mead, Lingering Stamina/Eitr Mead.",
+      "tip": "Skörda ALL Royal Jelly du ser i minor — den är flaskhalsen för topptier-Eitr och Major Healing."
+    },
+    {
+      "name": "Sap",
+      "biome": "Mistlands",
+      "source": "Sätt en Dvergr Extractor (hittas i Dvergr-läger) på glödande gröna Yggdrasil-rötter i Mistlands.",
+      "uses": "Refined Eitr, Lingering-mjöd, Marinated Greens & Sparkling Shroomshake (Ashlands-magi!).",
+      "tip": "Sätt 2–3 Extractors nära en portal — rötterna fylls på igen efter en stund."
+    },
+    {
+      "name": "Scale Hide",
+      "biome": "Mistlands",
+      "source": "Hares (harar) i Mistlands.",
+      "uses": "Feather Cape, Carapace Armor, Eitr-Weave och Misthare Supreme (85 HP).",
+      "tip": "Harar springer blixtsnabbt — använd Staff of Embers, Ooze Bombs, spjut eller snipa dem på håll när de stannar."
+    },
+    {
+      "name": "Carapace & Mandible",
+      "biome": "Mistlands",
+      "source": "Carapace: Seekers & Seeker Soldiers. Mandible: ENBART Seeker Soldiers!",
+      "uses": "Carapace Armor/Shield/Spear/Arrows, Arbalest och Grappling Hook (4× Mandible i 1.0!).",
+      "tip": "Seeker Soldiers har svag punkt på bakdelen — dodga stamparna eller skjut med Frost/Magi."
+    },
+    {
+      "name": "Refined Eitr",
+      "biome": "Mistlands",
+      "source": "Tillverkas i Eitr Refinery av 1× Sap + 1× Soft Tissue.",
+      "uses": "Feather Cape, alla Mistlands-stavar, Mistwalker, Arbalest, Grappling Hook (10 st), Shield Generator.",
+      "tip": "VARNING: Färdig Refined Eitr som ligger på marken skjuter gröna blixtar som förstör träbyggnader! Bygg Eitr Refinery inuti en Black Marble-bur."
+    },
+    {
+      "name": "Hook (1.0)",
+      "biome": "Mistlands",
+      "source": "Dvergr-skattkistor och Infested Mines i Mistlands (tillagt i Valheim 1.0).",
+      "uses": "Craftas med 10 Yggdrasil Wood + 10 Refined Eitr + 4 Mandibles vid Black Forge → Grappling Hook!",
+      "tip": "Skaffa Grappling Hook innan Deep North — gör klättring i både Mistlands och arktiska klyftor mångdubbelt smidigare."
+    },
+    {
+      "name": "Yggdrasil Wood",
+      "biome": "Mistlands",
+      "source": "Yggdrasil Shoots (träd i Mistlands — kräver Blackmetal Axe!).",
+      "uses": "Drakkar (25 st), Mistlands-vapen, Grappling Hook och verktyg.",
+      "tip": "Tänk på att ta med Blackmetal Axe innan du kliver in i Mistlands — Iron Axe kan inte hugga Yggdrasil-träd."
+    },
+    {
+      "name": "Jotun Puffs & Magecap",
+      "biome": "Mistlands",
+      "source": "Gula (Jotun Puffs) och blå (Magecap) svampar i Mistlands — kan odlas i Mistlands-jord!",
+      "uses": "Salad, Mushroom Omelette, Yggdrasil Porridge, Marinated Greens, Scorching Medley.",
+      "tip": "Ger 3 nya svampar per planterad svamp vid skörd! Plantera de första 10–15 du hittar direkt på en skyddad Mistlands-plätt."
+    },
+    {
+      "name": "Sealbreaker Fragment",
+      "biome": "Mistlands",
+      "source": "Inne i Infested Mines i Mistlands (glöder svagt på bord och i hemliga rum).",
+      "uses": "9× Fragments craftas vid Galdr Table till 1× Sealbreaker (öppnar The Queens citadell).",
+      "tip": "Kolla alltid efter hemliga blårunade dörrar i minor — där gömmer sig ofta både Black Cores och Fragments."
+    },
+    {
+      "name": "Flametal Ore",
+      "biome": "Ashlands",
+      "source": "Kistor i Charred Fortresses (snabbast & säkrast!) samt lavapelare som sjunker när du hackar (kräver Basalt Bombs).",
+      "uses": "Smälts i Blast Furnace → Flametal Armor, alla Ashlands-vapen, Catapult och Battering Ram.",
+      "tip": "Plundra 3–4 Charred Fortresses så får du tonvis med Flametal utan att riskera att brinna upp i lavan."
+    },
+    {
+      "name": "Molten Core",
+      "biome": "Ashlands",
+      "source": "Putrid Holes (Morgen-grottor) samt kistor inne i Charred Fortresses.",
+      "uses": "Stone Portal (2 st — portalar METALLER!) och basuppgraderingar.",
+      "tip": "Dina första 4 Molten Cores ska ALLTID gå till två Stone Portals (en hemma, en i fält)."
+    },
+    {
+      "name": "Grausten",
+      "biome": "Ashlands",
+      "source": "Överallt i Ashlands (stenar, ruiner, klippor och pelare).",
+      "uses": "Stone Portal (30 st), brandsäkra bunkrar, valv och byggnader i Ashlands.",
+      "tip": "Ersätter vanlig sten i Ashlands och brinner inte — använd Grausten till din strandbas."
+    },
+    {
+      "name": "Asksvin Hide & Asksvin Tail",
+      "biome": "Ashlands",
+      "source": "Asksvin (eldödlor) i Ashlands — kan även tämjas och födas upp på Vineberries/Smoke Puffs!",
+      "uses": "Hide: Asksvin Armor & Ashen Cape. Tail: Piquant Pie (105 HP), Mashed Meat (100 HP), Fiery Svinstew (95 HP).",
+      "tip": "En liten Asksvin-farm i en säker Grausten-hage ger dig obegränsat med Ashlands bästa HP-mat!"
+    },
+    {
+      "name": "Morgen Sinew & Heart",
+      "biome": "Ashlands",
+      "source": "Morgens i Putrid Holes och ute på askfälten.",
+      "uses": "Bågar, hög-tier Ashlands-vapen och Major/Lingering-utrustning.",
+      "tip": "Rulla åt sidan när Morgen rullar ihop sig — parera slagen och använd Frost/Lightning."
+    },
+    {
+      "name": "Charred Bone",
+      "biome": "Ashlands",
+      "source": "Alla Charred-fiender (Twitcher, Marksman, Warrior, Warlock).",
+      "uses": "Charred Arrows/Bolts, Ashlands-vapen, Catapult-ammunition och dekoration.",
+      "tip": "Finns i överflöd — spara några stackar till pilar och bultar."
+    },
+    {
+      "name": "Celestial Feather",
+      "biome": "Ashlands",
+      "source": "Fallen Valkyrie (flygande miniboss i Ashlands).",
+      "uses": "Charred/Frost-pilar, Embla-magiset och hög-tier bultar.",
+      "tip": "Skjut ner Fallen Valkyries med Frost Arrows/Arbalest/Staff of Frost och ha Fire Resistance uppe."
+    },
+    {
+      "name": "Gemstones (Bloodstone / Jade / Iolite)",
+      "biome": "Ashlands",
+      "source": "Skattkistor inne i Charred Fortresses i Ashlands.",
+      "uses": "Uppgraderar Flametal-vapen vid Black Forge: Bloodstone (+skada vid låg HP), Jade (gift + root-CC!), Iolite (Chain Lightning!).",
+      "tip": "Iolite (Storm/Blixt) och Jade (Primal/Root) är universellt starkast i både Ashlands och tidiga Deep North."
+    },
+    {
+      "name": "Bell Fragment",
+      "biome": "Ashlands",
+      "source": "Slå sönder klockaltaret inne i centraltornet på Charred Fortresses (2–4 st per fästning).",
+      "uses": "3× Fragments = 1× Bell (Black Forge). Totalt 9× Fragments (3 Bells) kallar fram Fader!",
+      "tip": "Bell Fragments KAN portalas även genom vanliga träportaler."
+    },
+    {
+      "name": "Vineberry Cluster, Fiddlehead & Smoke Puff",
+      "biome": "Ashlands",
+      "source": "Vineberries: på ruinväggar (ger även frön att odla på egna väggar!). Fiddlehead & Smoke Puff: växer på marken i Ashlands.",
+      "uses": "Piquant Pie, Roasted Crust Pie, Scorching Medley, Marinated Greens, Sparkling Shroomshake.",
+      "tip": "Plantera Ashvine Seeds hemma mot en stenmur så slipper du samla Vineberries i strid!"
+    },
+    {
+      "name": "Kindled Ribs (tidigare Fader Relic)",
+      "biome": "Ashlands",
+      "source": "Droppas av Ashlands-bossen Fader (5 st per kill).",
+      "uses": "Bygger Eternal Pyre (vid Stonecutter) → lockar Embers som används till Ember Charges i Deep North (1.0)!",
+      "tip": "Nödvändig nyckel mellan Ashlands och Deep Norths Bloodgold-progression."
+    },
+    {
+      "name": "Frostcore",
+      "biome": "Deep North",
+      "source": "Winding Tunnels-dungeons i Deep North (droppas av Fryslings och Frost Cave Hangers).",
+      "uses": "Bygger Frigid Kiln och Frost Foundry — basstationerna för ALL Deep North-utrustning!",
+      "tip": "Prioritera en Winding Tunnel direkt vid ankomst till Deep North så du får igång smidet."
+    },
+    {
+      "name": "Ice & Liquid Frost",
+      "biome": "Deep North",
+      "source": "Ice bryts ute i Deep North med Black Metal Pickaxe; omvandlas i Frigid Kiln till Liquid Frost.",
+      "uses": "Bränsle i Frost Foundry för att härda gjutformar (Moulds) till Deep North-vapen, rustningar och nycklar. Även i Seal Meat Soup.",
+      "tip": "Sätt upp Frigid Kiln + Frost Foundry bredvid en Stone Portal så du snabbt kan fylla på Ice."
+    },
+    {
+      "name": "Bloodgold (via Petrified Tissue)",
+      "biome": "Deep North",
+      "source": "Besegra Gammeltrolls → kasta Ember Charge på statyn → Petrified Tissue → smält med Coal i Blast Furnace → Bloodgold!",
+      "uses": "Alla Deep North-vapen (Nord-serien), rustningar (Protector/Vanguard/Caller) samt Intricate Keys.",
+      "tip": "Kan INTE gå genom vanliga träportaler — använd Stone Portal! Vanlig pickaxe biter inte på Gammeltroll-statyer."
+    },
+    {
+      "name": "Ember Charge",
+      "biome": "Deep North",
+      "source": "Craftas av Embers (från Eternal Pyre med Faders Kindled Ribs) + Seal Pelts.",
+      "uses": "Spränger förstenade Gammeltrolls till Petrified Tissue (som smälts till Bloodgold).",
+      "tip": "Ha alltid en bunt Ember Charges i packningen när du patrullerar Deep North efter Gammeltrolls."
+    },
+    {
+      "name": "Seal Blubber & Seal Pelt",
+      "biome": "Deep North",
+      "source": "Sälar längs Deep Norths iskuster.",
+      "uses": "Seal Pelt krävs till Ember Charges; Seal Blubber används i Seal Meat Soup (110 HP!) och Baked Poteitr (100 Eitr).",
+      "tip": "Lättsam kustfarmning — skaffa en rejäl hög Pelts tidigt så du aldrig står utan Ember Charges."
+    },
+    {
+      "name": "Moose Meat",
+      "biome": "Deep North",
+      "source": "Älgar (Moose) i Deep North (tåliga med hög HP!).",
+      "uses": "Meat In Bread (110 HP), Smoked Moose Meat (105 HP), Meatballs & Poteitr (105 Eitr), Oven Pancake (105 Eitr).",
+      "tip": "Ryggraden i Deep Norths 1.0-mat — både topp-HP och topp-Eitr kräver Moose Meat."
+    },
+    {
+      "name": "Kale, Oats & Poteitr",
+      "biome": "Deep North",
+      "source": "Deep North-grödor (samlas i biomen/byar och odlas för slutspelsmat; Lingonberries plockas vilt).",
+      "uses": "Oat Flour, Oat Milk, Oatmeal (115 Stam + 85 Eitr!), Meat In Bread (110 HP), Seal Meat Soup, Poteitr-rätter.",
+      "tip": "Oatmeal ger både 115 Stamina OCH 85 Eitr — sjukt bra hybridmat i slutstriden!"
+    },
+    {
+      "name": "Intricate Key Mould & Elaking Hair",
+      "biome": "Deep North",
+      "source": "Elakings inne i Winding Tunnels (och ute i djup snö på natten — svaga mot Fire!).",
+      "uses": "Key Mould + Bloodgold + Liquid Frost (Frost Foundry) = Intricate Key som öppnar Mörkhalla-dungeons.",
+      "tip": "Ta med eldvapen (Staff of Embers / Fire Arrows) i Winding Tunnels för att bränna Elakings snabbt."
+    },
+    {
+      "name": "Malicious Blood",
+      "biome": "Deep North",
+      "source": "Krossa Malicious Ice i Mörkhalla-rummen → överlev Jotun Invasion och förstör kärnan.",
+      "uses": "3× Malicious Blood i Strange Bowl inne i Aesir Passage kallar fram slutbossen Kall Fimbulbringer.",
+      "tip": "Säkra en nödflykts-portal utanför Mörkhalla innan du slår sönder Malicious Ice!"
+    },
+    {
+      "name": "Crown Jewel & Sacrificial Blood",
+      "biome": "Deep North",
+      "source": "Droppas av Valheim 1.0:s slutboss Kall Fimbulbringer.",
+      "uses": "Sacrificial Blood avslutar huvudberättelsen vid Sacrificial Stones; Crown Jewel + Bloodgold craftar Crown of Valheim & Royalty-setet.",
+      "tip": "Crown of Valheim / Royalty-setet gör dig i princip osynlig för vanliga fiender — perfekt för lugnt endgame-bygge!"
+    },
+    {
+      "name": "Serpent Scale & Serpent Meat",
+      "biome": "Ocean",
+      "source": "Sea Serpents ute på öppet hav (oftast i storm eller på natten).",
+      "uses": "Serpent Meat → Serpent Stew (80 HP redan i Swamp/Mountains-tid!). Serpent Scales → Serpent Scale Shield (hög block + Pierce Resistance!).",
+      "tip": "Serpent Scales sjunker till botten! Harpunera ormen med Abyssal Harpoon och dra upp den på land innan du dödar den."
+    },
+    {
+      "name": "Chitin",
+      "biome": "Ocean",
+      "source": "Abyssal Barnacles på ryggen av jättelika sköldpaddsöar (Leviathans) ute i Ocean.",
+      "uses": "Abyssal Harpoon (krävs för att dra upp Sea Serpents på land!) samt Abyssal Razor (grym tidig kniv som slår som Silver-tier!).",
+      "tip": "Sköldpaddan börjar skaka efter första slag → 20 sek innan den dyker! Stamina-mat + snabb hackning ger 30–50 Chitin innan du hoppar tillbaka på båten."
+    },
+    {
+      "name": "Bonemaw Tooth & Meat",
+      "biome": "Ocean",
+      "source": "Bonemaw Serpents i det kokande havet runt Ashlands.",
+      "uses": "Bonemaw-kött (bra tidig Ashlands-HP-mat) samt vapen/dekoration.",
+      "tip": "Skjut dem från däcket på din Drakkar — stanna inte i kokande vatten!"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path of Exile 2 — Priskoll &amp; Snabbguide (1.0) | Gaming Wiki</title>
+  <meta name="description" content="Snabb Ctrl+V priskollare för Path of Exile 2 med automatisk Trade-sökning, DPS-räknare, valutaomvandlare, marknadspriser och 70–80 % rare-fusklapp inför Patch 1.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gaming Wiki">
+  <meta property="og:title" content="Path of Exile 2 — Priskoll &amp; Snabbguide (Patch 1.0)">
+  <meta property="og:description" content="Klistra in föremål med Ctrl+V, få direkt riktpris eller färdig PoE 2 Trade-sökning, omvandla Divine/Exalted/Chaos och se 70–80 % rare-fusklappen på en enda skärm.">
+  <meta property="og:url" content="https://gaming.karnehall.com/poe2/">
+  <meta property="og:locale" content="sv_SE">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Path of Exile 2 — Priskoll &amp; Snabbguide (Patch 1.0)">
+  <meta name="twitter:description" content="En-skärms priskollare (Ctrl+V), valutakurser, PoE 2 Trade-länkar och 70–80 % rare-guide.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="poe2.css">
+</head>
+<body class="poe2-cockpit">
+  <div class="poe-app">
+    <!-- Compact Top Bar (~52px) -->
+    <header class="poe-topbar">
+      <div class="poe-topbar-left">
+        <a class="poe-back" href="../">← Alla spel</a>
+        <div class="poe-brand">
+          <span class="poe-brand-title">⚔️ Path of Exile 2</span>
+          <span class="poe-patch-badge">Patch 1.0 · 11 dec</span>
+        </div>
+      </div>
+
+      <nav class="poe-tabs" role="tablist" aria-label="Huvudflikar">
+        <button type="button" class="poe-tab active" role="tab" aria-selected="true" aria-controls="panel-checker" data-tab="checker">💰 Priskoll (Ctrl+V)</button>
+        <button type="button" class="poe-tab" role="tab" aria-selected="false" aria-controls="panel-market" data-tab="market">📊 Valuta &amp; Marknad</button>
+        <button type="button" class="poe-tab" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">🧭 70–80 % Guide &amp; 1.0</button>
+      </nav>
+
+      <div class="poe-topbar-right">
+        <select id="leagueSelect" class="poe-league-select" aria-label="Välj liga">
+          <option value="Conquerors of Wraeclast" selected>Conquerors of Wraeclast (1.0)</option>
+          <option value="Standard">Standard</option>
+          <option value="Hardcore Conquerors of Wraeclast">HC Conquerors of Wraeclast</option>
+          <option value="Hardcore">Hardcore</option>
+        </select>
+        <span id="priceStatusPill" class="poe-status-pill" title="Källa för riktpriser">Priscache · 2026-12-03</span>
+        <button type="button" id="copyPageLinkBtn" class="poe-top-btn" title="Kopiera direktlänk till aktuell flik">📋 Kopiera länk</button>
+      </div>
+    </header>
+
+    <!-- Main Single-Viewport Workspace -->
+    <main class="poe-workspace">
+      <!-- TAB 1: PRISKOLL (CTRL+V) -->
+      <section id="panel-checker" class="poe-tab-panel" role="tabpanel" aria-label="Priskoll">
+        <div class="checker-grid">
+          <!-- Left Column (~38%): Paste + Trade Settings + Mini Converter -->
+          <div class="checker-left">
+            <div class="poe-box paste-box">
+              <div class="box-head">
+                <label for="itemPasteInput" class="box-title">📋 Klistra in föremål</label>
+                <span class="kbd-hint">Ctrl+V var som helst</span>
+              </div>
+              <textarea
+                id="itemPasteInput"
+                class="paste-textarea"
+                spellcheck="false"
+                placeholder="Hovra på föremålet i PoE 2 → tryck Ctrl + C → klicka här (eller tryck Ctrl + V var som helst på sidan!)&#10;&#10;Stöder både Ctrl+C och Ctrl+Alt+C (avancerade mods)."
+              ></textarea>
+              <div class="paste-actions">
+                <button type="button" id="btnPasteClipboard" class="poe-btn-primary">📋 Klistra in</button>
+                <button type="button" id="btnClearInput" class="poe-btn-subtle">✕ Rensa</button>
+                <span class="paste-sep" aria-hidden="true">|</span>
+                <div class="demo-chips" role="group" aria-label="Testexempel">
+                  <button type="button" class="demo-chip" data-demo="divine">Ex: Divine</button>
+                  <button type="button" class="demo-chip" data-demo="unique">Ex: Unique</button>
+                  <button type="button" class="demo-chip" data-demo="rare-weapon">Ex: Rare Vapen</button>
+                  <button type="button" class="demo-chip" data-demo="rare-boots">Ex: Rare Skor</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="poe-box settings-box">
+              <div class="settings-row">
+                <span class="settings-label">Min-roll i Trade-filter:</span>
+                <div class="roll-pills" role="group" aria-label="Min-roll procent">
+                  <button type="button" class="roll-pill" data-roll="0.7">70%</button>
+                  <button type="button" class="roll-pill active" data-roll="0.8">80%</button>
+                  <button type="button" class="roll-pill" data-roll="0.9">90%</button>
+                  <button type="button" class="roll-pill" data-roll="1">Exakt 100%</button>
+                </div>
+              </div>
+              <div class="toggle-grid">
+                <label class="poe-toggle">
+                  <input type="checkbox" id="optOnline" checked>
+                  <span>Online / Instant Buyout</span>
+                </label>
+                <label class="poe-toggle">
+                  <input type="checkbox" id="optMatchBase">
+                  <span>Matcha bas-typ</span>
+                </label>
+                <label class="poe-toggle">
+                  <input type="checkbox" id="optIlvl">
+                  <span>Inkludera Item Level</span>
+                </label>
+                <label class="poe-toggle">
+                  <input type="checkbox" id="optDpsDef" checked>
+                  <span>Inkludera DPS/Defence</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="poe-box converter-box">
+              <div class="box-head">
+                <span class="box-title">💱 Mini-valutaomvandlare</span>
+                <span id="rateSummaryText" class="rate-summary">1 Div = 140 Ex · 42 Chaos</span>
+              </div>
+              <div class="conv-row">
+                <input id="convAmount" type="number" class="conv-input" min="0" step="any" value="1" aria-label="Belopp att omvandla">
+                <select id="convUnit" class="conv-select" aria-label="Välj valuta">
+                  <option value="divine" selected>Divine Orb</option>
+                  <option value="exalted">Exalted Orb</option>
+                  <option value="chaos">Chaos Orb</option>
+                </select>
+                <div id="convResult" class="conv-result" aria-live="polite">
+                  <span class="conv-pill"><strong>140</strong> Ex</span>
+                  <span class="conv-pill"><strong>42</strong> Chaos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (~62%): Parsed Item Result Card -->
+          <div class="checker-right">
+            <div class="poe-box result-box">
+              <!-- Empty State -->
+              <div id="emptyResultState" class="empty-state">
+                <div class="empty-hero">
+                  <span class="empty-kicker">SNABB PRISKOLL UTAN OVERLAY</span>
+                  <h1>Klistra in ett PoE 2-föremål direkt med <code>Ctrl + V</code></h1>
+                  <p>Få direkt riktpris för valuta, runes, fragments och uniques — eller automatiska 70–80 %-filter redo för officiella PoE 2 Trade på ett klick.</p>
+                </div>
+
+                <div class="empty-steps">
+                  <div class="empty-step">
+                    <span class="step-num">1</span>
+                    <div>
+                      <strong>Hovra &amp; tryck Ctrl + C</strong>
+                      <p>Håll muspekaren över föremålet i Path of Exile 2 och kopiera texten.</p>
+                    </div>
+                  </div>
+                  <div class="empty-step">
+                    <span class="step-num">2</span>
+                    <div>
+                      <strong>Tryck Ctrl + V här</strong>
+                      <p>Fungerar var som helst i denna flik — rutan behöver inte ens vara markerad.</p>
+                    </div>
+                  </div>
+                  <div class="empty-step">
+                    <span class="step-num">3</span>
+                    <div>
+                      <strong>Se värde eller öppna Trade</strong>
+                      <p>Kolla riktpris / DPS direkt eller justera kryssrutor och sök på PoE 2 Trade.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="empty-tips">
+                  <div class="empty-tip-card">
+                    <strong>💡 Ctrl+C vs Ctrl+Alt+C</strong>
+                    <p>Båda formaten funkar! <code>Ctrl+C</code> är snabbast, medan <code>Ctrl+Alt+C</code> även visar Tier-etiketter (t.ex. <code>T1</code>) i modlistan.</p>
+                  </div>
+                  <div class="empty-tip-card">
+                    <strong>🧪 Testa direkt utan att ha spelet igång</strong>
+                    <p>Klicka på <code>Ex: Divine</code>, <code>Ex: Unique</code>, <code>Ex: Rare Vapen</code> eller <code>Ex: Rare Skor</code> till vänster för att se alla funktioner live.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parsed Item State -->
+              <div id="parsedResultState" class="parsed-state hidden">
+                <div id="itemHeader" class="item-header" data-rarity="normal"></div>
+                <div id="priceVerdictBanner" class="verdict-banner"></div>
+                <div id="combatStatsStrip" class="combat-strip hidden"></div>
+
+                <div class="mods-section">
+                  <div class="mods-section-head">
+                    <span id="modsSummaryLabel" class="mods-summary">Modifiers</span>
+                    <div class="mods-bulk-btns">
+                      <button type="button" id="btnCheckAllMapped" class="poe-mini-btn">Markera mappade</button>
+                      <button type="button" id="btnUncheckAllMods" class="poe-mini-btn">Avmarkera alla</button>
+                    </div>
+                  </div>
+                  <div id="modsList" class="mods-list"></div>
+                </div>
+
+                <div class="result-actions">
+                  <a id="btnOpenTrade" class="poe-trade-cta" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast" target="_blank" rel="noopener noreferrer">🔍 Sök på PoE 2 Trade →</a>
+                  <a id="btnOpenScout" class="poe-sec-btn" href="https://poe2scout.com/" target="_blank" rel="noopener noreferrer">📊 Kolla på poe2scout</a>
+                  <a id="btnOpenNinja" class="poe-sec-btn" href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener noreferrer">📈 Kolla på poe.ninja</a>
+                  <button type="button" id="btnCopyTradeUrl" class="poe-sec-btn">📋 Kopiera Trade-länk</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VALUTA & MARKNAD -->
+      <section id="panel-market" class="poe-tab-panel hidden" role="tabpanel" aria-label="Valuta och Marknad">
+        <div class="market-layout">
+          <div class="poe-box market-toolbar">
+            <input type="search" id="marketSearch" class="poe-search" placeholder="Sök valuta, runes, soul cores, fragments, uniques..." aria-label="Sök i marknadstabellen">
+            <div class="cat-pills" role="group" aria-label="Filtrera kategori">
+              <button type="button" class="cat-pill active" data-cat="all">Alla</button>
+              <button type="button" class="cat-pill" data-cat="Currency">Currency</button>
+              <button type="button" class="cat-pill" data-cat="Runes & Soul Cores">Runes &amp; Soul Cores</button>
+              <button type="button" class="cat-pill" data-cat="Fragments & Distilled">Fragments &amp; Distilled</button>
+              <button type="button" class="cat-pill" data-cat="Uniques">Uniques</button>
+            </div>
+            <select id="marketSort" class="poe-select" aria-label="Sortering">
+              <option value="price-desc" selected>Pris: Högst först</option>
+              <option value="price-asc">Pris: Lägst först</option>
+              <option value="name-asc">Namn: A–Ö</option>
+            </select>
+            <button type="button" id="btnFetchLive" class="poe-btn-primary">🔄 Försök hämta live-priser</button>
+          </div>
+
+          <div class="market-meta-strip">
+            <span id="marketSourceNote">Laddar riktvärden...</span>
+            <span id="marketCountBadge" class="market-count-badge">0 föremål</span>
+          </div>
+
+          <div class="poe-box market-table-wrap">
+            <table id="marketTable" class="market-table">
+              <thead>
+                <tr>
+                  <th>Föremål</th>
+                  <th>Kategori</th>
+                  <th>Nivå</th>
+                  <th class="num-col">Exalted</th>
+                  <th class="num-col">Divine</th>
+                  <th>Snabbtips</th>
+                  <th class="act-col">Åtgärd</th>
+                </tr>
+              </thead>
+              <tbody id="marketTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 70–80 % GUIDE & 1.0 -->
+      <section id="panel-guide" class="poe-tab-panel hidden" role="tabpanel" aria-label="70 till 80 procent guide och Patch 1.0">
+        <div class="guide-grid">
+          <!-- Column 1: Rare Cheat Sheet -->
+          <div class="poe-box guide-col">
+            <div class="guide-col-head">
+              <div>
+                <h2>🧭 Snabb Rare-fusklapp</h2>
+                <p>Vad gör ett Rare faktiskt värt att priskolla?</p>
+              </div>
+            </div>
+            <div id="rareSlotTabs" class="slot-pills" role="tablist" aria-label="Välj utrustningstyp"></div>
+            <div id="rareSlotContent" class="guide-scroll-body"></div>
+            <div class="guide-golden-rule">
+              <strong>70–80 %-regeln:</strong> Sök aldrig på 100 % exakta rolls. Kryssa i dina 3–4 starkaste stats på <code>80%</code> så ser du direkt det verkliga golvpriset på Trade.
+            </div>
+          </div>
+
+          <!-- Column 2: Patch 1.0 & Checklist -->
+          <div class="poe-box guide-col">
+            <div class="guide-col-head">
+              <div>
+                <h2 id="patchTitle">🔥 Patch 1.0 — Conquerors of Wraeclast</h2>
+                <p>Snabböversikt inför släppet &amp; din personliga checklista</p>
+              </div>
+              <span id="patchDateBadge" class="poe-patch-badge">11 dec</span>
+            </div>
+
+            <div class="guide-scroll-body">
+              <ul id="patchHighlights" class="patch-highlights"></ul>
+
+              <div class="checklist-box">
+                <div class="checklist-head">
+                  <span class="checklist-title">✅ Ligastarts-checklista</span>
+                  <div class="checklist-meta">
+                    <span id="checkProgressLabel" class="check-progress-text">0 / 7</span>
+                    <button type="button" id="btnResetChecks" class="poe-mini-btn">Återställ</button>
+                  </div>
+                </div>
+                <div class="check-bar-wrap">
+                  <div id="checkProgressFill" class="check-bar-fill"></div>
+                </div>
+                <ul id="patchChecklist" class="checklist-items"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Tools & Overlays -->
+          <div class="poe-box guide-col">
+            <div class="guide-col-head">
+              <div>
+                <h2>🛠️ Verktyg &amp; Overlays</h2>
+                <p>Bästa komplementen för lootfilter, builds &amp; in-game Ctrl+D</p>
+              </div>
+            </div>
+            <div id="toolsList" class="guide-scroll-body tools-list"></div>
+            <div class="guide-overlay-note">
+              <strong>Webbsida vs Overlay:</strong> Denna sida kräver noll installation och funkar på sekundärskärm via <code>Ctrl+C → Ctrl+V</code>. Kör du mycket solo-mapping i Windowed Fullscreen ger <strong>Exiled Exchange 2</strong> snabb <code>Ctrl+D</code> direkt ovanpå spelet.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slim 1-Line Bottom Footer (~30px) -->
+    <footer class="poe-footer">
+      <span class="poe-footer-disclaimer">Inofficiell fansajt — ej kopplad till eller godkänd av Grinding Gear Games. Path of Exile 2 är ett varumärke tillhörande Grinding Gear Games.</span>
+      <span class="poe-footer-hint">Tips: <code>Ctrl+V</code> var som helst i Priskoll</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="poe2.js"></script>
+</body>
+</html>

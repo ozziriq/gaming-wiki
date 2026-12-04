@@ -1,0 +1,281 @@
+{
+  "version": "1.0",
+  "note": "Verifierade PoE 2 Trade API stat-ID:n för automatisk sökfiltrering.",
+  "stats": [
+    {
+      "id": "explicit.stat_3299347043",
+      "label": "+# to maximum Life",
+      "sv": "Max Life",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to maximum Life$",
+      "weight": 10,
+      "goodMin": 75,
+      "category": "life",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_1050105434",
+      "label": "+# to maximum Mana",
+      "sv": "Max Mana",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to maximum Mana$",
+      "weight": 7,
+      "goodMin": 85,
+      "category": "mana",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3981240776",
+      "label": "+# to Spirit",
+      "sv": "Spirit",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to Spirit$",
+      "weight": 10,
+      "goodMin": 28,
+      "category": "spirit",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3489782002",
+      "label": "+# to maximum Energy Shield",
+      "sv": "Max Energy Shield",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to maximum Energy Shield$",
+      "weight": 8,
+      "goodMin": 50,
+      "category": "es",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2250533757",
+      "label": "#% increased Movement Speed",
+      "sv": "Movement Speed",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Movement Speed$",
+      "weight": 10,
+      "goodMin": 25,
+      "category": "ms",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3372524247",
+      "label": "+#% to Fire Resistance",
+      "sv": "Fire Resistance",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+to Fire Resistance$",
+      "weight": 8,
+      "goodMin": 28,
+      "category": "res",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_4220027924",
+      "label": "+#% to Cold Resistance",
+      "sv": "Cold Resistance",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+to Cold Resistance$",
+      "weight": 8,
+      "goodMin": 28,
+      "category": "res",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_1671376347",
+      "label": "+#% to Lightning Resistance",
+      "sv": "Lightning Resistance",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+to Lightning Resistance$",
+      "weight": 8,
+      "goodMin": 28,
+      "category": "res",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2923486259",
+      "label": "+#% to Chaos Resistance",
+      "sv": "Chaos Resistance",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+to Chaos Resistance$",
+      "weight": 9,
+      "goodMin": 18,
+      "category": "chaos_res",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2901986750",
+      "label": "+#% to all Elemental Resistances",
+      "sv": "All Elemental Resistances",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+to all Elemental Resistances$",
+      "weight": 10,
+      "goodMin": 12,
+      "category": "all_res",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_4080418644",
+      "label": "+# to Strength",
+      "sv": "Strength",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to Strength$",
+      "weight": 6,
+      "goodMin": 22,
+      "category": "attr",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3261801346",
+      "label": "+# to Dexterity",
+      "sv": "Dexterity",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to Dexterity$",
+      "weight": 6,
+      "goodMin": 22,
+      "category": "attr",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_328541901",
+      "label": "+# to Intelligence",
+      "sv": "Intelligence",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to Intelligence$",
+      "weight": 6,
+      "goodMin": 22,
+      "category": "attr",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_1379411836",
+      "label": "+# to all Attributes",
+      "sv": "All Attributes",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)\\s+to all Attributes$",
+      "weight": 9,
+      "goodMin": 12,
+      "category": "all_attr",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3917489142",
+      "label": "#% increased Rarity of Items found",
+      "sv": "Item Rarity",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Rarity of Items found$",
+      "weight": 9,
+      "goodMin": 18,
+      "category": "rarity",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_1509134228",
+      "label": "#% increased Physical Damage",
+      "sv": "Physical Damage %",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Physical Damage$",
+      "weight": 8,
+      "goodMin": 100,
+      "category": "phys",
+      "localWeaponStat": true,
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_210067635",
+      "label": "#% increased Attack Speed",
+      "sv": "Attack Speed",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Attack Speed$",
+      "weight": 9,
+      "goodMin": 14,
+      "category": "as",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2891184298",
+      "label": "#% increased Cast Speed",
+      "sv": "Cast Speed",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Cast Speed$",
+      "weight": 9,
+      "goodMin": 15,
+      "category": "cs",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2974417149",
+      "label": "#% increased Spell Damage",
+      "sv": "Spell Damage",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Spell Damage$",
+      "weight": 8,
+      "goodMin": 70,
+      "category": "spell",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_2375316951",
+      "label": "#% increased Critical Hit Chance",
+      "sv": "Critical Hit Chance",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+increased Critical (?:Hit|Strike) Chance(?: for Spells)?$",
+      "weight": 8,
+      "goodMin": 20,
+      "category": "crit",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_3556824919",
+      "label": "#% increased Critical Damage Bonus",
+      "sv": "Critical Damage Bonus",
+      "pattern": "^\\+?([0-9]+(?:\\.[0-9]+)?)%\\s+(?:increased Critical Damage Bonus|to Global Critical Strike Multiplier)$",
+      "weight": 9,
+      "goodMin": 22,
+      "category": "crit_dmg",
+      "autoCheck": true
+    },
+    {
+      "id": "explicit.stat_124131830",
+      "label": "+# to Level of all Spell Skills",
+      "sv": "+Level Spell Skills",
+      "pattern": "^\\+([0-9]+)\\s+to Level of all Spell Skills$",
+      "weight": 10,
+      "goodMin": 2,
+      "category": "skills",
+      "autoCheck": true
+    }
+  ],
+  "infoHighlights": [
+    {
+      "label": "+Level of Skills",
+      "pattern": "^\\+([0-9]+)\\s+to Level of all .+ Skills$",
+      "goodMin": 2
+    },
+    {
+      "label": "Flat Added Damage",
+      "pattern": "^Adds\\s+([0-9]+)\\s+to\\s+([0-9]+)\\s+(?:Physical|Fire|Cold|Lightning|Chaos)\\s+Damage",
+      "isRange": true,
+      "goodMin": 22
+    },
+    {
+      "label": "Local Base Crit %",
+      "pattern": "^\\+([0-9]+(?:\\.[0-9]+)?)%\\s+to Critical Hit Chance$",
+      "goodMin": 2
+    },
+    {
+      "label": "Extra Damage as Element",
+      "pattern": "^Gain\\s+([0-9]+)%\\s+of Damage as Extra\\s+(?:Fire|Cold|Lightning|Chaos)\\s+Damage$",
+      "goodMin": 15
+    }
+  ],
+  "itemClassToCategory": {
+    "Boots": "armour.boots",
+    "Gloves": "armour.gloves",
+    "Helmets": "armour.helmet",
+    "Body Armours": "armour.chest",
+    "Shields": "armour.shield",
+    "Foci": "armour.focus",
+    "Bucklers": "armour.buckler",
+    "Quivers": "armour.quiver",
+    "Belts": "accessory.belt",
+    "Rings": "accessory.ring",
+    "Amulets": "accessory.amulet",
+    "Bows": "weapon.bow",
+    "Crossbows": "weapon.crossbow",
+    "Wands": "weapon.wand",
+    "Sceptres": "weapon.sceptre",
+    "Staves": "weapon.staff",
+    "Quarterstaves": "weapon.warstaff",
+    "One Hand Maces": "weapon.onemace",
+    "Two Hand Maces": "weapon.twomace",
+    "One Hand Swords": "weapon.onesword",
+    "Two Hand Swords": "weapon.twosword",
+    "One Hand Axes": "weapon.oneaxe",
+    "Two Hand Axes": "weapon.twoaxe",
+    "Daggers": "weapon.dagger",
+    "Claws": "weapon.claw",
+    "Spears": "weapon.spear",
+    "Flails": "weapon.flail",
+    "Jewels": "jewel",
+    "Waystones": "map.waystone"
+  }
+}

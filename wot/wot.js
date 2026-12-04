@@ -974,15 +974,18 @@ const NATION_SVG_MAP = {
     <path d="M3.7,9.0 L4.7,8.0 L5.4,8.7 L4.4,9.7 Z" fill="#facc15" />
   `,
   germany: `
-    <rect width="28" height="18" fill="#991b1b" />
-    <rect width="28" height="3.2" fill="#1e293b" />
-    <rect y="14.8" width="28" height="3.2" fill="#1e293b" />
-    <rect y="3.2" width="28" height="0.7" fill="#e2e8f0" />
-    <rect y="14.1" width="28" height="0.7" fill="#e2e8f0" />
-    <rect x="12.2" y="4.2" width="3.6" height="9.6" fill="#f8fafc" />
-    <rect x="9.2" y="7.2" width="9.6" height="3.6" fill="#f8fafc" />
-    <rect x="12.9" y="4.9" width="2.2" height="8.2" fill="#0f172a" />
-    <rect x="9.9" y="7.9" width="8.2" height="2.2" fill="#0f172a" />
+    <rect width="28" height="18" fill="#b91c1c" />
+    <rect x="8.8" y="0" width="4.8" height="18" fill="#0f172a" />
+    <rect x="0" y="6.6" width="28" height="4.8" fill="#0f172a" />
+    <rect x="9.4" y="0" width="3.6" height="18" fill="#f8fafc" />
+    <rect x="0" y="7.2" width="28" height="3.6" fill="#f8fafc" />
+    <rect x="10.2" y="0" width="2.0" height="18" fill="#0f172a" />
+    <rect x="0" y="8.0" width="28" height="2.0" fill="#0f172a" />
+    <circle cx="11.2" cy="9" r="5.1" fill="#0f172a" />
+    <circle cx="11.2" cy="9" r="4.5" fill="#f8fafc" />
+    <circle cx="11.2" cy="9" r="3.9" fill="none" stroke="#0f172a" stroke-width="0.4" />
+    <path d="M9.6,5.8 L12.8,5.8 Q12.05,7.2 12.05,8.15 Q13.0,8.15 14.4,7.4 L14.4,10.6 Q13.0,9.85 12.05,9.85 Q12.05,10.8 12.8,12.2 L9.6,12.2 Q10.35,10.8 10.35,9.85 Q9.4,9.85 8.0,10.6 L8.0,7.4 Q9.4,8.15 10.35,8.15 Q10.35,7.2 9.6,5.8 Z" fill="#0f172a" />
+    <path d="M10.0,6.25 L12.4,6.25 Q11.8,7.5 11.8,8.4 Q12.7,8.4 13.95,7.8 L13.95,10.2 Q12.7,9.6 11.8,9.6 Q11.8,10.5 12.4,11.75 L10.0,11.75 Q10.6,10.5 10.6,9.6 Q9.7,9.6 8.45,10.2 L8.45,7.8 Q9.7,8.4 10.6,8.4 Q10.6,7.5 10.0,6.25 Z" fill="none" stroke="#f8fafc" stroke-width="0.35" />
   `,
   poland: `
     <rect width="28" height="9" fill="#f8fafc" />

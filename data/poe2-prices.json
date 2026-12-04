@@ -1,0 +1,542 @@
+{
+  "updated": "2026-12-03",
+  "divineToExalted": 140,
+  "divineToChaos": 42,
+  "exaltedToChaos": 0.3,
+  "sourceNote": "Riktvärden (pre-1.0 / Standard-referens — klicka Sök på PoE 2 Trade för exakt dagspris i ligan)",
+  "leagues": [
+    {
+      "id": "Conquerors of Wraeclast",
+      "label": "Conquerors of Wraeclast (1.0)",
+      "poe2scout": "Conquerors of Wraeclast",
+      "default": true
+    },
+    {
+      "id": "Standard",
+      "label": "Standard",
+      "poe2scout": "Standard"
+    },
+    {
+      "id": "Hardcore Conquerors of Wraeclast",
+      "label": "HC Conquerors of Wraeclast",
+      "poe2scout": "Hardcore Conquerors of Wraeclast"
+    },
+    {
+      "id": "Hardcore",
+      "label": "Hardcore",
+      "poe2scout": "Hardcore"
+    }
+  ],
+  "items": [
+    {
+      "name": "Mirror of Kalandra",
+      "category": "Currency",
+      "exalted": 112000,
+      "divine": 800,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Spelets sällsyntaste valuta. Kopierar ett icke-korruptat föremål — dubbelkolla alltid innan handel."
+    },
+    {
+      "name": "Perfect Jeweller's Orb",
+      "category": "Currency",
+      "exalted": 490,
+      "divine": 3.5,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Ger 5 support-sockets (6-link) på en Skill Gem. Hög efterfrågan hela ligan."
+    },
+    {
+      "name": "Divine Orb",
+      "category": "Currency",
+      "exalted": 140,
+      "divine": 1,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Huvudvalutan för dyrare endgame-handel. Kursen mot Exalted stiger ofta under ligans första veckor."
+    },
+    {
+      "name": "Greater Jeweller's Orb",
+      "category": "Currency",
+      "exalted": 18,
+      "divine": 0.13,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Uppgraderar Skill Gems till 4 support-sockets. Säljs snabbt i både styck och bulk."
+    },
+    {
+      "name": "Orb of Annulment",
+      "category": "Currency",
+      "exalted": 16,
+      "divine": 0.11,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Tar bort en slumpvald modifier. Används flitigt av endgame-crafters."
+    },
+    {
+      "name": "Orb of Chance",
+      "category": "Currency",
+      "exalted": 8,
+      "divine": 0.057,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Används för att chansa efter chase-uniques som Astramentis och Headhunter på vita baser."
+    },
+    {
+      "name": "Gemcutter's Prism",
+      "category": "Currency",
+      "exalted": 3.5,
+      "divine": 0.025,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Höjer Quality på Skill Gems. Spara och sälj i bulk via Currency Exchange."
+    },
+    {
+      "name": "Chaos Orb",
+      "category": "Currency",
+      "exalted": 3.3,
+      "divine": 0.024,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Byter ut en slumpmässig modifier på ett Rare-föremål. Stark mellanvaluta i PoE 2."
+    },
+    {
+      "name": "Vaal Orb",
+      "category": "Currency",
+      "exalted": 2,
+      "divine": 0.014,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Korrupterar föremål för extra sockets, implicits eller högre gem-level. Hög omsättning."
+    },
+    {
+      "name": "Glassblower's Bauble",
+      "category": "Currency",
+      "exalted": 1.8,
+      "divine": 0.013,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Höjer Quality på Life- och Mana-flasks. Bra bulk-försäljning."
+    },
+    {
+      "name": "Exalted Orb",
+      "category": "Currency",
+      "exalted": 1,
+      "divine": 0.0071,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Standardvalutan för vardagshandel och för att rulla nya modifiers på utrustning och Waystones."
+    },
+    {
+      "name": "Arcanist's Etcher",
+      "category": "Currency",
+      "exalted": 0.6,
+      "divine": 0.0043,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Quality på Wands, Staves och Sceptres. Lönar sig mest att sälja i större högar."
+    },
+    {
+      "name": "Artificer's Orb",
+      "category": "Currency",
+      "exalted": 0.5,
+      "divine": 0.0036,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Lägger till Rune-sockets på vapen och rustningar. Spara till egna uppgraderingar eller bulk."
+    },
+    {
+      "name": "Orb of Alchemy",
+      "category": "Currency",
+      "exalted": 0.5,
+      "divine": 0.0036,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Gör ett Normal-föremål eller Waystone till Rare. Behåll för att rulla maps."
+    },
+    {
+      "name": "Regal Orb",
+      "category": "Currency",
+      "exalted": 0.35,
+      "divine": 0.0025,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Uppgraderar Magic till Rare. Lågt styckpris — använd själv vid crafting."
+    },
+    {
+      "name": "Lesser Jeweller's Orb",
+      "category": "Currency",
+      "exalted": 0.25,
+      "divine": 0.0018,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Ger 3 support-sockets på en Skill Gem. Vanlig i endgame."
+    },
+    {
+      "name": "Armourer's Scrap",
+      "category": "Currency",
+      "exalted": 0.2,
+      "divine": 0.0014,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Höjer Quality på rustning. Sälj bara i stora stacks."
+    },
+    {
+      "name": "Blacksmith's Whetstone",
+      "category": "Currency",
+      "exalted": 0.2,
+      "divine": 0.0014,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Höjer Quality på vapen. Sälj bara i stora stacks."
+    },
+    {
+      "name": "Soul Core of Azcapa",
+      "category": "Runes & Soul Cores",
+      "exalted": 320,
+      "divine": 2.29,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "+10 % Rarity of Items found i rustning eller +15 Spirit i vapen. Alltid extremt eftertraktad."
+    },
+    {
+      "name": "Soul Core of Zalatl",
+      "category": "Runes & Soul Cores",
+      "exalted": 45,
+      "divine": 0.32,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Ger maximal Mana / Mana-återhämtning. Populär i Archmage- och caster-builds."
+    },
+    {
+      "name": "Soul Core of Citaqualotl",
+      "category": "Runes & Soul Cores",
+      "exalted": 38,
+      "divine": 0.27,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Elemental Damage with Attacks eller All Elemental Resistances i rustning. Lättsåld."
+    },
+    {
+      "name": "Soul Core of Ticaba",
+      "category": "Runes & Soul Cores",
+      "exalted": 26,
+      "divine": 0.19,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Critical Damage Bonus i vapen. Stark för crit-baserade endgame-vapen."
+    },
+    {
+      "name": "Soul Core of Topotante",
+      "category": "Runes & Soul Cores",
+      "exalted": 12,
+      "divine": 0.086,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Elemental Penetration i vapen / Elemental Ailment Threshold i rustning."
+    },
+    {
+      "name": "Iron Rune",
+      "category": "Runes & Soul Cores",
+      "exalted": 1,
+      "divine": 0.0071,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "20 % ökad Physical Damage i vapen eller Armour/Evasion/ES i rustning. Mest använda runan."
+    },
+    {
+      "name": "Storm Rune",
+      "category": "Runes & Soul Cores",
+      "exalted": 0.8,
+      "divine": 0.0057,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Lightning-skada i vapen eller Lightning Resistance i rustning. Behåll för att fixa res-cap."
+    },
+    {
+      "name": "Desert Rune",
+      "category": "Runes & Soul Cores",
+      "exalted": 0.8,
+      "divine": 0.0057,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Fire-skada i vapen eller Fire Resistance i rustning."
+    },
+    {
+      "name": "Glacial Rune",
+      "category": "Runes & Soul Cores",
+      "exalted": 0.8,
+      "divine": 0.0057,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Cold-skada i vapen eller Cold Resistance i rustning."
+    },
+    {
+      "name": "Audience with the King",
+      "category": "Fragments & Distilled",
+      "exalted": 420,
+      "divine": 3,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Öppnar Ritual-bossen King in the Mists (droppar Ingenuity). Alltid dyr!"
+    },
+    {
+      "name": "Distilled Isolation",
+      "category": "Fragments & Distilled",
+      "exalted": 390,
+      "divine": 2.79,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Högsta tier av Distilled Emotions för topp-anoints på amuletter."
+    },
+    {
+      "name": "Simulacrum",
+      "category": "Fragments & Distilled",
+      "exalted": 195,
+      "divine": 1.39,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Endgame Delirium-encounter. Säljs smidigt via Currency Exchange."
+    },
+    {
+      "name": "Distilled Suffering",
+      "category": "Fragments & Distilled",
+      "exalted": 165,
+      "divine": 1.18,
+      "tier": "high",
+      "tradeKind": "type",
+      "note": "Näst högsta Delirium-oljan för kraftfulla notable-anoints."
+    },
+    {
+      "name": "Breachstone",
+      "category": "Fragments & Distilled",
+      "exalted": 110,
+      "divine": 0.79,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Öppnar Breach-bossen Xesht (droppar bl.a. Hand of Wisdom and Action)."
+    },
+    {
+      "name": "Distilled Despair",
+      "category": "Fragments & Distilled",
+      "exalted": 68,
+      "divine": 0.49,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Mellanhög Delirium-olja till starka amulett-anoints."
+    },
+    {
+      "name": "Ancient Crisis Fragment",
+      "category": "Fragments & Distilled",
+      "exalted": 52,
+      "divine": 0.37,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Ett av tre Citadel-fragment till pinnacle-bossen Arbiter of Ash."
+    },
+    {
+      "name": "Weathered Crisis Fragment",
+      "category": "Fragments & Distilled",
+      "exalted": 50,
+      "divine": 0.36,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Ett av tre Citadel-fragment till pinnacle-bossen Arbiter of Ash."
+    },
+    {
+      "name": "Faded Crisis Fragment",
+      "category": "Fragments & Distilled",
+      "exalted": 48,
+      "divine": 0.34,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Ett av tre Citadel-fragment till pinnacle-bossen Arbiter of Ash."
+    },
+    {
+      "name": "Distilled Fear",
+      "category": "Fragments & Distilled",
+      "exalted": 32,
+      "divine": 0.23,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Används både till bra anoints och för att juica endgame-Waystones."
+    },
+    {
+      "name": "Distilled Paranoia",
+      "category": "Fragments & Distilled",
+      "exalted": 14,
+      "divine": 0.1,
+      "tier": "mid",
+      "tradeKind": "type",
+      "note": "Mycket populär för att lägga extra Rare Monsters på Waystones (instilling)."
+    },
+    {
+      "name": "Distilled Guilt",
+      "category": "Fragments & Distilled",
+      "exalted": 2.5,
+      "divine": 0.018,
+      "tier": "bulk",
+      "tradeKind": "type",
+      "note": "Bulk-olja för Delirium på maps och enklare anoints."
+    },
+    {
+      "name": "Distilled Ire",
+      "category": "Fragments & Distilled",
+      "exalted": 0.9,
+      "divine": 0.0064,
+      "tier": "low",
+      "tradeKind": "type",
+      "note": "Lägsta tier av Distilled Emotions — kan slås ihop 3-mot-1 i Reforging Bench."
+    },
+    {
+      "name": "Temporalis",
+      "baseType": "Silk Robe",
+      "category": "Uniques",
+      "exalted": 24500,
+      "divine": 175,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Extremt chase-unique från No-Hit Trial of the Sekhemas. Priset styrs starkt av Cooldown-rollen!"
+    },
+    {
+      "name": "Astramentis",
+      "baseType": "Stellar Amulet",
+      "category": "Uniques",
+      "exalted": 15400,
+      "divine": 110,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Dröm-amulett för attribute-stackers (+100+ All Attributes). Kolla alltid exakt roll på Trade."
+    },
+    {
+      "name": "Headhunter",
+      "baseType": "Heavy Belt",
+      "category": "Uniques",
+      "exalted": 6300,
+      "divine": 45,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Klassiskt chase-bälte som stjäl modifiers från besegrade Rare-monster under mapping."
+    },
+    {
+      "name": "Dream Fragments",
+      "baseType": "Sapphire Ring",
+      "category": "Uniques",
+      "exalted": 3500,
+      "divine": 25,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Sällsynt mana- och freeze-immunitetsring. Enorm efterfrågan hos caster/Archmage-builds."
+    },
+    {
+      "name": "Ingenuity",
+      "baseType": "Utility Belt",
+      "category": "Uniques",
+      "exalted": 1680,
+      "divine": 12,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Förstärker båda dina ringar rejält. En 75–80 %-roll kostar mångdubbelt mer än en låg roll!"
+    },
+    {
+      "name": "Against the Darkness",
+      "baseType": "Time-Lost Diamond",
+      "category": "Uniques",
+      "exalted": 1400,
+      "divine": 10,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Riktpris för snittroll — men kombos som Spirit + Extra Damage eller Attributes kan vara värda 50+ Div!"
+    },
+    {
+      "name": "Morior Invictus",
+      "baseType": "Grand Regalia",
+      "category": "Uniques",
+      "exalted": 700,
+      "divine": 5,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "4–5 sockets-rustning från Arbiter of Ash. Priset beror HELT på vilka två mods den rullat (t.ex. All Res + Rarity)."
+    },
+    {
+      "name": "Hand of Wisdom and Action",
+      "baseType": "Furtive Wraps",
+      "category": "Uniques",
+      "exalted": 490,
+      "divine": 3.5,
+      "tier": "high",
+      "tradeKind": "unique",
+      "note": "Ikoniska Int/Dex-stacker-handskar från Xesht. Hög roll eller 2 sockets/korruption ger rejält påslag."
+    },
+    {
+      "name": "Queen of the Forest",
+      "baseType": "Smuggler Coat",
+      "category": "Uniques",
+      "exalted": 210,
+      "divine": 1.5,
+      "tier": "mid",
+      "tradeKind": "unique",
+      "note": "Snabbaste Evasion-rustningen för zoom-builds. Kolla Evasion-roll och sockets."
+    },
+    {
+      "name": "Widowhail",
+      "baseType": "Crude Bow",
+      "category": "Uniques",
+      "exalted": 42,
+      "divine": 0.3,
+      "tier": "mid",
+      "tradeKind": "unique",
+      "note": "Vanlig med låg roll, men 240–250 %+ Quiver-bonus eller 3 sockets kostar flera Divines!"
+    },
+    {
+      "name": "Ventor's Gamble",
+      "baseType": "Gold Ring",
+      "category": "Uniques",
+      "exalted": 35,
+      "divine": 0.25,
+      "tier": "mid",
+      "tradeKind": "unique",
+      "note": "Enorm prisspridning! Negativ Rarity/Res är billig, men positiv Spirit + Rarity + hög Res säljs för 10+ Div."
+    },
+    {
+      "name": "Pillar of the Caged God",
+      "baseType": "Long Quarterstaff",
+      "category": "Uniques",
+      "exalted": 18,
+      "divine": 0.13,
+      "tier": "mid",
+      "tradeKind": "unique",
+      "note": "Kraftfull både vid leveling och stat-stacking. 3 sockets eller bra Vaal-korruption höjer priset rejält."
+    },
+    {
+      "name": "Ghostwrithe",
+      "baseType": "Tattered Robe",
+      "category": "Uniques",
+      "exalted": 12,
+      "divine": 0.086,
+      "tier": "bulk",
+      "tradeKind": "unique",
+      "note": "Grymt bra tidig Energy Shield-rustning för leveling och tidiga maps."
+    },
+    {
+      "name": "Goldrim",
+      "baseType": "Felt Cap",
+      "category": "Uniques",
+      "exalted": 8,
+      "divine": 0.057,
+      "tier": "bulk",
+      "tradeKind": "unique",
+      "note": "Klassisk kampanj-hjälm med massiv All Elemental Resistances. Hög roll (35 %+) säljs bäst."
+    },
+    {
+      "name": "Wanderlust",
+      "baseType": "Wrapped Sandals",
+      "category": "Uniques",
+      "exalted": 5,
+      "divine": 0.036,
+      "tier": "low",
+      "tradeKind": "unique",
+      "note": "Snabba leveling-skor med 20 % Movement Speed och skydd mot Slows."
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+{
+  "meta": {
+    "version": "Valheim 1.0 · Deep North",
+    "updated": "2026-12",
+    "totalBiomes": 8
+  },
+  "biomes": [
+    {
+      "id": "meadows",
+      "order": 1,
+      "name": "Meadows",
+      "svName": "Ängarna",
+      "accent": "#4ade80",
+      "tierTag": "Steg 1 · Start & Basbygge",
+      "summary": "Snabb upptrappning inför Black Forest. Samla Flint längs kusten, plundra övergivna hus på bikupor och bygg en enkel bas nära vatten och en Black Forest-gräns.",
+      "entryChecklist": [
+        "Samla 15–20 Flint längs stränder och bäckar för Flint Knife/Spear och Chopping Block.",
+        "Hitta minst 2–3 Queen Bees i övergivna hus (honung är guld för Stamina och mjöd långt in i spelet).",
+        "Samla 2 Deer Trophies för Eikthyr och jaga tillräckligt med vildsvin/hjort för basutrustning.",
+        "Placera huvudbasen vid kust nära en Black Forest-gräns — sparar timmar på tidiga båtresor."
+      ],
+      "craftGood": [
+        { "item": "Crude Bow + Fire Arrows", "why": "Bränner ner Eikthyr snabbt och klarar första trollen i Black Forest utan närstridsrisk." },
+        { "item": "Flint Spear eller Flint Knife", "why": "Snabbt, billigt och dödar rådjur/Neck/Greylings i ett svep (spjutkasten krossar tidiga troll)." },
+        { "item": "Leather Armor (nivå 1–2)", "why": "Räcker gott tills du byter direkt till Troll Hide i Black Forest." },
+        { "item": "Wood Shield (eller Flint Axe)", "why": "Öva parry-timing direkt — samma tajming bär dig ända till Deep North." }
+      ],
+      "skipSafe": [
+        "Skippa Rag Armor helt (bortkastade Leather Scraps som behövs till båge och uppgraderingar).",
+        "Maxa inte Leather Armor till nivå 4 — spara materialet, du byter strax till Troll Armor.",
+        "Bygg aldrig en Raft om du inte är 100 % strandad; vänta tills du har 80 Bronze Nails till en Karve."
+      ],
+      "enemies": {
+        "weak": ["Fire (Greylings, Boar)", "Pierce (Hjort, tidiga djur)"],
+        "resist": ["Inga nämnvärda resistenser i biomen."],
+        "keyThreats": "Håll utkik efter 1–2-stjärniga vildsvin och Necks på natten — perfekta för tidig köttfarmning men slår hårt utan sköld."
+      },
+      "foodMead": {
+        "hp": ["Cooked Boar Meat (30 HP)", "Cooked Deer Meat (35 HP)"],
+        "stamina": ["Honey (35 Stam)", "Raspberries / Grilled Neck Tail"],
+        "eitr": ["Ej tillgängligt ännu"],
+        "meads": ["Inga mjöd ännu (Fermenter låses upp i Black Forest)"]
+      },
+      "boss": {
+        "name": "Eikthyr",
+        "summon": "2× Deer Trophy vid Eikthyrs mystiska altare (stenring med horn).",
+        "weakness": "Ingen specifik svaghet — Flint Spear + Wood Shield (parry) eller Fire Arrows på avstånd gör processen kort.",
+        "drops": "Hard Antler (×3) + Eikthyr Trophy",
+        "unlocks": "Antler Pickaxe → gör att du kan hacka Copper och Tin i Black Forest (kan repareras vid vanlig Workbench!).",
+        "forsakenPower": "−60 % stamina-kostnad för löpning, hopp och simning (5 min). Bland de bästa utforskningsbuffarna i hela spelet."
+      }
+    },
+    {
+      "id": "black-forest",
+      "order": 2,
+      "name": "Black Forest",
+      "svName": "Svartskogen",
+      "accent": "#2dd4bf",
+      "tierTag": "Steg 2 · Koppar, Brons & Portaler",
+      "summary": "Här börjar det riktiga spelet: Burial Chambers ger Surtling Cores för smältning och portaler, Fine Wood låses upp och Troll Armor låter dig skippa den tunga bronsgrinden.",
+      "entryChecklist": [
+        "Antler Pickaxe (från Eikthyr) + extra Workbench-material för snabb reparation vid koppargruvor.",
+        "Stagbreaker eller klubba (Blunt) redo för skeletten i Burial Chambers.",
+        "Sök upp Haldor (handlaren) längs kusterna så snart du byggt en Karve — köp Megingjord (950 guld) först av allt.",
+        "Samla Carrot Seeds (vita blommor) och Thistle direkt så matkedjan är igång inför Swamp."
+      ],
+      "craftGood": [
+        { "item": "Troll Hide Armor (nivå 2–3)", "why": "Noll rörelseavdrag, +15 Sneak-bonus och sparar hundratals kopparmalm jämfört med Bronze Armor." },
+        { "item": "Bronze Axe + Bronze Buckler", "why": "Yxan låser upp Fine Wood (Björk/Ek) för portaler och Karve; Bucklern parerar allt i skogen och tidiga Swamp." },
+        { "item": "Finewood Bow + Bronze Atgeir / Mace", "why": "Finewood Bow håller till Swamp; Bronze Atgeir har 360°-stagger som räddar dig mot horder." },
+        { "item": "Karve (80 Bronze Nails) + Fermenter + Cultivator", "why": "Grundpelarna för båttransport, mjödbryggning och morotsodling." }
+      ],
+      "skipSafe": [
+        "Skippa hela Bronze Armor-setet! Det är dyrt, tungt (−10 % fart) och bara marginellt bättre än Troll Armor.",
+        "Skippa Bronze Sword och Bronze Spear — du vill ändå ha Blunt-vapen till Swamp och en Bronze Buckler räcker.",
+        "Gräv inte fram varje flisa i en koppargruva om du hatar grind, men kom ihåg att 70 % av ådran ligger under marken!"
+      ],
+      "enemies": {
+        "weak": ["Blunt & Fire (Skeletons)", "Pierce (Trolls)", "Fire (Greydwarfs & The Elder)"],
+        "resist": ["Pierce (Skeletons — använd klubba eller yxa istället!)"],
+        "keyThreats": "2-stjärniga Skeletons i kammare och Trolls med träklubba. Lura Trolls att hugga ner björkar och bryta koppar åt dig tidigt."
+      },
+      "foodMead": {
+        "hp": ["Deer Stew (45 HP)", "Boar Jerky (23 HP / 23 Stam)"],
+        "stamina": ["Carrot Soup (45 Stam)", "Queens Jam (40 Stam)"],
+        "eitr": ["Ej tillgängligt ännu"],
+        "meads": ["Poison Resistance Mead (BÖRJA BRYGGA NU inför Swamp!)", "Minor Healing Mead", "Tasty Mead"]
+      },
+      "boss": {
+        "name": "The Elder",
+        "summon": "3× Ancient Seed i eldfatet vid de fyra stenpelarna.",
+        "weakness": "Svag mot Fire! Använd de oförstörbara stenpelarna som skydd mot rankskotten, skjut Fire Arrows eller hugg i närstrid med yxa/svärd och dodge-rolla stamparna.",
+        "drops": "Swamp Key + The Elder Trophy",
+        "unlocks": "Låser upp Sunken Crypts i Swamp (där Scrap Iron finns i stora mängder).",
+        "forsakenPower": "+60 % hugg- och hackskada (träd & malm) samt +30 % HP-regeneration. Perfekt när du farmar trä eller metall."
+      }
+    },
+    {
+      "id": "swamp",
+      "order": 3,
+      "name": "Swamp",
+      "svName": "Träsket",
+      "accent": "#a3e635",
+      "tierTag": "Steg 3 · Järnåldern & Blöt-debuff",
+      "summary": "Spelets första riktiga svårighetsspik. Du är konstant Wet (−25 % HP-reg, −15 % Stamina-reg), vattnet gömmer Leeches och gift dödar snabbt utan mjöd. Järn är den resurs du kommer farma mest i hela spelet.",
+      "entryChecklist": [
+        "Swamp Key (från The Elder) — utan den kommer du inte in i Sunken Crypts.",
+        "Poison Resistance Mead aktivt INNAN du blir träffad av Blobs, Oozers eller Leeches.",
+        "Rested-buff alltid aktiv (motverkar Wet-debuffen) + Hoe i bältet för att jämna ut stigar över vattnet.",
+        "Placera din Swamp-portal PÅ TAKET av en Sunken Crypt — fiender når dig inte och kistorna där uppe kan fungera som järndepå."
+      ],
+      "craftGood": [
+        { "item": "Iron Mace (nivå 3–4)", "why": "KUNG i Swamp! Slår rakt igenom Blobs, Oozers, Skeletons och krossar Bonemass." },
+        { "item": "Root Harnesk (bröstplåt från Abominations)", "why": "S-TIER ända in i Plains och Mistlands tack vare Pierce Resistance (halverar skadan från Deathsquitos, Draugr-bågar och Seekers!)." },
+        { "item": "Iron Buckler + Iron Pickaxe + Longship", "why": "Iron Pickaxe krävs för Silver i Mountains; Longship (100 Iron Nails) har 18 lastplatser och hög fart." },
+        { "item": "Banded Shield / Iron Helmet + Huntsman Bow", "why": "Huntsman Bow har tystare skott (mindre aggro-radie) — grymt i träsket och Mistlands." }
+      ],
+      "skipSafe": [
+        "Skippa gärna Iron Leggings & Chest om du kör Root Harnesk + Iron/Troll-delar — järn behövs konstant ända till Ashlands!",
+        "Skippa Battleaxe och Iron Sledge (om du inte specifikt vill spamma AOE genom kryptväggar — Stagbreaker gör redan det billigare).",
+        "Spara dina första Iron till Pickaxe, Mace, Buckler, Stonecutter och Longship innan du gör kosmetiska byggen."
+      ],
+      "enemies": {
+        "weak": ["Blunt (Blobs, Oozers, Skeletons, Bonemass)", "Fire & Slash (Abominations — lura dem över Surtling-gejsrar!)", "Frost (Wraiths, Surtlings)"],
+        "resist": ["Pierce (Blobs, Abominations, Skeletons, Bonemass)", "Poison (nästan hela träsket är immun mot gift)"],
+        "keyThreats": "Draugr Archers (särskilt 2-stjärniga), Wraiths på natten (droppar Chain!), och Abominations. Leta upp The Bog Witch (kittel-ikon) i träsket för Scythe, Feasts och topp-mjöd!"
+      },
+      "foodMead": {
+        "hp": ["Sausages (55 HP — kräver Entrails!)", "Black Soup (50 HP)", "Swamp-feast från Bog Witch"],
+        "stamina": ["Turnip Stew (55 Stam — hitta gula blommor i träsket!)", "Muckshake (50 Stam)"],
+        "eitr": ["Ej tillgängligt ännu"],
+        "meads": ["Poison Resistance Mead (MÅSTE)", "Medium Healing Mead", "Tonic of Ratatosk / Lightfoot (via Bog Witch)"]
+      },
+      "boss": {
+        "name": "Bonemass",
+        "summon": "10× Withered Bone vid den gigantiska dödskallen i träsket.",
+        "weakness": "Extremt svag mot Blunt (Iron Mace) och Frost (Frost Arrows om du redan kikat i Mountains). Jämna ut marken runt altaret med Hoe först, håll Poison Resistance uppe och parera svepet!",
+        "drops": "Wishbone + Bonemass Trophy",
+        "unlocks": "Wishbone lokaliserar nedgrävd Silver i Mountains (och begravda skatter i Meadows/Swamp).",
+        "forsakenPower": "−25 % fysisk skada (Pierce/Slash/Blunt), 0 % stamina-kostnad på block och +5 stamina per lyckad block. Spelets bästa överlevnadsbuff i tuffa strider!"
+      }
+    },
+    {
+      "id": "mountains",
+      "order": 4,
+      "name": "Mountains",
+      "svName": "Bergen",
+      "accent": "#7dd3fc",
+      "tierTag": "Steg 4 · Silver, Kyla & Frostner",
+      "summary": "Kort, intensiv och lönsam biome. Utan köldskydd fryser du ihjäl på sekunder. Gräv fram hela silverådran runt om och spräng den i ett slag, och rensa Frost Caves efter Fenris-setet.",
+      "entryChecklist": [
+        "Wishbone (från Bonemass) för att hitta silver — eller använd Stagbreaker-tricket ('Too hard' i marken) om du tjuvstartar.",
+        "Frost Resistance Mead tills du craftat Wolf Fur Cape (eller Lox Cape senare).",
+        "Iron Pickaxe (krävs för Silver & Obsidian — Bronze/Antler funkar inte).",
+        "Hitta Onion Seeds i kistor i övergivna trästugor och stenruiner på berget!"
+      ],
+      "craftGood": [
+        { "item": "Frostner (Silver + Ymir Flesh + Freeze Gland)", "why": "Ett av spelets bästa vapen någonsin! Frost-slowen lamslår Fulings i Plains och Seekers i Mistlands — bär dig två biomer framåt." },
+        { "item": "Draugr Fang (Båge)", "why": "Inbyggd giftskada och grym DPS ända in i Mistlands." },
+        { "item": "Wolf Fur Cape + Fenris Armor (från Frost Caves)", "why": "Manteln ger permanent Frost Resistance; Fenris-setet ger +9 % fart och Fire Resistance (galet bra för utforskning & Yagluth)." },
+        { "item": "Silver Shield eller Silver Sword", "why": "Silver Sword har hög Spirit-skada som smälter odöda och Yagluth, men Frostner är mer allround." }
+      ],
+      "skipSafe": [
+        "Du behöver inte maxa full Wolf Armor om du redan har Root Harnesk + Fenris eller tänker gå snabbt in i Padded Armor (Plains).",
+        "Skippa att slösa silver på Crystal Battleaxe om du inte specifikt älskar långsamma tvåhandsyxor.",
+        "Hugg inte ihjäl Stone Golems i onödan om du inte behöver Crystal — gräv en grop och knuffa ner dem så respawnar de inte!"
+      ],
+      "enemies": {
+        "weak": ["Blunt / Pickaxe (Stone Golem — hoppa upp på huvudet med Iron Pickaxe!)", "Fire (Drakes, Moder, Ulvs)", "Spirit (Fenring, Cultists)"],
+        "resist": ["Frost (Drakes, Stone Golem, Moder är immuna mot Frost)", "Pierce & Slash (Stone Golem)"],
+        "keyThreats": "Vargar på natten (stora flockar + 1–2-stjärniga!), Cultists i Frost Caves (eldskada — ta på Fire/Root-skydd eller håll avstånd) och Stone Golems."
+      },
+      "foodMead": {
+        "hp": ["Wolf Skewer (65 HP)", "Wolf Jerky (33 HP / 33 Stam)", "Sausages (55 HP)"],
+        "stamina": ["Onion Soup (60 Stam — billig och superlätt att odla!)", "Eyescream (65 Stam — äntligen nytta för alla Greydwarf Eyes!)"],
+        "eitr": ["Ej tillgängligt ännu"],
+        "meads": ["Frost Resistance Mead (tills du har Wolf Cape)", "Medium Healing Mead", "Tasty Mead"]
+      },
+      "boss": {
+        "name": "Moder",
+        "summon": "3× Dragon Egg (väger 200 st och kan INTE portalas via träportal — använd vagn, båt eller bygg bas nära altaret).",
+        "weakness": "Svag mot Fire! Skjut Fire/Poison/Obsidian Arrows när hon flyger, och gå in i närstrid med Silver Sword/Svärd/Mace när hon landar (dodge-rolla betten).",
+        "drops": "Dragon Tear (×10) + Moder Trophy",
+        "unlocks": "Artisan Table → låser upp Blast Furnace (Black Metal), Spinning Wheel (Linen), Windmill (Barley Flour) och Stone Oven! Låser även upp Wider Pockets (+8 slots) hos Haldor i 1.0.",
+        "forsakenPower": "Alltid medvind vid segling, ökad rörelsehastighet/smidighet och halverad Frost-skada. Guld vid malmtransporter till sjöss."
+      }
+    },
+    {
+      "id": "plains",
+      "order": 5,
+      "name": "Plains",
+      "svName": "Slätterna",
+      "accent": "#fbbf24",
+      "tierTag": "Steg 5 · Svartmetall, Korn & Slättodling",
+      "summary": "Ser idylliskt ut men straffar slarv direkt. Deathsquitos ett-skottar spelare utan bra rustning/Root Harnesk, och Fuling-byar kräver kontroll. Här bygger du din första Plains-gård för Barley och Flax.",
+      "entryChecklist": [
+        "Artisan Table hemma (från Moder) + material till Blast Furnace, Windmill och Spinning Wheel.",
+        "Root Harnesk på bröstet! Det neutraliserar Deathsquitos och Fuling-spjutkastare fullständigt.",
+        "Frostner eller Blackmetal-vapen + stark båge (Draugr Fang) för att snipa Fuling Shamans och Deathsquitos innan de hinner fram.",
+        "Bygg en liten muromgärdad Plains-gård (med vallgrav/jordvägg) — Barley och Flax växer BARA i Plains-jord!"
+      ],
+      "craftGood": [
+        { "item": "Padded Helmet + Greaves + Root Harnesk (eller full Padded)", "why": "Padded Armor kräver IRON + Linen (inte Black Metal!). Kombinera gärna med Root Harnesk för grym Pierce-immunitet." },
+        { "item": "Blackmetal Shield / Atgeir / Sword + Porcupine", "why": "Blackmetal Atgeir kontrollerar hela Fuling-byar med sekundärattacken; Blackmetal Shield parerar till och med Lox och 2-stjärniga Fulings." },
+        { "item": "Stone Oven + Windmill + Spinning Wheel", "why": "Låser upp Lox Meat Pie, Bread och Fish Wraps — enormt hopp i HP/Stamina!" },
+        { "item": "Plundra Tar Pits (dränera med hacka!)", "why": "Tar ger Darkwood-byggdelar, fina möbler (hög Comfort) och starkare kistor." }
+      ],
+      "skipSafe": [
+        "Skapa inte ett massivt överskott av Black Metal-vapen — spara Black Metal till Black Metal Pickaxe, kistor och Mistlands-stationer.",
+        "Strid inte mot Growths i Tar Pits utan båge/skydd; dränera tjäran genom att gräva ett dike nedför slänten istället!",
+        "Tämja Lox är kul men inte ett måste — du kan dock använda Lox-hjordar för att trampa ner Fuling-byar eller Yagluth."
+      ],
+      "enemies": {
+        "weak": ["Blunt & Fire (Growths)", "Frost-slow (Fulings & Berserkers)", "Fire & Pierce (Lox)", "Spirit (Yagluth)"],
+        "resist": ["Blunt & Slash (Lox)", "Poison (Growths)", "Pierce (Yagluth)"],
+        "keyThreats": "Deathsquitos (ljudsignalen + parera eller skjut dem när de flyger rakt mot dig), Fuling Berserkers, Fuling Shamans (eldklot + sköld) och Growths (tjär-slow + gift)."
+      },
+      "foodMead": {
+        "hp": ["Lox Meat Pie (75 HP)", "Serpent Stew (80 HP — från Ocean)", "Fish Wraps (70 HP)"],
+        "stamina": ["Bread (70 Stam)", "Blood Pudding (75 Stam)", "Cloudberry + Barley-kombo"],
+        "eitr": ["Ej tillgängligt ännu"],
+        "meads": ["Fire Resistance Barley Wine (LIVSVIKTIGT mot Yagluth och Fuling Shamans!)", "Medium Healing Mead", "Tasty Mead"]
+      },
+      "boss": {
+        "name": "Yagluth",
+        "summon": "5× Fuling Totem (hittas i Fuling-byar och stentorn) vid de fem stenfingrarna.",
+        "weakness": "Svag mot Spirit (Silver Sword / Frostner)! Fire Resistance Barley Wine är obligatoriskt — det skär ner elden från meteorer och eldstråle enormt. Ta skydd bakom stenpelarna vid meteorregn.",
+        "drops": "Torn Spirit (×3) + Yagluth Trophy",
+        "unlocks": "Wisp Fountain → samlar Wisps på natten för Wisplight (bältesslot som skingrar dimman i Mistlands) och Wisp Torches.",
+        "forsakenPower": "Ökad skada samt halverad Fire-, Lightning- och Spirit-skada. Starkt alternativ inför Ashlands."
+      }
+    },
+    {
+      "id": "mistlands",
+      "order": 6,
+      "name": "Mistlands",
+      "svName": "Dimlandet",
+      "accent": "#c084fc",
+      "tierTag": "Steg 6 · Magi (Eitr), Dimma & Höjdskillnader",
+      "summary": "Vertikal terräng, tät dimma och spelets första magisystem (Eitr). Ljud är viktigare än syn — lyssna efter Gjall-horn och Seeker-vingar. Feather Cape + Grappling Hook (ny i 1.0!) förändrar rörelsen totalt.",
+      "entryChecklist": [
+        "Wisplight (från Yagluths Torn Spirit → Wisp Fountain) + gott om Wisp Torches för att märka ut stigar.",
+        "Black Metal Pickaxe (krävs för Black Marble & Jätte-skallar för Soft Tissue).",
+        "Fire Resistance Barley Wine (mot Gjall-eld!) + Root Harnesk (halverar skadan från vanliga Seekers och Ticks!).",
+        "Bygg en liten Mistlands-odling direkt för Jotun Puffs och Magecap — de växer bara i Mistlands-jord."
+      ],
+      "craftGood": [
+        { "item": "Feather Cape (Galdr Table)", "why": "TOTAL GAMECHANGER! Ger glidflygning, noll fallskada och hoppbonus — bärs ofta ända till slutbossen (obs: ger eldsvaghet, ha Fire Wine redo!)." },
+        { "item": "Grappling Hook (1.0 · Black Forge)", "why": "Craftas av Hook (Infested Mines/Dvergr-kistor) + 10 Yggdrasil Wood + 10 Refined Eitr + 4 Mandibles — gör branta klippor och Deep North-klyftor till en lek." },
+        { "item": "Mistwalker (Svärd) + Arbalest (Armborst)", "why": "Mistwalker ger Frost + Spirit och skingrar lite dimma; Arbalest knäcker Gjall (skjut magen!) och Dvergr på långt håll." },
+        { "item": "Staff of Protection + Staff of Embers / Frost", "why": "Magi slår hårt i Mistlands och Ashlands — Bubblan (Protection) absorberar enorm skada oavsett rustning!" }
+      ],
+      "skipSafe": [
+        "Gå inte all-in på både full Carapace Armor OCH full Eitr-Weave samtidigt om du inte vill farma dubbla Infested Mines — välj antingen hybrid (Carapace + Root Harnesk) eller ren magiker.",
+        "Anfall inte snälla Dvergr-läger i onödan! Vill du ha en Dvergr Extractor utan strid? Slå sönder lådan med en Cart (ramma den) så blir de inte arga!",
+        "Skippa Krom om du redan kör Mistwalker + Carapace Buckler/Shield — enhandssvärd + parering är tryggare bland trånga klippor."
+      ],
+      "enemies": {
+        "weak": ["Fire / Frost / Lightning (Seekers & Seeker Soldiers har 50 % resistens mot fysisk skada!)", "Pierce i magen (Gjall — undersidan är kritisk träffyta!)", "Blunt/Fire i ryggen (Seeker Soldier — svansen/bakdelen)"],
+        "resist": ["Blunt, Slash & Pierce (Seekers & Soldiers tar halv fysisk skada — därför skiner Frostner, Mistwalker och magi!)"],
+        "keyThreats": "Gjall (hörs som ett skeppshorn — ha Fire Resistance redo och skjut den glödande magen), Seeker Soldiers (stomp + knockback) och Ticks (rulla/dodge för att skaka av dem, eller använd AOE-slägga/eldstav)."
+      },
+      "foodMead": {
+        "hp": ["Misthare Supreme (85 HP)", "Honey Glazed Chicken (80 HP — köp ägg hos Haldor!)", "Meat Platter (80 HP)"],
+        "stamina": ["Salad (80 Stam — ger 3 st per craft!)", "Mushroom Omelette (85 Stam)"],
+        "eitr": ["Seeker Aspic (85 Eitr)", "Stuffed Mushroom (75 Eitr)", "Yggdrasil Porridge (80 Eitr)"],
+        "meads": ["Fire Resistance Barley Wine (mot Gjall)", "Lingering Stamina Mead", "Major Healing / Minor Eitr Mead"]
+      },
+      "boss": {
+        "name": "The Queen",
+        "summon": "1× Sealbreaker (craftas på Galdr Table av 9× Sealbreaker Fragments från Infested Mines) för att öppna Infested Citadel.",
+        "weakness": "Ingen enkel resistenslucka men eld/AOE (Staff of Embers, Bile Bombs, Demolisher) rensar hennes Broods och Seekers effektivt. Slåss gärna i trappan nära entrén som nödflykt!",
+        "drops": "Queen Drop (×3) + The Queen Trophy",
+        "unlocks": "Ceramic Plate (via Artisan Table) → krävs för att bygga Drakkar-skeppet som klarar det kokande havet runt Ashlands! Låser även upp Deeper Pockets (+8 slots) hos Haldor i 1.0.",
+        "forsakenPower": "Gratis smygande (0 stamina), halverad giftskada och 2× Eitr-regeneration. Drömbuffen för magiker!"
+      }
+    },
+    {
+      "id": "ashlands",
+      "order": 7,
+      "name": "Ashlands",
+      "svName": "Asklandet",
+      "accent": "#f87171",
+      "tierTag": "Steg 7 · Belägring, Lavahav & Stone Portal",
+      "summary": "Valheims krigszon längst i söder. Landstigningen i kokande vatten med spikstenar och Bonemaws är kaotisk — etablera en skyddad strandbas med Shield Generator och Stone Portal direkt, erövra sedan Charred Fortresses.",
+      "entryChecklist": [
+        "Drakkar-skepp (100 Iron Nails, 30 Ceramic Plate, 50 Fine Wood, 25 Yggdrasil Wood) — Longship brinner upp i kokande havet!",
+        "Ta med material för direkt strandhugg: Workbench, Stonecutter, Portal (trä), Shield Generator-delar och Basalt Bombs för lava.",
+        "Fire Resistance Barley Wine (särskilt om du bär Feather Cape!) + Bonemass-buff redo vid landstigning.",
+        "Bygg Stone Portal (10 Greydwarf Eye, 30 Grausten, 2 Molten Core) så snart du plundrat din första Putrid Hole/Fortress → nu kan du portala ALLA metaller!"
+      ],
+      "craftGood": [
+        { "item": "Stone Portal + Shield Generator", "why": "Stone Portal låter dig teleportera Flametal, Iron och senare Bloodgold! Shield Generator skyddar basen mot askregn och eldblixtar." },
+        { "item": "Battering Ram + Catapult (eller jordvall över muren)", "why": "Behövs för att bryta sig in i Charred Fortresses där Bell Fragments, Flametal och Gemstones gömmer sig." },
+        { "item": "Flametal / Asksvin Armor + Embla (magi) + Ashen Cape", "why": "Asksvin Armor ger grym stamina/rörlighet; Ashen Cape tar bort Feather Capes eldsvaghet och boostar block/skada." },
+        { "item": "Gem-uppgraderade vapen (t.ex. Lightning / Blood / Nature-varianter)", "why": "Iolite (Storm/Lightning) kedjeblixtar grupper, Bloodstone ökar skada vid låg HP och Jade rotar fiender (root-CC!)." }
+      ],
+      "skipSafe": [
+        "Slösa inte tid på att gräva Flametal-pelare mitt i öppen lava med Basalt Bombs om du kan plundra Charred Fortresses — fästningar ger stora mängder färdig Flametal, Molten Cores och Gemstones på en gång!",
+        "Bygg inte med trä i Ashlands — allt trä fattar eld. Bygg allt av Grausten (sten)!",
+        "Lägg inte ner en vanlig portal oskyddad på stranden — gräv in den eller bygg Grausten-bunker runt den direkt."
+      ],
+      "enemies": {
+        "weak": ["Frost & Lightning (Charred, Morgen, Asksvin)", "Spirit (Charred-fiender & Fallen Valkyrie tar bra med Spirit/Frost)", "Fire (Morgen tar bra av eld/blixt — undvik dock eld mot Asksvin/Valkyrie)"],
+        "resist": ["Fire (nästan allt i Ashlands är resistent eller immunt mot eld)", "Pierce (Morgen, Fallen Valkyrie har tunga resistenser mot vissa fysiska slag)"],
+        "keyThreats": "Fallen Valkyrie (flygande eld/gift-mardröm — skjut med Frost/Arbalest/Staff), Morgens (rullande skelettmonster i grottor/ute — parera eller dodga), samt Charred Marksmen & Warlocks (förstör spawners!)."
+      },
+      "foodMead": {
+        "hp": ["Piquant Pie (105 HP)", "Mashed Meat (100 HP)", "Fiery Svinstew (95 HP)"],
+        "stamina": ["Roasted Crust Pie (100 Stam)", "Scorching Medley (95 Stam — ger 3 st!)", "Spicy Marmalade (90 Stam)"],
+        "eitr": ["Marinated Greens (95 Eitr)", "Sparkling Shroomshake (90 Eitr)", "Seeker Aspic (85 Eitr)"],
+        "meads": ["Fire Resistance Barley Wine", "Major Healing Mead", "Lingering Eitr / Lingering Stamina"]
+      },
+      "boss": {
+        "name": "Fader",
+        "summon": "3× Bell (craftas på Black Forge av totalt 9× Bell Fragments från Charred Fortresses) placeras vid Altar of the Emerald Flame.",
+        "weakness": "Svag mot Spirit och tar bra skada av Frost/Lightning — håll dig i rörelse för att undvika gröna fissurer och meteorstormar. Staff of the Wild (Jade-rankor) eller Lightning-vapen krossar honom!",
+        "drops": "Kindled Ribs ×5 (tidigare Fader Relic) + Fader Trophy",
+        "unlocks": "Kindled Ribs bygger Eternal Pyre (vid Stonecutter) som drar till sig Embers → används för Ember Charges som spränger Petrified Gammeltrolls till Bloodgold i Deep North!",
+        "forsakenPower": "Halverar eldskada, ger +100 % Adrenaline-ökning och −50 % stagger-känslighet (5 min). Grym aggressiv buff i Deep North!"
+      }
+    },
+    {
+      "id": "deep-north",
+      "order": 8,
+      "name": "Deep North",
+      "svName": "Djupa Norden (1.0)",
+      "accent": "#93c5fd",
+      "tierTag": "Steg 8 · Valheim 1.0 Slutspel",
+      "summary": "Valheim 1.0:s arktiska final. Djup snö, Winding Tunnels, Gammeltrolls och nya smideskedjan Frigid Kiln + Frost Foundry + Moulds leder fram till Mörkhalla, Jotun Invasions och slutbossen Kall Fimbulbringer.",
+      "entryChecklist": [
+        "Kindled Ribs från Fader (Ashlands) för att bygga Eternal Pyre och samla Embers till Ember Charges!",
+        "Frost Resistance (Wolf/Lox/Ashen-skydd eller Frost Mead) + Stone Portal-material så du kan teleportera Bloodgold hem.",
+        "Grappling Hook (från Mistlands Black Forge) + Shovel för djup snö — ovärderligt i klyftor och Winding Tunnels.",
+        "Black Metal Pickaxe (för att hugga Ice till Frigid Kiln) samt eldvapen (Fire krossar Elakings!)."
+      ],
+      "craftGood": [
+        { "item": "Frigid Kiln + Frost Foundry (kräver Frostcores + Ice)", "why": "Hela Deep North-progressionen går via Liquid Frost (Frigid Kiln) + Bloodgold + Moulds i Frost Foundry — bygg dessa först!" },
+        { "item": "Ember Charges (Embers + Seal Pelts)", "why": "Enda sättet att spränga Petrified Gammeltrolls till Petrified Tissue → smälts i Blast Furnace till Bloodgold!" },
+        { "item": "Nord-vapen (Thunderblood / Frostfire) + Protector / Vanguard / Caller Armor", "why": "Protector för tung block-tank, Vanguard för offensiv närstrid, Caller (+160 % Eitr-reg) för magiker. Välj fysiska Blunt/Slash-vapen inför slutbossen!" },
+        { "item": "Intricate Key (från Elaking Key Mould + Bloodgold)", "why": "Öppnar Mörkhalla-dungeons där du hittar Vegvisir (Aesir Passage) och triggar Jotun Invasions för Malicious Blood." }
+      ],
+      "skipSafe": [
+        "Försök inte hacka en Petrified Gammeltroll med pickaxe — det går inte. Kasta Ember Charges direkt!",
+        "Crafta inte alla tre Bloodgold-rustningarna samtidigt; committa till EN spelstil (Protector, Vanguard eller Caller) först och uppgradera den ordentligt.",
+        "Förlita dig inte på rena Fire/Frost/Lightning/Spirit-vapen mot slutbossen Kall — han är tungt resistent mot element och immun mot Spirit!"
+      ],
+      "enemies": {
+        "weak": ["Fire (Elakings — gömmer sig i djup snö och Winding Tunnels!)", "Blunt & Slash (Kall Fimbulbringer och tunga frusna hot)", "Ember Charges mot förstenade Gammeltrolls"],
+        "resist": ["Frost (nästan hela biomen)", "Kall Fimbulbringer: starkt resistent mot Pierce, Fire, Frost, Lightning och IMMUN mot Spirit!"],
+        "keyThreats": "Elakings (snabba bakhåll i djup snö och tunnlar), Gammeltrolls (massiva stentroll), Fryslings i Winding Tunnels samt Jotun Invasions när du krossar Malicious Ice i Mörkhalla."
+      },
+      "foodMead": {
+        "hp": ["Meat In Bread (110 HP — Moose Meat + Kale + Oat Flour + Lingonberries)", "Seal Meat Soup (110 HP)", "Smoked Moose Meat (105 HP)"],
+        "stamina": ["Oatmeal (115 Stam + 85 Eitr!)", "Roasted Crust Pie (100 Stam)", "Scorching Medley (95 Stam)"],
+        "eitr": ["Meatballs and Poteitr (105 Eitr)", "Oven Pancake (105 Eitr)", "Baked Poteitr (100 Eitr)"],
+        "meads": ["Major Healing Mead", "Lingering Stamina / Eitr Mead", "Tonic of Ratatosk & Lightfoot Mead"]
+      },
+      "boss": {
+        "name": "Kall Fimbulbringer",
+        "summon": "3× Malicious Blood (från Jotun Invasions i Mörkhalla) i Strange Bowl inne i Aesir Passage.",
+        "weakness": "Slutboss i 3 faser (~47 000 HP). Tungt resistent mot Pierce, Fire, Frost & Lightning och helt IMMUN mot Spirit — ta med tunga Blunt- eller Slash-vapen, maxad mat (110 HP) och Bonemass eller Fader som Forsaken Power!",
+        "drops": "Sacrificial Blood + Crown Jewel",
+        "unlocks": "Sacrificial Blood fullbordar spelets avslutning vid Sacrificial Stones; Crown Jewel + Bloodgold craftar Crown of Valheim & Royalty-setet (gör dig osynlig för vanliga mobs!).",
+        "forsakenPower": "Slutspelsbelöning snarare än en 9:e standard-slot — kombinera istället Bonemass (tank/block) eller Fader (Adrenaline/offensiv) för själva striden."
+      }
+    }
+  ],
+  "foodProgression": [
+    {
+      "biome": "Meadows",
+      "accent": "#4ade80",
+      "hp": "Cooked Deer Meat (35), Boar Meat (30)",
+      "stamina": "Honey (35), Raspberries (20)",
+      "eitr": "—",
+      "combo": "2× HP + 1× Stamina (Deer + Boar + Honey)"
+    },
+    {
+      "biome": "Black Forest",
+      "accent": "#2dd4bf",
+      "hp": "Deer Stew (45), Minced Meat Sauce (40)",
+      "stamina": "Carrot Soup (45), Queens Jam (40)",
+      "eitr": "—",
+      "combo": "Deer Stew + Minced Meat Sauce + Carrot Soup"
+    },
+    {
+      "biome": "Swamp",
+      "accent": "#a3e635",
+      "hp": "Sausages (55), Black Soup (50)",
+      "stamina": "Turnip Stew (55), Muckshake (50)",
+      "eitr": "—",
+      "combo": "Sausages + Black Soup + Turnip Stew (+ Bog Witch Feast!)"
+    },
+    {
+      "biome": "Mountains",
+      "accent": "#7dd3fc",
+      "hp": "Wolf Skewer (65), Sausages (55)",
+      "stamina": "Eyescream (65), Onion Soup (60)",
+      "eitr": "—",
+      "combo": "Wolf Skewer + Sausages + Eyescream / Onion Soup"
+    },
+    {
+      "biome": "Plains",
+      "accent": "#fbbf24",
+      "hp": "Serpent Stew (80 · Ocean), Lox Meat Pie (75), Fish Wraps (70)",
+      "stamina": "Blood Pudding (75), Bread (70)",
+      "eitr": "—",
+      "combo": "Lox Meat Pie + Serpent Stew/Fish Wraps + Bread/Blood Pudding"
+    },
+    {
+      "biome": "Mistlands",
+      "accent": "#c084fc",
+      "hp": "Misthare Supreme (85), Honey Glazed Chicken (80), Meat Platter (80)",
+      "stamina": "Mushroom Omelette (85), Salad (80 · ×3 craft)",
+      "eitr": "Seeker Aspic (85), Yggdrasil Porridge (80), Stuffed Mushroom (75)",
+      "combo": "Melee: 2 HP + 1 Stam · Magiker: 2 Eitr + 1 HP/Stam"
+    },
+    {
+      "biome": "Ashlands",
+      "accent": "#f87171",
+      "hp": "Piquant Pie (105), Mashed Meat (100), Fiery Svinstew (95)",
+      "stamina": "Roasted Crust Pie (100), Scorching Medley (95 · ×3), Spicy Marmalade (90)",
+      "eitr": "Marinated Greens (95), Sparkling Shroomshake (90)",
+      "combo": "Tank: Piquant + Mashed + Roasted Crust · Magiker: Marinated + Shroomshake + Piquant"
+    },
+    {
+      "biome": "Deep North (1.0)",
+      "accent": "#93c5fd",
+      "hp": "Meat In Bread (110), Seal Meat Soup (110), Smoked Moose Meat (105)",
+      "stamina": "Oatmeal (115 Stam + 85 Eitr!), Roasted Crust Pie (100)",
+      "eitr": "Meatballs & Poteitr (105), Oven Pancake (105), Baked Poteitr (100)",
+      "combo": "Slutboss Melee: Meat In Bread + Seal Meat Soup + Oatmeal (115 Stam!)"
+    }
+  ],
+  "meads": [
+    {
+      "name": "Poison Resistance Mead",
+      "tier": "Swamp+",
+      "badgeColor": "green",
+      "effect": "−75 % giftskada i 10 min.",
+      "note": "MÅSTE drickas INNAN du blir förgiftad — botar inte pågående gift! Brygg i Black Forest innan första foten i Swamp."
+    },
+    {
+      "name": "Frost Resistance Mead",
+      "tier": "Mountains+",
+      "badgeColor": "cyan",
+      "effect": "Skyddar mot Freezing i 10 min (och halverar frostskada).",
+      "note": "Obligatorisk i Mountains tills du har Wolf/Lox Cape, samt som reserv vid corpse-run i kyla/Deep North."
+    },
+    {
+      "name": "Fire Resistance Barley Wine",
+      "tier": "Plains → Ashlands",
+      "badgeColor": "red",
+      "effect": "−50 % eldskada i 10 min (skriver över eldsvaghet!).",
+      "note": "Livsviktig mot Yagluth, Gjall i Mistlands och i Ashlands — särskilt om du bär Root Harnesk eller Feather Cape!"
+    },
+    {
+      "name": "Tasty Mead",
+      "tier": "Alla biomer",
+      "badgeColor": "amber",
+      "effect": "+300 % Stamina-reg i 10 sek (−50 % HP-reg). INGEN cooldown!",
+      "note": "Pro-spelarnas hemliga vapen: har ingen 2-minuters låsning som Healing/Stamina-mjöd. Perfekt i bossfighter och sprinter."
+    },
+    {
+      "name": "Medium & Major Healing Mead",
+      "tier": "Swamp → Deep North",
+      "badgeColor": "red",
+      "effect": "Återställer 75 HP (Medium) eller 125 HP (Major) över 10 sek.",
+      "note": "2 min delad healing-cooldown. Ha den alltid på en snabb tangent (t.ex. 6 eller 7) i bältet."
+    },
+    {
+      "name": "Lingering Stamina & Lingering Eitr",
+      "tier": "Mistlands → Deep North",
+      "badgeColor": "purple",
+      "effect": "+25 % Stamina-reg eller +25 % Eitr-reg i hela 5 minuter.",
+      "note": "Tillsammans med Rested-buff gör Lingering-mjöd enorm skillnad i långa fästningsstrider och bossfighter."
+    },
+    {
+      "name": "Tonic of Ratatosk & Lightfoot Mead",
+      "tier": "Bog Witch (Swamp+)",
+      "badgeColor": "cyan",
+      "effect": "Ratatosk: +15 % fart & +10 Run. Lightfoot: +20 % hopphöjd & −30 % hopp-stamina.",
+      "note": "Ingredienser köps hos The Bog Witch (bryggs i Mead Ketill). Fantastiska i Mistlands-klippor och Deep Norths djupa snö!"
+    }
+  ],
+  "traders": [
+    {
+      "name": "Haldor",
+      "biome": "Black Forest",
+      "icon": "💰 Säck-ikon på kartan",
+      "accent": "#fbbf24",
+      "mustBuys": [
+        { "item": "Megingjord (950 guld)", "why": "+150 bärvikt (totalt 450). Spelets viktigaste köp — köp omedelbart!" },
+        { "item": "Wider Pockets (1 000 guld · 1.0)", "why": "+8 extra inventory-platser permanent! Låses upp efter Moder." },
+        { "item": "Deeper Pockets (2 000 guld · 1.0)", "why": "+8 extra inventory-platser till (totalt +16 slots!). Låses upp efter The Queen." },
+        { "item": "Ymir Flesh (120 guld/st · efter Bonemass)", "why": "Krävs för Frostner (5 st) och Iron Sledge (4 st)." },
+        { "item": "Chicken Egg (1 500 guld · efter Yagluth)", "why": "Köp 2 st för egen hönsfarm → oändligt med ägg och kyckling till Mistlands-mat!" },
+        { "item": "Dverger Circlet (620) & Barrel Rings (100)", "why": "Pannlampa utan fackla (guld i kryptor) + platsbesparande förvaringstunnor." }
+      ]
+    },
+    {
+      "name": "Hildir",
+      "biome": "Meadows (ytterområden)",
+      "icon": "👕 Tröj-ikon på kartan",
+      "accent": "#38bdf8",
+      "mustBuys": [
+        { "item": "3 Hildir-kistor (miniboss-uppdrag)", "why": "Plocka kistorna i Smouldering Tomb (Black Forest), Howling Cavern (Mountains) och Sealed Tower (Plains) för att låsa upp hela lagret." },
+        { "item": "Kläder med Stamina-rabatt", "why": "Hildirs kläder sänker stamina-kostnaden för byggande/arbete i basen (och ger stiliga kosmetiska alternativ, inkl. Straw Hat)." },
+        { "item": "Iron Fire Pit & Sparkler", "why": "Snygga byggdelar och bas-utrustning efter återlämnade kistor." }
+      ]
+    },
+    {
+      "name": "The Bog Witch",
+      "biome": "Swamp",
+      "icon": "🧪 Kittel-ikon på kartan",
+      "accent": "#a3e635",
+      "mustBuys": [
+        { "item": "Scythe Handle (350 guld)", "why": "Craftas med Silver till en Lie (Scythe) som skördar stora ytor grödor i ETT svep — enorm tidsbesparare!" },
+        { "item": "Kryddor & Feasts (Serving Tray)", "why": "Låser upp delbara bordsmåltider (Feasts) per biome med lång varaktighet (50 min!) som hela laget kan äta av." },
+        { "item": "Mjödbaser (Ratatosk, Lightfoot, Berserkir)", "why": "Säljer sällsynta örter/extrakt för hastighets-, hopp- och närstridsmjöd i Mead Ketill." },
+        { "item": "Candle Wick & Vials", "why": "Krävs för stearinljus (basbelysning utan resin-påfyllning) och extra potion-recept." }
+      ]
+    }
+  ],
+  "damageTypes": [
+    {
+      "type": "Blunt (Kross)",
+      "color": "amber",
+      "shines": "Skeletons, Blobs, Oozers, Bonemass, Stone Golems, Growths och Kall Fimbulbringer.",
+      "examples": "Iron Mace, Frostner, Porcupine, Stagbreaker/Demolisher, Nord Sledge.",
+      "tip": "Mest användbara skadetypen i halva spelet. En uppgraderad klubba betalar alltid igen sig."
+    },
+    {
+      "type": "Slash (Hugg)",
+      "color": "cyan",
+      "shines": "Abominations, Draugr, Fulings, neutralt bra mot nästan allt inkl. Kall Fimbulbringer (1.0).",
+      "examples": "Silver Sword, Blackmetal Sword, Mistwalker, Krom, Nord Greatsword.",
+      "tip": "Svärd har ingen multi-target-straff på skadan (till skillnad från yxor) och snabb 3-slags-kombo."
+    },
+    {
+      "type": "Pierce (Stick)",
+      "color": "green",
+      "shines": "Trolls, Lox, Gjall (skjut undersidan!), bågskytte, spjutkast och Atgeir-stagger.",
+      "examples": "Flint/Fang Spear, Atgeirs, Bågar (Draugr Fang / Spine Snap), Arbalest.",
+      "tip": "Svagt mot skelett, Blobs, Bonemass, Yagluth och Kall — bär alltid ett Blunt- eller Slash-andravapen."
+    },
+    {
+      "type": "Frost (Kyla)",
+      "color": "cyan",
+      "shines": "Plains (Fulings), Mistlands (Seekers), Ashlands (Charred/Morgen/Fader) samt blöta fiender (+50 % mot Wet!).",
+      "examples": "Frostner, Mistwalker, Staff of Frost, Frost Arrows.",
+      "tip": "Frost saktar ner fiender kraftigt! Även när ren skada är normal gör slow-effekten striderna sjukt mycket säkrare."
+    },
+    {
+      "type": "Fire (Eld)",
+      "color": "red",
+      "shines": "Greydwarfs, The Elder, Abominations, Moder, Growths, Seekers och Elakings i Deep North!",
+      "examples": "Fire Arrows, Staff of Embers, Torch (tidigt), Frostfire-vapen.",
+      "tip": "Värdelöst mot Ashlands-fiender (eldresistenta) och regn/blöta mål — men toppklass i skog, berg och Deep North-tunnlar."
+    },
+    {
+      "type": "Spirit (Ande)",
+      "color": "purple",
+      "shines": "Odöda (Draugr, Skeletons, Wraiths, Fenrings), Yagluth, Charred i Ashlands och Fader.",
+      "examples": "Silver Sword, Frostner, Mistwalker, Silver Arrows.",
+      "tip": "Tickar som skada över tid enbart mot odöda/demoniska mål — fungerar INTE mot djur, Fulings eller Kall Fimbulbringer."
+    },
+    {
+      "type": "Lightning (Blixt)",
+      "color": "amber",
+      "shines": "Nästan inget i spelet (före Kall) är resistent mot Lightning! Skär igenom Seekers och Ashlands-grupper.",
+      "examples": "Himminafl (Mistlands), Storm/Iolite-uppgraderade Ashlands-vapen, Thunderblood (Deep North).",
+      "tip": "Iolite-vapen i Ashlands ger kedjeblixt (Chain Lightning) — grymt när 5+ Charred svärmar dig."
+    }
+  ],
+  "combatMechanics": [
+    {
+      "title": "🛡️ Parry & Stagger-regler",
+      "badge": "DUBBEL SKADA",
+      "badgeColor": "cyan",
+      "points": [
+        { "lead": "Bucklers (2,5× parry-bonus):", "text": "Parera precis när slaget träffar (~0,25 sek fönster) → dubblar din block-armor och staggerar fienden för 2× skada!" },
+        { "lead": "Round Shields (1,5× bonus):", "text": "Tryggare om du missar timingen och blockerar rå skada, men svagare parry än Buckler." },
+        { "lead": "Tower Shields (0× parry):", "text": "Kan INTE parera — bara bra om du vill stålsätta dig mot horder eller spjutkast utan tajming." },
+        { "lead": "Max HP styr din Stagger-mätare:", "text": "Din stagger-gräns är 40 % av din Max HP! Låg HP-mat = du blir staggerad direkt även med bra sköld." }
+      ]
+    },
+    {
+      "title": "🎨 Skadesiffrornas färgkoder",
+      "badge": "LÄS FÄRGEN",
+      "badgeColor": "amber",
+      "points": [
+        { "lead": "Gul siffra:", "text": "Fienden är SVAG mot skadetypen (1,5×–2×) — eller träffad av kritisk smyg/stagger-träff!", "tone": "weak" },
+        { "lead": "Vit siffra:", "text": "Normal skada (1,0×). Helt okej.", "tone": "normal" },
+        { "lead": "Grå siffra:", "text": "Fienden är RESISTENT (0,5× eller 0,25×) — byt vapen direkt!", "tone": "resist" },
+        { "lead": "Exempel:", "text": "Slår du en Blob eller Skeleton med svärd/pil och ser grå siffror → byt till Mace så lyser det gult direkt." }
+      ]
+    },
+    {
+      "title": "⛵ Skepp & Portal-progression",
+      "badge": "LOGISTIK 1.0",
+      "badgeColor": "green",
+      "points": [
+        { "lead": "Raft (Meadows):", "text": "Hoppa över om möjligt — långsammare än att simma i motvind." },
+        { "lead": "Karve (Black Forest):", "text": "80 Bronze Nails, 4 lastplatser. Smidig i smala floder och perfekt första utforskarskepp." },
+        { "lead": "Longship (Swamp):", "text": "100 Iron Nails, 18 lastplatser, hög fart & HP. Din arbetshäst från Swamp till Mistlands." },
+        { "lead": "Drakkar (Mistlands → Ashlands):", "text": "100 Iron Nails + 30 Ceramic Plate. Krävs för Ashlands kokande hav (32 lastplatser!)." },
+        { "lead": "Stone Portal (Ashlands → Deep North):", "text": "10 Greydwarf Eye + 30 Grausten + 2 Molten Core. Tillåter ALLA metaller, malmer & Dragon Eggs genom portalen!" }
+      ]
+    }
+  ],
+  "proTips": [
+    {
+      "title": "1. Spela ALDRIG utan Rested-buff",
+      "tag": "VIKTIGAST I SPELET",
+      "color": "cyan",
+      "text": "Rested ger +50 % HP-reg, +100 % Stamina-reg, +100 % Eitr-reg och +50 % XP! Bygg en snabb Comfort-hörna i huvudbasen (Säng + Matta + Stol + Bord + Banner + Eldstad + Hot Tub) för 20+ min buff. Ute i fält? Lägg en lägereld + tryck X (sitt) i 20 sek för 8 min gratis Rested!"
+    },
+    {
+      "title": "2. Den \"tomma\" nödflykts-portalen hemma",
+      "tag": "PORTAL-TRICK",
+      "color": "green",
+      "text": "Ha ALLTID en o-namngiven (helt tom tagg) eller \"911\"-portal ståendes hemma i basen. När du blir jagad i en ny biome slänger du bara ner en Workbench + Portal utan att ens skriva ett namn — så kopplar den upp direkt och du är hemma på 3 sekunder."
+    },
+    {
+      "title": "3. Root Harnesk-tricket (Swamp → Mistlands)",
+      "tag": "GEAR-META",
+      "color": "amber",
+      "text": "Root Harnesk har inbyggd Pierce Resistance (50 % mindre stickskada). Bär den ihop med tyngsta hjälmen och benen i Plains och Mistlands så blir Deathsquitos, Fuling-spjut och Seekers halvt ofarliga. Glöm bara inte Fire Resistance Barley Wine mot Shamans och Gjall!"
+    },
+    {
+      "title": "4. Odlingsregler per biome (spara tid!)",
+      "tag": "FARMING",
+      "color": "green",
+      "text": "Morötter, rovor och lök växer i Meadows/Black Forest/Plains. Barley & Flax växer BARA i Plains. Jotun Puffs & Magecap växer BARA i Mistlands. Vineberries växer på väggar (från Ashlands-frön). Kale, Oats & Poteitr hör till Deep North (1.0). Köp Scythe Handle hos Bog Witch så skördar du 20 plantor per sving!"
+    },
+    {
+      "title": "5. Stone Portal-logistik (Ashlands & Deep North)",
+      "tag": "LOGISTIK",
+      "color": "purple",
+      "text": "En Stone Portal kan kopplas till en vanlig träportal, men du kan bara bära metaller genom en Stone Portal i båda ändar. Placera EN Stone Portal hemma vid smedjan och ta med 30 Grausten + 2 Molten Core + 10 Greydwarf Eyes på varje expedition → aldrig mer seglatser med tunga malmer!"
+    },
+    {
+      "title": "6. Haldors fickuppgraderingar i 1.0 (+16 slots!)",
+      "tag": "NYTT I 1.0",
+      "color": "cyan",
+      "text": "Återvändande spelare missar ofta detta: efter Moder säljer Haldor Wider Pockets (1 000 guld, +8 slots) och efter The Queen säljer han Deeper Pockets (2 000 guld, +8 slots till). De höjer inte bärvikten (använd Megingjord), men löser inventory-kaoset i Mistlands/Ashlands/Deep North."
+    },
+    {
+      "title": "7. Djup snö, Shovel & Grappling Hook i Deep North",
+      "tag": "DEEP NORTH 1.0",
+      "color": "cyan",
+      "text": "Crafta Grappling Hook redan i Mistlands (Hook + Yggdrasil Wood + Refined Eitr + Mandibles vid Black Forge) innan du drar norrut! I Deep North saktar djup snö ner dig — ta med Shovel för att skotta stigar och håll Grappling Hook + Fire-vapen redo i Winding Tunnels."
+    },
+    {
+      "title": "8. Bog Witch Feasts = 50 min lagmat",
+      "tag": "CO-OP & SOLO",
+      "color": "amber",
+      "text": "Feasts (serveras med Serving Tray) har 10 portioner, ger balanserad HP + Stamina och varar i hela 50 minuter. Perfekt som din tredje matslot vid basbygge, malmfarmning eller lättare utforskning så du slipper bränna dyra boss-pajer."
+    },
+    {
+      "title": "9. Fästnings- & Gruv-fusk som sparar timmar",
+      "tag": "EFFEKTIVITET",
+      "color": "red",
+      "text": "Gräv ut under hela Copper- och Silver-ådror tills de svävar fritt — ett enda hackslag spränger då hela klumpen på en gång! Och i Ashlands: bygg en enkel jordramp/trappa över muren på Charred Fortresses och snipa spawners ovanifrån innan du hoppar ner."
+    },
+    {
+      "title": "10. Byt Forsaken Power strategiskt vid basen",
+      "tag": "BOSS-BUFFAR",
+      "color": "purple",
+      "text": "Eikthyr för snabb springning, Elder för skogsavverkning/gruvdrift, Moder för båtresor, Bonemass för farliga strider (0 % block-stamina + fysisk resistens!), The Queen för magiker och Fader för aggressiva Adrenaline-builds i Deep North."
+    }
+  ],
+  "checklist": [
+    { "id": "boss-eikthyr", "stage": "1. Meadows", "title": "Besegra Eikthyr", "detail": "2× Deer Trophy → låser upp Antler Pickaxe & Eikthyr-buff." },
+    { "id": "station-bronze", "stage": "2. Black Forest", "title": "Smelter, Fermenter, Karve & Troll Armor", "detail": "Bygg produktionskedjan och skippa tung Bronze Armor." },
+    { "id": "trader-haldor-belt", "stage": "2. Black Forest", "title": "Hitta Haldor & köp Megingjord", "detail": "950 guld (+150 bärvikt) — högsta prio bland köp." },
+    { "id": "boss-elder", "stage": "2. Black Forest", "title": "Besegra The Elder", "detail": "3× Ancient Seed → låser upp Swamp Key för Sunken Crypts." },
+    { "id": "gear-swamp", "stage": "3. Swamp", "title": "Iron Mace, Root Harnesk, Longship & Bog Witch", "detail": "Hitta The Bog Witch i träsket (Scythe Handle, Feasts, Mead Ketill)." },
+    { "id": "boss-bonemass", "stage": "3. Swamp", "title": "Besegra Bonemass", "detail": "10× Withered Bone → låser upp Wishbone & Bonemass-buff." },
+    { "id": "gear-mountains", "stage": "4. Mountains", "title": "Wolf Cape, Frostner & Onion-odling", "detail": "Gräv Silver, köp 5× Ymir Flesh hos Haldor och hitta Onion Seeds." },
+    { "id": "boss-moder", "stage": "4. Mountains", "title": "Besegra Moder", "detail": "3× Dragon Egg → låser upp Artisan Table & Wider Pockets (+8 slots) hos Haldor." },
+    { "id": "station-plains", "stage": "5. Plains", "title": "Plains-gård (Barley/Flax) + Blast Furnace + Windmill + Stone Oven", "detail": "Glöm inte köpa Wider Pockets (1 000 guld) hos Haldor nu!" },
+    { "id": "boss-yagluth", "stage": "5. Plains", "title": "Besegra Yagluth", "detail": "5× Fuling Totem + Fire Resistance Wine → låser upp Wisp Fountain & Wisplight." },
+    { "id": "station-mistlands", "stage": "6. Mistlands", "title": "Black Forge, Galdr Table, Feather Cape & Grappling Hook (1.0)", "detail": "Odla Jotun Puffs/Magecap, köp Chicken Eggs hos Haldor och crafta Grappling Hook." },
+    { "id": "boss-queen", "stage": "6. Mistlands", "title": "Besegra The Queen", "detail": "Sealbreaker → låser upp Ceramic Plate (Drakkar) & Deeper Pockets (+8 slots) hos Haldor." },
+    { "id": "station-ashlands", "stage": "7. Ashlands", "title": "Drakkar-landstigning, Shield Generator & Stone Portal", "detail": "Plundra Charred Fortresses för Molten Cores, Flametal, Gemstones & Bell Fragments." },
+    { "id": "boss-fader", "stage": "7. Ashlands", "title": "Besegra Fader", "detail": "3× Bell (9 Bell Fragments) → droppar 5× Kindled Ribs (Eternal Pyre → Embers)." },
+    { "id": "station-deepnorth", "stage": "8. Deep North (1.0)", "title": "Frigid Kiln, Frost Foundry & Bloodgold-kedjan", "detail": "Frostcores + Ice → Liquid Frost; Ember Charges på Petrified Gammeltrolls → Bloodgold." },
+    { "id": "dungeon-morkhalla", "stage": "8. Deep North (1.0)", "title": "Intricate Key → Mörkhalla & Jotun Invasions", "detail": "Krossa Malicious Ice i Mörkhalla för 3× Malicious Blood + Vegvisir: Aesir Passage." },
+    { "id": "boss-kall", "stage": "8. Deep North (1.0)", "title": "Besegra Kall Fimbulbringer (Slutboss 1.0)", "detail": "3× Malicious Blood i Aesir Passage → Sacrificial Blood & Crown Jewel!" }
+  ]
+}

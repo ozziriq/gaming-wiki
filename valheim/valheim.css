@@ -1,0 +1,425 @@
+/* Valheim 1.0 Fältwiki — sektionstillägg ovanpå ../styles.css */
+
+.vh-biome-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vh-biome-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.vh-biome-tab:hover {
+  border-color: var(--biome-accent, var(--cyan));
+  background: var(--bg-hover);
+  color: #fff;
+}
+
+.vh-biome-tab.active {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--biome-accent, var(--cyan)) 18%, var(--bg-card)),
+    var(--bg-panel)
+  );
+  border-color: var(--biome-accent, var(--cyan));
+  color: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--biome-accent, var(--cyan)) 38%, transparent);
+}
+
+.vh-biome-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--biome-accent, var(--cyan));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--biome-accent, var(--cyan)) 70%, transparent);
+}
+
+.vh-biome-num {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.vh-biome-tab.active .vh-biome-num {
+  color: var(--biome-accent, var(--cyan));
+}
+
+/* Biome Dashboard */
+.vh-biome-banner {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--biome-accent, var(--cyan)) 13%, var(--bg-panel)),
+    var(--bg-panel) 62%
+  );
+  border: 1px solid color-mix(in srgb, var(--biome-accent, var(--cyan)) 45%, var(--border));
+  border-left: 4px solid var(--biome-accent, var(--cyan));
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.vh-biome-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.vh-biome-banner h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+.vh-biome-sv {
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.vh-biome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--biome-accent, var(--cyan));
+  background: color-mix(in srgb, var(--biome-accent, var(--cyan)) 15%, rgba(7, 11, 18, 0.8));
+  border: 1px solid color-mix(in srgb, var(--biome-accent, var(--cyan)) 42%, transparent);
+}
+
+.vh-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.vh-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.vh-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vh-panel h4 {
+  margin: 0;
+  font-size: 15.5px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vh-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.6px;
+  color: var(--text);
+}
+
+.vh-list li {
+  margin-bottom: 6px;
+}
+
+.vh-list li:last-child {
+  margin-bottom: 0;
+}
+
+.vh-gear-item {
+  background: rgba(7, 11, 18, 0.55);
+  border: 1px solid rgba(34, 52, 82, 0.75);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13.4px;
+}
+
+.vh-gear-item strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.vh-gear-item span {
+  color: var(--text-dim);
+}
+
+.vh-skip-box {
+  margin-top: 4px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+}
+
+.vh-skip-box h5 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #fca5a5;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vh-kv-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vh-kv-block {
+  background: rgba(7, 11, 18, 0.52);
+  border: 1px solid rgba(34, 52, 82, 0.7);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13.3px;
+}
+
+.vh-kv-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: var(--cyan);
+}
+
+.vh-kv-label.weak { color: #fde047; }
+.vh-kv-label.resist { color: #94a3b8; }
+.vh-kv-label.hp { color: #f87171; }
+.vh-kv-label.stam { color: #fbbf24; }
+.vh-kv-label.eitr { color: #c084fc; }
+.vh-kv-label.mead { color: #34d399; }
+
+/* Boss Card */
+.vh-boss-card {
+  background: linear-gradient(145deg, rgba(35, 16, 24, 0.78), rgba(13, 20, 33, 0.96));
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.vh-boss-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(248, 113, 113, 0.22);
+}
+
+.vh-boss-head h4 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.vh-boss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.vh-boss-cell {
+  background: rgba(7, 11, 18, 0.62);
+  border: 1px solid rgba(51, 84, 133, 0.55);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13.3px;
+}
+
+.vh-boss-cell strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  color: #fca5a5;
+  margin-bottom: 4px;
+}
+
+/* Drops Search & Biome Badges */
+.vh-search-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+}
+
+.vh-search-wrap .search-input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.vh-kbd-hint {
+  position: absolute;
+  right: 10px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 6px;
+  pointer-events: none;
+}
+
+.vh-count-pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  white-space: nowrap;
+}
+
+.vh-biome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--biome-accent, var(--cyan));
+  background: color-mix(in srgb, var(--biome-accent, var(--cyan)) 14%, rgba(7, 11, 18, 0.7));
+  border: 1px solid color-mix(in srgb, var(--biome-accent, var(--cyan)) 40%, transparent);
+}
+
+.vh-empty-row td {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--text-dim);
+}
+
+/* Subheadings inside sections */
+.vh-subhead {
+  margin: 22px 0 10px;
+  font-size: 17px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Trader cards */
+.vh-trader-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--biome-accent, var(--cyan));
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vh-trader-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vh-trader-head h4 {
+  margin: 0;
+  font-size: 16.5px;
+  color: #fff;
+}
+
+/* Damage color highlights */
+.vh-tone-weak { color: #fde047; }
+.vh-tone-normal { color: #f8fafc; }
+.vh-tone-resist { color: #94a3b8; }
+
+.vh-mech-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13.6px;
+}
+
+.vh-mech-list li {
+  margin-bottom: 7px;
+}
+
+.vh-mech-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Pro-tips cards */
+.vh-tip-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vh-tip-card h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+.vh-tip-card p {
+  margin: 0;
+  font-size: 13.6px;
+  color: var(--text-dim);
+}
+
+.vh-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 880px) {
+  .vh-biome-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vh-grid-2,
+  .vh-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
