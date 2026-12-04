@@ -78,7 +78,10 @@
               </div>
             </div>
 
-            <div class="poe-box settings-box">
+            <div class="poe-box settings-box" data-collapsible-id="poe2-settings">
+              <div class="box-head">
+                <span class="box-title">⚙️ Trade-inställningar</span>
+              </div>
               <div class="settings-row">
                 <span class="settings-label">Min-roll i Trade-filter:</span>
                 <div class="roll-pills" role="group" aria-label="Min-roll procent">
@@ -108,7 +111,7 @@
               </div>
             </div>
 
-            <div class="poe-box converter-box">
+            <div class="poe-box converter-box" data-collapsible-id="poe2-converter">
               <div class="box-head">
                 <span class="box-title">💱 Mini-valutaomvandlare</span>
                 <span id="rateSummaryText" class="rate-summary">1 Div = 140 Ex · 42 Chaos</span>
@@ -252,7 +255,7 @@
       <section id="panel-guide" class="poe-tab-panel hidden" role="tabpanel" aria-label="70 till 80 procent guide och Patch 1.0">
         <div class="guide-grid">
           <!-- Column 1: Rare Cheat Sheet -->
-          <div class="poe-box guide-col">
+          <div class="poe-box guide-col" data-collapsible-id="poe2-guide-rare">
             <div class="guide-col-head">
               <div>
                 <h2>🧭 Snabb Rare-fusklapp</h2>
@@ -267,7 +270,7 @@
           </div>
 
           <!-- Column 2: Patch 1.0 & Checklist -->
-          <div class="poe-box guide-col">
+          <div class="poe-box guide-col" data-collapsible-id="poe2-guide-patch">
             <div class="guide-col-head">
               <div>
                 <h2 id="patchTitle">🔥 Patch 1.0 — Conquerors of Wraeclast</h2>
@@ -296,7 +299,7 @@
           </div>
 
           <!-- Column 3: Tools & Overlays -->
-          <div class="poe-box guide-col">
+          <div class="poe-box guide-col" data-collapsible-id="poe2-guide-tools">
             <div class="guide-col-head">
               <div>
                 <h2>🛠️ Verktyg &amp; Overlays</h2>
@@ -321,6 +324,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="../sections.js"></script>
   <script src="poe2.js"></script>
 </body>
 </html>

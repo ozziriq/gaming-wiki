@@ -1870,3 +1870,39 @@ body.poe2-cockpit {
     flex-wrap: wrap;
   }
 }
+
+/* Collapsible PoE 2 panels (via ../sections.js) */
+.box-head.is-collapsible-box-head {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.box-head.is-collapsible-box-head .rate-summary {
+  margin-left: auto;
+}
+
+.guide-col-head.is-collapsible-box-head {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.guide-col-head.is-collapsible-box-head .poe-patch-badge {
+  margin-left: auto;
+}
+
+.poe-box[data-collapsible-id].is-collapsed {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.poe-box[data-collapsible-id].is-collapsed > .box-head,
+.poe-box[data-collapsible-id].is-collapsed > .guide-col-head {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.guide-col[data-collapsible-id].is-collapsed {
+  align-self: start;
+}

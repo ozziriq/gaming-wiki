@@ -1065,3 +1065,125 @@ ol.steps li, ul.clean-list li { margin-bottom: 6px; }
     padding-top: 14px;
   }
 }
+
+/* Collapsible Sections (shared across all game wikis via sections.js) */
+.section-header.is-collapsible-header {
+  transition: background 0.15s ease, border-color 0.15s ease, padding 0.15s ease;
+}
+
+.section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  min-width: 0;
+}
+
+.section-title-group:hover h2,
+.section-title-group:hover h3 {
+  color: var(--cyan);
+}
+
+.section-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.section-title-group:hover .section-toggle,
+.section-toggle:hover {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.collapse-chevron {
+  width: 14px;
+  height: 14px;
+  transform: rotate(90deg);
+  transition: transform 0.18s ease;
+}
+
+section.is-collapsed .section-toggle .collapse-chevron,
+[data-collapsible-id].is-collapsed .box-collapse-btn .collapse-chevron {
+  transform: rotate(0deg);
+}
+
+.section-collapsed-tag {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-dim);
+  background: rgba(146, 167, 196, 0.12);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+section.is-collapsed {
+  margin-bottom: 12px;
+}
+
+section.is-collapsed > :not(.section-header) {
+  display: none !important;
+}
+
+section.is-collapsed .section-header.is-collapsible-header {
+  margin-bottom: 0;
+  padding: 10px 14px;
+  background: rgba(13, 20, 33, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+section.is-collapsed .section-header.is-collapsible-header:hover {
+  border-color: var(--border-bright);
+}
+
+section.is-collapsed .section-collapsed-tag {
+  display: inline-block;
+}
+
+.btn-collapse-all {
+  margin-top: 8px;
+}
+
+.btn-collapse-all:hover {
+  border-color: var(--cyan) !important;
+  color: #fff !important;
+  background: var(--cyan-soft) !important;
+}
+
+/* Collapsible sub-boxes (e.g. PoE 2 cockpit panels) */
+.is-collapsible-box-head {
+  cursor: pointer;
+  user-select: none;
+}
+
+.box-collapse-btn {
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+
+.box-collapse-btn .collapse-chevron {
+  width: 12px;
+  height: 12px;
+}
+
+[data-collapsible-id].is-collapsed > :not(.box-head):not(.guide-col-head) {
+  display: none !important;
+}
